@@ -1,13 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anatomy of a Collapse: Why WLFI Cratered — Field Notes</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --paper: #faf9f6;
+      --ink: #1a1a1a;
+      --muted: #595959;
+      --accent: #9e1b32; /* HBR crimson */
+      --accent-soft: #f7eef0;
+      --navy: #14284b;
+      --border: #d9d6cf;
+      --row-alt: #f5f4f0;
+    }
 
+    * {
+      box-sizing: border-box;
+    }
 
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 16px;
+      line-height: 1.52;
+      -webkit-font-smoothing: antialiased;
+    }
 
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+    }
 
+    /* HBR-style top kicker & rule */
+    .kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-top: 3px solid var(--ink);
+      padding-top: 10px;
+      margin-bottom: 8px;
+    }
 
+    h1 {
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.18;
+      font-weight: 700;
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
 
+    .deck {
+      font-size: 17.5px;
+      line-height: 1.42;
+      color: #333333;
+      margin: 0 0 14px;
+    }
 
-<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WLFI | Field Notes</title><style>body{margin:0;background:#f7f5ef;color:#202725;font:17px/1.65 Georgia,serif}main{max-width:850px;margin:auto;padding:28px}header{border-top:5px solid #173f38;border-bottom:1px solid #aaa;padding:20px 0}h1{font-size:clamp(36px,7vw,64px);line-height:1.04;letter-spacing:-2px}h2{line-height:1.2;margin-top:40px}small,.meta,button,table,label,output{font-family:system-ui,sans-serif}button{padding:8px 18px;border:1px solid #173f38;background:white;cursor:pointer}button.active{background:#173f38;color:white}.deck{font-size:23px;color:#52615b}.panel{background:white;border:1px solid #d7d8d0;padding:20px;margin:24px 0}.big{font-size:36px;color:#a52e32;font-weight:bold}.bar{height:14px;background:#a52e32;margin:5px 0 14px}.green{background:#28765d}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:10px;text-align:left;border-bottom:1px solid #ddd}th{background:#e9ede6}a{color:#17634f}input{width:100%}.flow{text-align:center;font-family:system-ui}.flow div{border:1px solid #aab6ae;padding:12px;margin:8px}.warn{color:#a52e32}footer{border-top:1px solid #aaa;margin-top:40px;font-size:14px}[hidden]{display:none!important}.scroll{overflow-x:auto}.meta{font-size:12px;letter-spacing:1px}.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.kpis div{padding:12px;border:1px solid #ddd}.kpis strong{display:block;font-size:26px}button:focus-visible{outline:3px solid #b28b48}input{accent-color:#173f38} @media(max-width:500px){main{padding:16px}td,th{padding:6px}.panel{padding:12px}}.lang-radio{position:absolute;width:1px;height:1px;opacity:0}.lang-choice{display:inline-block;padding:8px 18px;border:1px solid #173f38;background:white;cursor:pointer}#lang-ms:checked~#article-en,#lang-en:checked~#article-ms{display:none!important}#lang-ms:checked~header label[for="lang-ms"],#lang-en:checked~header label[for="lang-en"]{background:#173f38;color:white}#lang-ms:focus-visible~header label[for="lang-ms"],#lang-en:focus-visible~header label[for="lang-en"]{outline:3px solid #b28b48}</style></head><body><main><input class="lang-radio" type="radio" name="language" id="lang-ms" checked><input class="lang-radio" type="radio" name="language" id="lang-en"><header><div class="meta">FIELD NOTES / DIGITAL ASSETS / 29 NOV 2026</div><label class="lang-choice" for="lang-ms">BM</label> <label class="lang-choice" for="lang-en">EN</label></header><article id="article-ms" lang="ms"><h1>WLFI: Naratif berbilion dolar. Ekonomi token yang pincang?</h1><p class="deck">Siapa menikmati hasil apabila perniagaan berjaya?</p><p>Perniagaan stablecoin yang berfungsi tidak secara automatik mewajarkan nilai token tadbir urusnya. Penilaian sementara: elakkan sebagai pelaburan fundamental, bukan keputusan bahawa penipuan telah berlaku.</p><div class="panel kpis"><div>Harga rujukan<strong>$0.0171</strong></div><div>FDV<strong>$1.71bn</strong></div><div>Modal pasaran<strong>~$543m</strong></div><div>Kejatuhan dari puncak<strong>~95%</strong></div></div><p>Rujukan sejarah: 28 November 2026; angka daripada kajian terdahulu, belum dikemas kini atau disahkan secara bebas dalam edisi ini.</p><h2>01 / Penilaian 20 dimensi</h2><div class="scroll"><table><thead><tr><th>Dimensi</th><th>Wajaran</th><th>Skor /10</th><th>Dapatan</th></tr></thead><tbody><tr><td>Naratif & sektor</td><td>5%</td><td>8</td><td>Sektor menarik; risiko gembar-gembur</td></tr><tr><td>Kelebihan daya saing</td><td>7%</td><td>4</td><td>Kelebihan belum terbukti</td></tr><tr><td>Pengasas</td><td>6%</td><td>3</td><td>Konflik kepentingan</td></tr><tr><td>Tokenomik</td><td>8%</td><td>3</td><td>Lebihan bekalan</td></tr><tr><td>Hak ekonomi</td><td>10%</td><td>2</td><td>Hak langsung lemah</td></tr><tr><td>Penggunaan</td><td>7%</td><td>4</td><td>Penggunaan USD1 bukan permintaan WLFI</td></tr><tr><td>Kualiti hasil</td><td>7%</td><td>—</td><td>Data segmen tidak mencukupi</td></tr><tr><td>Penilaian</td><td>8%</td><td>2</td><td>Aliran tunai kepada token lemah</td></tr><tr><td>Keselamatan</td><td>6%</td><td>—</td><td>Audit kontrak belum selesai</td></tr><tr><td>Forensik rantaian</td><td>5%</td><td>3</td><td>Tekanan cagaran dilaporkan</td></tr><tr><td>Kecairan</td><td>5%</td><td>2</td><td>Kejatuhan harga mendadak</td></tr><tr><td>Perbendaharaan</td><td>5%</td><td>3</td><td>Kunci kira-kira tidak lengkap</td></tr><tr><td>Tadbir urus</td><td>4%</td><td>3</td><td>Risiko penumpuan</td></tr><tr><td>Perundangan</td><td>3%</td><td>—</td><td>Semakan undang-undang belum selesai</td></tr><tr><td>Penggunaan institusi</td><td>3%</td><td>6</td><td>Terbitan USD1; pengguna belum disahkan</td></tr><tr><td>Pemangkin</td><td>3%</td><td>4</td><td>Manfaat token tidak pasti</td></tr><tr><td>Makro</td><td>2%</td><td>—</td><td>Analisis rejim belum dibuat</td></tr><tr><td>Prestasi</td><td>2%</td><td>1</td><td>Kejatuhan besar</td></tr><tr><td>Refleksiviti</td><td>2%</td><td>2</td><td>Cagaran token sendiri</td></tr><tr><td>Pembatalan tesis</td><td>2%</td><td>3</td><td>Pencetus boleh dikenal pasti</td></tr></tbody></table></div><p><b>32.7/100</b> selepas normalisasi: 26.8 mata daripada 82 yang dinilai. Baki 18% belum dinilai. Skor subjektif, bukan kebarangkalian penipuan.</p><h2>02 / Siapa menguasai bekalan?</h2><div class="panel"><small>Jualan — 33.893%</small><div class="bar" style="width:33.893%"></div><small>Komuniti — 32.6%</small><div class="bar" style="width:32.6%"></div><small>Pengasas — 30%</small><div class="bar" style="width:30%"></div><small>Pasukan dan penasihat — 3.507%</small><div class="bar" style="width:3.507%"></div></div><p>Peruntukan asal bukan pemilikan semasa. Pengasas dan pasukan diperuntukkan 33.507 bilion token, bernilai teori $573 juta pada $0.0171. Pembeli awal pada $0.015 naik 14%; pembeli pada $0.05 rugi 65.8%; pembeli di puncak rugi sekitar 95%, sebelum sekatan dan kos.</p><h2>03 / Jejaki pendapatan rizab</h2><div class="scroll"><table><thead><tr><th>Tarikh</th><th>USD1 beredar ($bn)</th><th>Rizab ($bn)</th></tr></thead><tbody><tr><td>13 Oct 2026</td><td>4.196</td><td>4.205</td></tr><tr><td>31 Oct 2026</td><td>3.847</td><td>3.875</td></tr></tbody></table></div><p>Liputan rizab dilaporkan 100.74% pada 31 Oktober; bekalan beredar susut 8.3% sejak 13 Oktober. Ini menentang dakwaan bahawa perniagaan langsung tiada asas ekonomi, tetapi bukan bukti kesolvenan berterusan. WLFI bukan USD1 dan hak automatik kepada pendapatan rizab belum dibuktikan. Pembelian balik dan pembakaran daripada fi kecairan perlu direkonsiliasi.</p><h2>04 / Penilaian songsang</h2><p>Pada FDV $1.71 bilion dan gandaan andaian 20×, WLFI memerlukan manfaat ekonomi tahunan $85.5 juta kepada pemegang token. Pada hasil kasar 4% atas rizab $3.847 bilion, ini bersamaan 55.6% pendapatan kasar. Gandaan dan hak tersebut belum dibuktikan.</p><div class="panel calculator"><label>Rizab ($bn) <output></output><input type="range" min="0" max="20" step="0.001" value="3.847"></label><label>Hasil kasar (%) <output></output><input type="range" min="0" max="8" step="0.25" value="4"></label><label>Manfaat bersih token (%) <output></output><input type="range" min="0" max="100" step="1" value="0"></label><label>Gandaan <output></output><input type="range" min="0" max="50" step="1" value="20"></label><p class="big result"></p><small>Komponen pendapatan rizab sahaja; manfaat sifar tidak membuktikan nilai keseluruhan token sifar.</small></div><div class="scroll"><table><thead><tr><th>Harga</th><th>Manfaat tahunan diperlukan</th></tr></thead><tbody><tr><td>$0.005</td><td>$25m</td></tr><tr><td>$0.01</td><td>$50m</td></tr><tr><td>$0.0171</td><td>$85.5m</td></tr><tr><td>$0.05</td><td>$250m</td></tr><tr><td>$0.1</td><td>$500m</td></tr><tr><td>$0.25</td><td>$1250m</td></tr><tr><td>$1</td><td>$5000m</td></tr></tbody></table></div><h2>05 / Pinjaman bercagar token sendiri</h2><p>Laporan terdahulu menyebut pinjaman Dolomite $75 juta bercagar sekitar 5 bilion WLFI, dengan hubungan pihak berkaitan melalui CTO. Jualan ETH $20 juta dan anggaran kerugian $19.3 juta dilaporkan semasa pengurangan hutang. Baki hutang dilaporkan $21.5 juta dengan cagaran 4.99 bilion WLFI. Syarikat menyatakan ambang pembubaran $0.00631 dan rizab USD1 tidak terjejas. Dakwaan ini memerlukan pengesahan transaksi.</p><div class="panel flow"><div>Cagaran token sendiri</div> ↓ <div>Harga jatuh</div> ↓ <div>Liputan cagaran merosot</div> ↓ <div>Bayaran balik atau pembubaran</div> ↓ <div>Potensi jualan lanjut</div></div><h2>06 / Risiko limpahan korporat</h2><p>Pemfailan suku tahunan SEC yang dirujuk melaporkan pegangan 7.284 bilion WLFI, kos $1.457 bilion, nilai saksama September $417.4 juta dan defisit modal kerja $13.6 juta. Pada harga rujukan, pegangan tidak berubah bernilai indikatif $124.6 juta, bukan semestinya tunai boleh diperoleh. Ini tidak membuktikan WLFI sendiri insolven.</p><h2>07 / Senario 12 bulan</h2><div class="scroll"><table><thead><tr><th>Andaian</th><th>Bear</th><th>Base</th><th>Bull</th></tr></thead><tbody><tr><td>Manfaat tahunan</td><td>$10m</td><td>$60m</td><td>$200m</td></tr><tr><td>Gandaan</td><td>10×</td><td>20×</td><td>25×</td></tr><tr><td>Harga</td><td>$0.001</td><td>$0.012</td><td>$0.05</td></tr><tr><td>Kebarangkalian</td><td>40%</td><td>45%</td><td>15%</td></tr><tr><td>Pulangan</td><td>−94.2%</td><td>−29.8%</td><td>+192.4%</td></tr></tbody></table></div><p>Harga jangkaan ilustratif $0.0133; pulangan jangkaan −22.2%; nisbah risiko/ganjaran 1:2.04. Kerugian penuh masih mungkin. Kebarangkalian berdasarkan pertimbangan, bukan ujian sejarah; sasaran menggunakan 100 bilion token dan tidak termasuk kos dagangan.</p><h2>08 / Apakah yang boleh mengubah keputusan?</h2><div class="scroll"><table><thead><tr><th>Ujian</th><th>Pencetus cadangan</th></tr></thead><tbody><tr><td>Manfaat ekonomi</td><td>Sahkan manfaat tahunan mampan $85.5 juta</td></tr><tr><td>Leveraj</td><td>Hapus pinjaman material bercagar token sendiri</td></tr><tr><td>Penggunaan</td><td>Dua suku pertumbuhan bekalan organik</td></tr><tr><td>Tadbir urus</td><td>Sahkan multisig dan penumpuan undi</td></tr><tr><td>Pembelian balik</td><td>Rekonsiliasi dana dan pembakaran</td></tr><tr><td>Pencairan</td><td>Rekonsiliasi bekalan dan pelepasan token</td></tr><tr><td>Kecairan</td><td>Kedalaman pasaran yang mampan</td></tr></tbody></table></div><h2>09 / Keputusan dan batasan</h2><p><b>ELAKKAN — pelaburan fundamental (sementara).</b> Spekulasi bukan pengganti hak ekonomi. Penipuan, kontrak berniat jahat dan manipulasi belum dibuktikan. Belum selesai: audit kontrak, pengelompokan dompet, hasil sebenar, dana pembelian balik, perbendaharaan, buku pesanan, penanda aras dan semakan undang-undang.</p><footer><p>Titik permulaan pengesahan sumber (belum disemak semula untuk edisi ini):</p><a href="https://worldlibertyfinancial.com/">World Liberty Financial</a> · <a href="https://www.bitgo.com/">BitGo</a> · <a href="https://www.sec.gov/Archives/edgar/data/862861/000149315226051057/form10-q.htm">SEC 10-Q</a> · <a href="https://www.coingecko.com/">CoinGecko</a> · <a href="https://www.theblock.co/">The Block</a> · <a href="https://www.reuters.com/">Reuters</a><p>Draf kajian, bukan audit forensik lengkap. Tiada hubungan atau sokongan rasmi. Analisis pendidikan; bukan nasihat kewangan.</p></footer></article><article id="article-en" lang="en"><h1>WLFI: A billion-dollar narrative. A broken token economy?</h1><p class="deck">Who captures the gains when the business succeeds?</p><p>A functioning stablecoin business does not automatically justify the valuation of its associated governance token. Our provisional verdict is Hard Avoid for fundamental investment, not a finding of fraud.</p><div class="panel kpis"><div>Reference price<strong>$0.0171</strong></div><div>FDV<strong>$1.71bn</strong></div><div>Market cap<strong>~$543m</strong></div><div>Peak drawdown<strong>~95%</strong></div></div><p>Historical reference: 28 November 2026; figures inherited from prior review, not refreshed or independently verified in this edition.</p><h2>01 / Twenty-dimensional assessment</h2><div class="scroll"><table><thead><tr><th>Dimension</th><th>Weight</th><th>Score /10</th><th>Finding</th></tr></thead><tbody><tr><td>Narrative & sector</td><td>5%</td><td>8</td><td>Attractive sectors; hype risk</td></tr><tr><td>Moat</td><td>7%</td><td>4</td><td>Limited demonstrated moat</td></tr><tr><td>Founders</td><td>6%</td><td>3</td><td>Conflicts of interest</td></tr><tr><td>Tokenomics</td><td>8%</td><td>3</td><td>Supply overhang</td></tr><tr><td>Economic rights</td><td>10%</td><td>2</td><td>Weak direct entitlement</td></tr><tr><td>Traction</td><td>7%</td><td>4</td><td>USD1 adoption is not WLFI demand</td></tr><tr><td>Revenue quality</td><td>7%</td><td>—</td><td>Segment data missing</td></tr><tr><td>Valuation</td><td>8%</td><td>2</td><td>Weak attributable cash flow</td></tr><tr><td>Security</td><td>6%</td><td>—</td><td>Contract audit outstanding</td></tr><tr><td>On-chain forensics</td><td>5%</td><td>3</td><td>Reported collateral stress</td></tr><tr><td>Liquidity</td><td>5%</td><td>2</td><td>Price dislocation</td></tr><tr><td>Treasury</td><td>5%</td><td>3</td><td>Incomplete balance sheet</td></tr><tr><td>Governance</td><td>4%</td><td>3</td><td>Concentration risk</td></tr><tr><td>Legal</td><td>3%</td><td>—</td><td>Legal review outstanding</td></tr><tr><td>Institutional adoption</td><td>3%</td><td>6</td><td>USD1 issuance; users not verified</td></tr><tr><td>Catalysts</td><td>3%</td><td>4</td><td>Uncertain token benefit</td></tr><tr><td>Macro</td><td>2%</td><td>—</td><td>Regime analysis missing</td></tr><tr><td>Performance</td><td>2%</td><td>1</td><td>Severe drawdown</td></tr><tr><td>Reflexivity</td><td>2%</td><td>2</td><td>Own-token collateral</td></tr><tr><td>Invalidation</td><td>2%</td><td>3</td><td>Triggers identifiable</td></tr></tbody></table></div><p><b>32.7/100</b> normalised: 26.8 points out of 82 assessed. Remaining 18% unscored. Subjective rubric, not a fraud probability.</p><h2>02 / Who owns the supply?</h2><div class="panel"><small>Sales — 33.893%</small><div class="bar" style="width:33.893%"></div><small>Community — 32.6%</small><div class="bar" style="width:32.6%"></div><small>Cofounders — 30%</small><div class="bar" style="width:30%"></div><small>Team and advisers — 3.507%</small><div class="bar" style="width:3.507%"></div></div><p>Original allocations are not current ownership. Founder and team allocations totalled 33.507bn tokens. At $0.0171 that is $573m of theoretical paper value. First-sale buyers at $0.015 are up 14%; second-sale buyers at $0.05 are down 65.8%; peak buyers lost roughly 95%, before restrictions and costs.</p><h2>03 / Follow the reserve income</h2><div class="scroll"><table><thead><tr><th>Date</th><th>USD1 outstanding ($bn)</th><th>Reserves ($bn)</th></tr></thead><tbody><tr><td>13 Oct 2026</td><td>4.196</td><td>4.205</td></tr><tr><td>31 Oct 2026</td><td>3.847</td><td>3.875</td></tr></tbody></table></div><p>Reported coverage was 100.74% on 31 October; outstanding supply fell 8.3% from 13 October. This is evidence against a blanket claim of no economic substance, not proof of continuous solvency. WLFI is not USD1 and has no established automatic entitlement to reserve income. Reported liquidity-fee buybacks and burns require reconciliation.</p><h2>04 / Reverse valuation</h2><p>At $1.71bn FDV and a hypothetical 20× multiple, WLFI requires $85.5m annual attributable economic benefit. At 4% gross yield on $3.847bn reserves, this is 55.6% of gross reserve income. Neither the multiple nor the entitlement is established.</p><div class="panel calculator"><label>Reserves ($bn) <output></output><input type="range" min="0" max="20" step="0.001" value="3.847"></label><label>Gross yield (%) <output></output><input type="range" min="0" max="8" step="0.25" value="4"></label><label>Net token capture (%) <output></output><input type="range" min="0" max="100" step="1" value="0"></label><label>Multiple <output></output><input type="range" min="0" max="50" step="1" value="20"></label><p class="big result"></p><small>Reserve-income component only; zero capture does not prove zero total token value.</small></div><div class="scroll"><table><thead><tr><th>Price</th><th>Required annual benefit</th></tr></thead><tbody><tr><td>$0.005</td><td>$25m</td></tr><tr><td>$0.01</td><td>$50m</td></tr><tr><td>$0.0171</td><td>$85.5m</td></tr><tr><td>$0.05</td><td>$250m</td></tr><tr><td>$0.1</td><td>$500m</td></tr><tr><td>$0.25</td><td>$1250m</td></tr><tr><td>$1</td><td>$5000m</td></tr></tbody></table></div><h2>05 / Borrowing against your own token</h2><p>Prior reporting described a $75m Dolomite loan secured by about 5bn WLFI, with a reported related-party connection through the CTO. Reported ETH sales of $20m and estimated losses of $19.3m accompanied deleveraging. Remaining debt was reported at $21.5m against 4.99bn WLFI. The company stated a liquidation threshold of $0.00631 and said USD1 reserves were unaffected. These claims need transaction-level verification.</p><div class="panel flow"><div>Own token collateral</div> ↓ <div>Price falls</div> ↓ <div>Collateral coverage falls</div> ↓ <div>Repayment or liquidation</div> ↓ <div>Potential further selling</div></div><h2>06 / Corporate contagion</h2><p>A referenced SEC quarterly filing reported 7.284bn WLFI holdings, $1.457bn acquisition cost, $417.4m September fair value and $13.6m working-capital deficit. At the reference price the unchanged holdings would mark at $124.6m, not necessarily recoverable cash. This does not establish insolvency of WLFI itself.</p><h2>07 / Twelve-month scenarios</h2><div class="scroll"><table><thead><tr><th>Assumption</th><th>Bear</th><th>Base</th><th>Bull</th></tr></thead><tbody><tr><td>Annual benefit</td><td>$10m</td><td>$60m</td><td>$200m</td></tr><tr><td>Multiple</td><td>10×</td><td>20×</td><td>25×</td></tr><tr><td>Price</td><td>$0.001</td><td>$0.012</td><td>$0.05</td></tr><tr><td>Probability</td><td>40%</td><td>45%</td><td>15%</td></tr><tr><td>Return</td><td>−94.2%</td><td>−29.8%</td><td>+192.4%</td></tr></tbody></table></div><p>Illustrative expected price $0.0133; expected return −22.2%; bear-to-bull risk/reward 1:2.04. Total loss remains possible. Probabilities are judgemental, not backtested; targets use 100bn diluted tokens and exclude trading costs.</p><h2>08 / What would change the verdict?</h2><div class="scroll"><table><thead><tr><th>Test</th><th>Proposed trigger</th></tr></thead><tbody><tr><td>Economic capture</td><td>Verified sustainable $85.5m annual benefit</td></tr><tr><td>Leverage</td><td>Remove material own-token-backed borrowing</td></tr><tr><td>Adoption</td><td>Two quarters of organic supply growth</td></tr><tr><td>Governance</td><td>Verify multisig and voting concentration</td></tr><tr><td>Buybacks</td><td>Reconcile funding and burns</td></tr><tr><td>Dilution</td><td>Reconcile supply and unlocks</td></tr><tr><td>Liquidity</td><td>Sustained executable depth</td></tr></tbody></table></div><h2>09 / Verdict and limitations</h2><p><b>HARD AVOID — fundamental investment (provisional).</b> Speculation is not a substitute for economic entitlement. Fraud, malicious contracts and manipulation have not been established. Outstanding: contract audit, wallet clustering, actual revenue, buyback funding, treasury, order books, peer benchmarking and legal review.</p><footer><p>Source verification starting points (not independently refreshed for this edition):</p><a href="https://worldlibertyfinancial.com/">World Liberty Financial</a> · <a href="https://www.bitgo.com/">BitGo</a> · <a href="https://www.sec.gov/Archives/edgar/data/862861/000149315226051057/form10-q.htm">SEC 10-Q</a> · <a href="https://www.coingecko.com/">CoinGecko</a> · <a href="https://www.theblock.co/">The Block</a> · <a href="https://www.reuters.com/">Reuters</a><p>Research draft, not a completed forensic audit. No affiliation or endorsement. Educational analysis; not financial advice.</p></footer></article></main><script>"use strict";document.querySelectorAll(".calculator").forEach(panel=>{const inputs=Array.from(panel.querySelectorAll("input"));function calc(){const [r,y,c,m]=inputs.map(i=>Number(i.value));inputs.forEach(i=>i.previousElementSibling.textContent=i.value);panel.querySelector(".result").textContent="$"+(r*1000*y/100*c/100*m/100000).toFixed(5)+" / WLFI";}inputs.forEach(i=>i.addEventListener("input",calc));calc();});</script></body></html>
+    .byline {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 0;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
+    /* Compact KPI strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border);
+      background: var(--paper);
+      margin-bottom: 20px;
+    }
 
+    .kpi {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border);
+    }
 
+    .kpi:last-child {
+      border-right: none;
+    }
 
-$0bn
+    .kpi-label {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .kpi-val {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Executive Summary Callout */
+    .exec-box {
+      border-left: 3px solid var(--accent);
+      background: var(--paper);
+      padding: 11px 14px;
+      margin-bottom: 22px;
+      font-size: 14.5px;
+    }
+
+    .exec-box strong {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      border-bottom: 1.5px solid var(--navy);
+      padding-bottom: 4px;
+      margin: 24px 0 10px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    /* Compact SVG Flow Diagram Container */
+    .figure {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 12px 14px;
+      margin: 16px 0 20px;
+    }
+
+    .figure-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .figure-sub {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-note {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 8px;
+      border-top: 1px solid #eceae4;
+      padding-top: 6px;
+    }
+
+    /* Dense Editorial Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.38;
+    }
+
+    th {
+      background: var(--navy);
+      color: #ffffff;
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 9px;
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: var(--row-alt);
+    }
+
+    .col-highlight {
+      background: var(--accent-soft) !important;
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+
+    th.col-highlight {
+      background: var(--accent) !important;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-no {
+      background: #e8ecef;
+      color: #334155;
+    }
+
+    .tag-yes {
+      background: #fbe9ec;
+      color: var(--accent);
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .verdict-card {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      background: var(--paper);
+      font-size: 13.5px;
+    }
+
+    .verdict-card h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin: 0 0 5px;
+      color: var(--navy);
+    }
+
+    .verdict-card ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    .verdict-card li {
+      margin-bottom: 4px;
+    }
+
+    .footer {
+      margin-top: 26px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kpi:nth-child(2) {
+        border-right: none;
+      }
+      .kpi:nth-child(1),
+      .kpi:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+      .verdict-grid {
+        grid-template-columns: 1fr;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="kicker">Digital Asset Market Structure &bull; Forensic Briefing</div>
+    <h1>Anatomy of a Collapse: Why WLFI Cratered—and Whether It’s a Cycle or a Rug Pull</h1>
+    <p class="deck">
+      World Liberty Financial’s governance token lost over half its value in 24 hours, plumbing record lows below $0.016. On-chain flows point not to a classic liquidity-drain rug pull, but to reflexive balance-sheet stress, stablecoin peg anxiety, and leveraged liquidation cascades.
+    </p>
+
+    <div class="byline">
+      <span><strong>Field Notes Research</strong> &bull; Market Microstructure Desk</span>
+      <span>Updated: November 29, 2026</span>
+    </div>
+
+    <!-- Compact Metrics Strip -->
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">24h Drawdown</div>
+        <div class="kpi-val">-54% to -57%</div>
+        <div class="kpi-sub">Record low ~$0.0149–$0.0165</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Peak-to-Trough</div>
+        <div class="kpi-val">~-95%</div>
+        <div class="kpi-sub">Down from 2025 highs</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Treasury ETH Sale</div>
+        <div class="kpi-val">~$20.0M</div>
+        <div class="kpi-sub">10,600 ETH + 1,378 mETH</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">USD1 Intraday Low</div>
+        <div class="kpi-val">$0.94</div>
+        <div class="kpi-sub">Recovered near $1.00 peg</div>
+      </div>
+    </div>
+
+    <div class="exec-box">
+      <strong>Core Thesis</strong>
+      WLFI’s collapse was triggered by a defensive deleveraging loop rather than an exit scam. To protect WLFI-backed loans on lending protocol Dolomite from liquidation, treasury wallets sold ~$20M in ETH/mETH at a ~$19.3M realized loss—inadvertently signaling balance-sheet distress that sparked spot dumping, a brief USD1 depeg to $0.94, and cascading long liquidations.
+    </div>
+
+    <h2>1. The Transmission Mechanism: From Treasury Defense to Liquidation Cascade</h2>
+    <p>
+      In thinly cushioned token markets, actions taken to prevent insolvency often trigger the exact panic they aim to avoid. On November 28–29, 2026, four sequential shocks compounded within hours:
+    </p>
+
+    <!-- Compact SVG Flowchart -->
+    <div class="figure">
+      <div class="figure-title">Exhibit 1: WLFI Reflexive Crash Cascade (Nov 28–29, 2026)</div>
+      <div class="figure-sub">How collateral restructuring spilled over into spot order books, USD1 peg stability, and perpetual futures</div>
+      <svg viewBox="0 0 740 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WLFI Crash Cascade Flowchart">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#14284b" />
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#9e1b32" />
+          </marker>
+        </defs>
+
+        <!-- Step 1 -->
+        <rect x="6" y="14" width="164" height="118" rx="3" fill="#faf9f6" stroke="#14284b" stroke-width="1.4" />
+        <rect x="6" y="14" width="164" height="22" fill="#14284b" />
+        <text x="14" y="29" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="bold">1. COLLATERAL STRESS</text>
+        <text x="14" y="52" fill="#1a1a1a" font-family="sans-serif" font-size="11" font-weight="bold">Dolomite Loan Defense</text>
+        <text x="14" y="68" fill="#444444" font-family="sans-serif" font-size="10">• WLFI pledged as loan collateral</text>
+        <text x="14" y="83" fill="#444444" font-family="sans-serif" font-size="10">• Prior downtrend nears trigger</text>
+        <text x="14" y="98" fill="#444444" font-family="sans-serif" font-size="10">• Treasury restructures 3 loans</text>
+        <text x="14" y="113" fill="#14284b" font-family="sans-serif" font-size="10" font-weight="bold">Goal: Cut liq. price to $0.00631</text>
+
+        <line x1="170" y1="73" x2="192" y2="73" stroke="#14284b" stroke-width="1.6" marker-end="url(#arrow)" />
+
+        <!-- Step 2 -->
+        <rect x="195" y="14" width="164" height="118" rx="3" fill="#faf9f6" stroke="#14284b" stroke-width="1.4" />
+        <rect x="195" y="14" width="164" height="22" fill="#14284b" />
+        <text x="203" y="29" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="bold">2. RESERVE LIQUIDATION</text>
+        <text x="203" y="52" fill="#1a1a1a" font-family="sans-serif" font-size="11" font-weight="bold">~$20M ETH / mETH Sold</text>
+        <text x="203" y="68" fill="#444444" font-family="sans-serif" font-size="10">• 10,600 ETH + 1,378 mETH</text>
+        <text x="203" y="83" fill="#444444" font-family="sans-serif" font-size="10">• Realized loss of ~$19.3M</text>
+        <text x="203" y="98" fill="#444444" font-family="sans-serif" font-size="10">• Proceeds pay Dolomite debt</text>
+        <text x="203" y="113" fill="#9e1b32" font-family="sans-serif" font-size="10" font-weight="bold">Signal: Visible treasury distress</text>
+
+        <line x1="359" y1="73" x2="381" y2="73" stroke="#9e1b32" stroke-width="1.6" marker-end="url(#arrow-red)" />
+
+        <!-- Step 3 -->
+        <rect x="384" y="14" width="164" height="118" rx="3" fill="#f7eef0" stroke="#9e1b32" stroke-width="1.4" />
+        <rect x="384" y="14" width="164" height="22" fill="#9e1b32" />
+        <text x="392" y="29" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="bold">3. SPOT &amp; PEG SHOCK</text>
+        <text x="392" y="52" fill="#1a1a1a" font-family="sans-serif" font-size="11" font-weight="bold">Spot Dump &amp; USD1 Slip</text>
+        <text x="392" y="68" fill="#444444" font-family="sans-serif" font-size="10">• -39% drop in ~15m on Binance</text>
+        <text x="392" y="83" fill="#444444" font-family="sans-serif" font-size="10">• USD1 briefly slips to $0.94</text>
+        <text x="392" y="98" fill="#444444" font-family="sans-serif" font-size="10">• Governance dispute overhang</text>
+        <text x="392" y="113" fill="#9e1b32" font-family="sans-serif" font-size="10" font-weight="bold">Effect: Liquidity providers pull back</text>
+
+        <line x1="548" y1="73" x2="570" y2="73" stroke="#9e1b32" stroke-width="1.6" marker-end="url(#arrow-red)" />
+
+        <!-- Step 4 -->
+        <rect x="573" y="14" width="161" height="118" rx="3" fill="#f7eef0" stroke="#9e1b32" stroke-width="1.4" />
+        <rect x="573" y="14" width="161" height="22" fill="#9e1b32" />
+        <text x="581" y="29" fill="#ffffff" font-family="sans-serif" font-size="10.5" font-weight="bold">4. DERIVATIVES FLUSH</text>
+        <text x="581" y="52" fill="#1a1a1a" font-family="sans-serif" font-size="11" font-weight="bold">Long Liquidation Spiral</text>
+        <text x="581" y="68" fill="#444444" font-family="sans-serif" font-size="10">• Leveraged longs forced out</text>
+        <text x="581" y="83" fill="#444444" font-family="sans-serif" font-size="10">• Perp OI contracts sharply</text>
+        <text x="581" y="98" fill="#444444" font-family="sans-serif" font-size="10">• Price breaks below $0.016</text>
+        <text x="581" y="113" fill="#9e1b32" font-family="sans-serif" font-size="10" font-weight="bold">Result: -57% 24h capitulation</text>
+
+        <!-- Feedback loop bottom bar -->
+        <path d="M 653 132 L 653 166 L 88 166 L 88 136" fill="none" stroke="#9e1b32" stroke-width="1.3" stroke-dasharray="4,3" marker-end="url(#arrow-red)" />
+        <rect x="208" y="154" width="324" height="22" rx="2" fill="#ffffff" stroke="#9e1b32" stroke-width="1" />
+        <text x="370" y="169" text-anchor="middle" fill="#9e1b32" font-family="sans-serif" font-size="10.5" font-weight="bold">REFLEXIVE LOOP: Lower WLFI price erodes collateral &amp; confidence</text>
+      </svg>
+      <div class="figure-note">
+        <strong>Source:</strong> On-chain wallet telemetry (Arkham, Lookonchain), exchange derivatives data (CoinGlass), and World Liberty Financial disclosures (Nov 28–29, 2026).
+      </div>
+    </div>
+
+    <h2>2. Causal Breakdown: Four Drivers Behind the Sell-Off</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Driver</th>
+          <th style="width: 39%;">Observed Mechanics</th>
+          <th style="width: 39%;">Market &amp; Balance-Sheet Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Collateral Restructuring</strong></td>
+          <td>Project wallets offloaded 10,600 ETH and 1,378 mETH (~$20M) at a ~$19.3M realized loss to pay down Dolomite debt and merge three loan positions into two.</td>
+          <td>Successfully cut the WLFI loan liquidation threshold to ~$0.00631, but depleted liquid blue-chip reserves and broadcast defensive urgency to traders.</td>
+        </tr>
+        <tr>
+          <td><strong>2. USD1 Stablecoin Wobble</strong></td>
+          <td>Following Dolomite withdrawals and WLFI’s drop, USD1 briefly traded down to ~$0.94 before recovering toward $1.00; Liberty Swap paused USD1 support.</td>
+          <td>Even brief stablecoin depegs trigger institutional risk limits. Management reiterated 1:1 Fidelity-custodied backing, yet confidence took an immediate hit.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Spot &amp; Leverage Cascade</strong></td>
+          <td>Heavy spot selling on Binance erased ~39% in 15 minutes (sliding from ~$0.0345 to ~$0.0211), triggering consecutive long liquidations across perpetuals.</td>
+          <td>Thin order-book depth turned a spot sell wave into a derivatives flush, driving WLFI to an intraday low near $0.0149 before modest stabilization.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Political &amp; Governance Overhang</strong></td>
+          <td>Renewed public friction with backer Justin Sun over token restrictions coincided with fading post-election political momentum and a 100B total supply overhang.</td>
+          <td>Compressed the "political narrative premium" that had sustained valuations above fundamental protocol cash flows since late 2025.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Diagnostic Matrix: Normal Crypto Cycle vs. Reflexive Stress vs. Rug Pull</h2>
+    <p>
+      Retail commentary often reduces every 50%+ drawdown to a "rug pull." Forensically, however, market structure distinguishes between <strong>post-hype cyclical repricing</strong>, <strong>balance-sheet reflexivity</strong>, and <strong>malicious liquidity extraction</strong>:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 20%;">Diagnostic Criterion</th>
+          <th style="width: 25%;">Normal Post-Launch Cycle</th>
+          <th class="col-highlight" style="width: 30%;">WLFI Pattern (Reflexive Stress)</th>
+          <th style="width: 25%;">Classic Rug Pull</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Primary Catalyst</strong></td>
+          <td>Fading launch novelty, macro tightening, scheduled unlock supply.</td>
+          <td class="col-highlight">Collateral debt defense, stablecoin peg wobble, leveraged long flush.</td>
+          <td>Founders drain DEX liquidity pools or exploit mint/admin keys.</td>
+        </tr>
+        <tr>
+          <td><strong>Treasury Token Flow</strong></td>
+          <td>Gradual ecosystem grants or transparent programmatic sales.</td>
+          <td class="col-highlight">Sold outside reserve assets (ETH/mETH) at a loss to avoid dumping WLFI.</td>
+          <td>Insiders dump unlocked native supply directly into exit liquidity.</td>
+        </tr>
+        <tr>
+          <td><strong>On-Chain Footprint</strong></td>
+          <td>Multi-month lower highs and declining speculative volume.</td>
+          <td class="col-highlight">Abrupt volume spike, DeFi loan repayment, derivatives OI wipeout.</td>
+          <td>Near-instant 99% collapse with zero remaining bid depth.</td>
+        </tr>
+        <tr>
+          <td><strong>Team &amp; Operations</strong></td>
+          <td>Continued roadmap shipping and routine treasury reporting.</td>
+          <td class="col-highlight">Active risk containment, public reserve assurances, ongoing disputes.</td>
+          <td>Social channels deleted, developers vanish, operations halt.</td>
+        </tr>
+        <tr>
+          <td><strong>Forensic Verdict</strong></td>
+          <td><span class="tag tag-no">Partial Fit</span> (Macro &amp; unlock drag)</td>
+          <td class="col-highlight"><span class="tag tag-yes">Primary Diagnosis</span></td>
+          <td><span class="tag tag-no">Not Supported</span> by on-chain flows</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Risk Takeaways for Market Participants</h2>
+    <div class="verdict-grid">
+      <div class="verdict-card">
+        <h3>Why It Is Not a Textbook Rug Pull</h3>
+        <ul>
+          <li><strong>Debt repayment over exit:</strong> Proceeds from the $20M ETH sale went to repay Dolomite debt and lower WLFI’s liquidation floor—not to anonymous mixers.</li>
+          <li><strong>No native treasury dump:</strong> WLFI’s team explicitly avoided selling WLFI tokens during the restructuring, absorbing a $19.3M loss on ETH instead.</li>
+          <li><strong>Active counterparty operations:</strong> USD1 redemptions and reserve attestations remained operational despite intraday peg volatility.</li>
+        </ul>
+      </div>
+      <div class="verdict-card">
+        <h3>Why Structural Risk Remains High</h3>
+        <ul>
+          <li><strong>Collateral reflexivity:</strong> Pledging a volatile native governance token to borrow stables creates inherent downward spiral risk during market drawdowns.</li>
+          <li><strong>Reserve depletion:</strong> Selling blue-chip ETH at cyclical lows weakens the non-native balance-sheet cushion available for future shocks.</li>
+          <li><strong>Supply &amp; headline drag:</strong> With ~68% of the 100B max supply still locked and governance disputes unresolved, rallies face heavy overhead resistance.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer">
+      <strong>Disclaimer:</strong> Prepared for informational and market-structure research purposes only. Does not constitute investment, legal, or financial advice.
+    </div>
+  </main>
+</body>
+</html>
