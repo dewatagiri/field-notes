@@ -1,15 +1,671 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MY-KYC Lab</title><style>body{font:16px system-ui;background:#eef3f6;color:#142b3c;margin:auto;max-width:720px;padding:20px}section{background:white;padding:20px;border-radius:14px;margin:14px 0}button,input,select{font:inherit;padding:10px;margin:6px 0;max-width:100%;box-sizing:border-box}button{background:#075b68;color:white;border:0;border-radius:8px}video,img{max-width:100%;max-height:280px}pre{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block}small{color:#52616b}</style><h1>MY-KYC Lab <small>v0.1</small></h1><p>Remote onboarding experiment • NOT identity verification or bank approval. Use synthetic documents only. No uploads, external libraries or persistent storage.</p><section><h2>1. Consent</h2><label><input type="checkbox" id="consent"> I consent to this local test and will use fictional identity data.</label><button id="start">Start session</button><p id="session"></p></section><fieldset id="flow" disabled><section><h2>2. Document intake</h2><label>Document type <select id="kind"><option>MyKad</option><option>Passport</option></select></label><input type="file" id="doc" accept="image/*" capture="environment"><img id="preview" alt="Document preview" hidden><label>Fictional document number <input id="number" autocomplete="off" placeholder="YYMMDD-XX-XXXX"></label><button id="check">Check format</button><p id="format"></p></section><section><h2>3. Camera and intent</h2><button id="camera">Open front camera</button><video id="video" autoplay muted playsinline></video><p id="challenge"></p><label>Enter displayed challenge <input id="answer" autocomplete="off"></label><button id="capture">Capture test frame</button><canvas id="frame" hidden></canvas><p id="camstatus"></p><small>Challenge response and camera capture do not prove liveness or face identity.</small></section><section><h2>4. Evidence report</h2><button id="report">Generate report</button><button id="download" disabled>Export redacted JSON</button><pre id="output"></pre><button id="reset">Clear session</button></section></fieldset><script>
-const $=id=>document.getElementById(id);let sid='',nonce='',stream=null,doc=false,captured=false,response=false,result=null,blobUrl=null,started='';
-function format(kind,value){let s=value.trim().toUpperCase();if(kind==='Passport')return /^[A-Z0-9]{6,12}$/.test(s);s=s.replace(/-/g,'');if(!/^\d{12}$/.test(s))return false;let y=+s.slice(0,2),m=+s.slice(2,4),d=+s.slice(4,6);return [1900+y,2000+y].some(year=>{let t=new Date(Date.UTC(year,m-1,d));return t.getUTCMonth()===m-1&&t.getUTCDate()===d&&t<=new Date()})}
-function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null}
-function invalidate(){result=null;$('download').disabled=true;$('output').textContent=''}
-$('start').onclick=()=>{if(!$('consent').checked)return alert('Consent required');if(sid)return;sid=crypto.randomUUID();started=new Date().toISOString();nonce=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);$('session').textContent='Session '+sid;$('challenge').textContent='Challenge: '+nonce;$('flow').disabled=false;$('start').disabled=true};
-$('doc').onchange=()=>{invalidate();doc=false;if(blobUrl)URL.revokeObjectURL(blobUrl);$('preview').hidden=true;let f=$('doc').files[0];if(!f||!f.type.startsWith('image/')||f.size>10000000)return alert('Choose an image under 10 MB');blobUrl=URL.createObjectURL(f);$('preview').onload=()=>{doc=true;invalidate()};$('preview').onerror=()=>{doc=false;invalidate()};$('preview').src=blobUrl;$('preview').hidden=false};
-$('check').onclick=()=>{$('format').textContent=format($('kind').value,$('number').value)?'Plausible format only — authenticity unknown':'Format invalid'};
-for(let id of ['kind','number','answer'])$(id).oninput=invalidate;
-$('camera').onclick=async()=>{invalidate();stop();captured=false;response=false;try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('video').srcObject=stream;$('camstatus').textContent='Camera open'}catch(e){$('camstatus').textContent='Camera unavailable: '+e.message}};
-$('capture').onclick=()=>{invalidate();if(!stream||!$('video').videoWidth)return alert('Open camera first');let c=$('frame');c.width=$('video').videoWidth;c.height=$('video').videoHeight;c.getContext('2d').drawImage($('video'),0,0);captured=true;response=$('answer').value.trim()===nonce;c.width=c.height=0;stop();$('camstatus').textContent='Frame captured and discarded. Challenge '+(response?'matched':'not matched')};
-$('report').onclick=()=>{result={version:'0.1',session:sid,started,generated:new Date().toISOString(),checks:{consent:$('consent').checked,documentImageDecoded:doc,documentFormatPlausible:format($('kind').value,$('number').value),cameraFrameCaptured:captured,challengeMatchedAtCapture:response,ocr:'NOT IMPLEMENTED',documentAuthenticity:'NOT VERIFIED',faceMatch:'NOT IMPLEMENTED',liveness:'NOT VERIFIED',governmentIdentity:'NOT VERIFIED',aml:'NOT CHECKED'},decision:'UNVERIFIED — manual review required'};$('output').textContent=JSON.stringify(result,null,2);$('download').disabled=false};
-$('download').onclick=()=>{if(!result)return;let u=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='my-kyc-report.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('reset').onclick=()=>{stop();if(blobUrl)URL.revokeObjectURL(blobUrl);location.reload()};$('consent').onchange=()=>{if(sid&&!$('consent').checked)$('reset').click()};window.addEventListener('pagehide',stop);
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MY-KYC Lab v0.2 | Field Notes</title>
+<meta name="description" content="A lab demo of remote identity checks that run on your own phone: MyKad number structure, passport MRZ check digits, on-device OCR, face match and a head-turn liveness challenge. It does not verify identity.">
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#13263a;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #e3e8ee;font-size:13px}
+.brand{font-weight:800;letter-spacing:.12em}
+.top a{color:#0b5cad;text-decoration:none;font-weight:600}
+h1{font-size:34px;line-height:1.15;margin:26px 0 6px;letter-spacing:-.01em}
+h1 small{font-size:15px;color:#5b6b7b;font-weight:600}
+.stand{color:#5b6b7b;margin:0 0 14px}
+.warn{border:3px solid #b42318;background:#fff5f4;color:#8a1c12;border-radius:10px;padding:12px 14px;margin:16px 0;font-weight:600}
+.warn b{display:block;font-size:17px;margin-bottom:2px}
+section{border:1px solid #e3e8ee;border-radius:12px;padding:16px;margin:16px 0}
+h2{font-size:19px;margin:0 0 8px;display:flex;gap:10px;align-items:center}
+h2 .n{background:#0b5cad;color:#fff;font-size:13px;border-radius:6px;padding:2px 8px}
+p{margin:0 0 10px}
+label{display:block;margin:8px 0 4px;font-weight:600;font-size:14px}
+input[type=text],select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #c9d3de;border-radius:8px;background:#fff;color:#13263a}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:64px}
+button{font:600 15px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#0b5cad;color:#fff;border:0;border-radius:8px;padding:12px 14px;margin:8px 8px 0 0;cursor:pointer}
+button.ghost{background:#fff;color:#0b5cad;border:1px solid #0b5cad}
+button:disabled{opacity:.45;cursor:not-allowed}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+fieldset:disabled section{opacity:.55}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>div{flex:1 1 220px}
+.hint{font-size:13px;color:#5b6b7b}
+.status{font-size:14px;color:#0b5cad;min-height:1.4em;margin-top:8px}
+img.preview{display:block;max-width:100%;max-height:260px;margin:10px 0;border-radius:8px;border:1px solid #e3e8ee}
+.cam{position:relative;margin:10px 0;max-width:420px}
+.cam video{width:100%;border-radius:10px;background:#eef2f6;transform:scaleX(-1);display:block}
+.cue{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.92);border-radius:8px;padding:8px 10px;font-weight:800;font-size:20px;text-align:center}
+.dots{display:flex;gap:6px;margin:6px 0}
+.dots span{flex:1;height:6px;border-radius:3px;background:#e3e8ee}
+.dots span.done{background:#7cc796}
+.dots span.now{background:#9db9e6}
+ul.checks{list-style:none;padding:0;margin:8px 0}
+ul.checks li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #f0f3f6;font-size:14px}
+.chip{flex:none;font-size:11px;font-weight:800;letter-spacing:.04em;border-radius:20px;padding:3px 9px;min-width:62px;text-align:center}
+.ok{background:#e6f5ec;color:#1e6b3a}
+.bad{background:#fde9ea;color:#a8323a}
+.rev{background:#ebeff7;color:#34507a}
+.na{background:#f2f4f6;color:#6b7785}
+.route{border-radius:10px;padding:12px 14px;margin:10px 0;font-weight:800;font-size:18px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f7f9fb;border:1px solid #e3e8ee;border-radius:8px;padding:10px;font-size:12px;max-height:320px;overflow:auto}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin:8px 0 4px}
+.flow span{border:1px solid #c9d3de;border-radius:6px;padding:4px 7px;background:#fff}
+.flow span.lab{background:#eef5fc;border-color:#9db9e6}
+.flow span.off{color:#8a96a3;border-style:dashed}
+.flow i{color:#8a96a3;font-style:normal}
+footer{margin-top:28px;border-top:1px solid #e3e8ee;padding-top:14px;font-size:13px;color:#5b6b7b}
+footer h3{font-size:14px;color:#13263a;margin:12px 0 4px}
+footer a{color:#0b5cad}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span class="brand">FIELD NOTES · LAB</span><a href="https://github.com/dewatagiri/field-notes/tree/main/my-kyc">Source &amp; review</a></div>
+
+<h1>MY-KYC Lab <small>v0.2</small></h1>
+<p class="stand">How a phone can check a document, a face and a live person, step by step. Everything runs on your phone. Nothing is uploaded.</p>
+
+<div class="warn"><b>Lab demo. Not identity verification.</b>Use a specimen or fictional document only. This page does not check government records, does not detect forgeries and is not a bank product.</div>
+
+<div class="flow" aria-label="What this lab covers">
+  <span class="lab">Document number</span><i>→</i><span class="lab">OCR read</span><i>→</i><span class="lab">Face on document</span><i>→</i><span class="lab">Live challenge</span><i>→</i><span class="lab">Face match</span><i>→</i><span class="lab">Routing</span><i>·</i><span class="off">JPN / MyDigital ID</span><span class="off">Forgery checks</span><span class="off">AML screening</span><span class="off">Existing-account transfer</span>
+</div>
+<p class="hint">Solid boxes run here. Dashed boxes need licences, data access or certified tools this lab does not have.</p>
+
+<section>
+  <h2><span class="n">1</span>Consent</h2>
+  <label style="font-weight:400"><input type="checkbox" id="consent"> I agree to run this test on my own phone and will use a specimen or fictional document.</label>
+  <button id="start">Start session</button>
+  <p class="hint" id="session"></p>
+</section>
+
+<fieldset id="flow" disabled>
+<section>
+  <h2><span class="n">2</span>Document</h2>
+  <div class="row">
+    <div><label for="kind">Document type</label>
+      <select id="kind"><option value="MyKad">MyKad</option><option value="Passport">Passport (photo page)</option></select></div>
+  </div>
+  <label for="doc">Photo of the document</label>
+  <input type="file" id="doc" accept="image/*">
+  <img id="preview" class="preview" alt="Document photo preview" hidden>
+  <button id="ocr" class="ghost" disabled>Read document (on-device OCR)</button>
+  <div id="mykadBox">
+    <div class="row">
+      <div><label for="number">MyKad number you declare</label><input type="text" id="number" inputmode="numeric" autocomplete="off" placeholder="YYMMDD-PB-####"></div>
+      <div><label for="ocrNumber">Number read off the card</label><input type="text" id="ocrNumber" readonly placeholder="Run OCR"></div>
+    </div>
+  </div>
+  <div id="mrzBox" hidden>
+    <label for="mrz">Machine-readable zone (the two lines at the bottom)</label>
+    <textarea id="mrz" spellcheck="false" autocomplete="off" placeholder="P&lt;MYS...&#10;A12345678..."></textarea>
+    <p class="hint">OCR fills this in. You can correct it by hand.</p>
+  </div>
+  <button id="checkDoc">Check document</button>
+  <div class="status" id="docStatus" aria-live="polite"></div>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Live challenge and selfie</h2>
+  <p>You will get a random order of moves: look straight, turn left, turn right, smile. The phone watches your face points to see each move.</p>
+  <button id="live">Start camera challenge</button>
+  <div class="cam" id="camBox" hidden>
+    <video id="video" autoplay muted playsinline></video>
+    <div class="cue" id="cue">Getting ready…</div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="status" id="liveStatus" aria-live="polite"></div>
+  <p class="hint">A replayed video, a mask or a virtual camera can fool a browser check like this. Banks use certified liveness tools tested to ISO/IEC 30107-3.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Result</h2>
+  <div id="route" class="route na">Not run yet</div>
+  <ul class="checks" id="checks"></ul>
+  <button id="report">Build report</button>
+  <button id="download" class="ghost" disabled>Download report (JSON)</button>
+  <button id="reset" class="ghost">Clear everything</button>
+  <pre id="output" hidden></pre>
+</section>
+</fieldset>
+
+<footer>
+  <h3>Privacy</h3>
+  <p>Your photo and camera frames stay in this browser tab. They are never uploaded or saved, and closing the tab clears them. On first use the page downloads open-source OCR and face models (about 15 MB) from the jsDelivr public CDN. The downloaded report holds no image, name, ID number or date of birth. The design follows the data-minimisation spirit of Malaysia's Personal Data Protection Act 2010 (as amended in 2024) and Indonesia's UU PDP (Law 27 of 2022). It is not a compliance certification.</p>
+  <h3>What this is not</h3>
+  <p>Not an e-KYC solution under Bank Negara Malaysia's e-KYC policy document. Not connected to JPN or MyDigital ID. Face match thresholds come from the open-source library and have not been tested on MyKad photos. The routing at the end is lab logic only.</p>
+  <h3>Credits</h3>
+  <p>OCR: Tesseract.js (Apache-2.0). Face detection, landmarks and matching: @vladmandic/face-api (MIT). Personal project by Azman Taufik. Views are my own, not affiliated with any organisation.</p>
+</footer>
+</div>
+
+<script>
+'use strict';
+/* ---------- Pinned third-party code (loaded only after consent) ---------- */
+const CDN = {
+  faceapi: {
+    src: 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',
+    integrity: 'sha384-M5nePoB6/w/a9JhtegEibSLGiJy/+QMZZMfvcxjWVCQW/HPwrQ7i21V/Px/8AyVA'
+  },
+  faceModels: 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/',
+  tesseract: {
+    src: 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js',
+    integrity: 'sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM'
+  },
+  tessWorker: 'https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/worker.min.js',
+  tessCore: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@7.0.0',
+  tessLang: 'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int'
+};
+
+/* ---------- Pure checks (no DOM; tested in tests/) ---------- */
+const KYC = (() => {
+  const range = (a, b) => Array.from({length: b - a + 1}, (_, i) => a + i);
+  // JPN place-of-birth (PB) codes. Unused: 00, 17-20, 69, 70, 73, 80, 81, 94-97.
+  const PB_VALID = new Set([...range(1, 16), ...range(21, 59), ...range(60, 68), 71, 72, ...range(74, 79), ...range(82, 93), 98, 99]);
+  const PB_STATE = {
+    'Johor': [1, 21, 22, 23, 24], 'Kedah': [2, 25, 26, 27], 'Kelantan': [3, 28, 29], 'Melaka': [4, 30],
+    'Negeri Sembilan': [5, 31, 59], 'Pahang': [6, 32, 33], 'Pulau Pinang': [7, 34, 35], 'Perak': [8, 36, 37, 38, 39],
+    'Perlis': [9, 40], 'Selangor': [10, 41, 42, 43, 44], 'Terengganu': [11, 45, 46], 'Sabah': [12, 47, 48, 49],
+    'Sarawak': [13, 50, 51, 52, 53], 'WP Kuala Lumpur': [14, 54, 55, 56, 57], 'WP Labuan': [15, 58], 'WP Putrajaya': [16]
+  };
+  function pbLabel(n) {
+    for (const [state, codes] of Object.entries(PB_STATE)) if (codes.includes(n)) return 'born in ' + state;
+    if (n === 82) return 'state of birth unknown';
+    return PB_VALID.has(n) ? 'born outside Malaysia' : null;
+  }
+  function realDate(Y, m, d) {
+    const t = new Date(Date.UTC(Y, m - 1, d));
+    return t.getUTCFullYear() === Y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d ? t : null;
+  }
+
+  function checkMyKad(input, today = new Date()) {
+    const s = String(input || '').replace(/[\s-]/g, '');
+    const r = {ok: false, digits12: false, dateValid: false, pbValid: false, pbLabel: null, normalised: null, reasons: []};
+    if (!/^\d{12}$/.test(s)) { r.reasons.push('Must be 12 digits: YYMMDD-PB-####.'); return r; }
+    r.digits12 = true;
+    r.normalised = s.slice(0, 6) + '-' + s.slice(6, 8) + '-' + s.slice(8);
+    const y = +s.slice(0, 2), m = +s.slice(2, 4), d = +s.slice(4, 6);
+    r.dateValid = [2000 + y, 1900 + y].some(Y => { const t = realDate(Y, m, d); return t && t <= today; });
+    if (!r.dateValid) r.reasons.push('First 6 digits are not a real past date.');
+    const pb = +s.slice(6, 8);
+    r.pbValid = PB_VALID.has(pb);
+    r.pbLabel = pbLabel(pb);
+    if (!r.pbValid) r.reasons.push('Digits 7-8 (' + s.slice(6, 8) + ') are not a JPN place-of-birth code.');
+    r.ok = r.dateValid && r.pbValid;
+    return r;
+  }
+
+  // Pull a MyKad-shaped number out of OCR text, fixing common OCR letter/digit swaps.
+  function findMyKadNumber(text) {
+    const t = String(text || '').replace(/[Oo]/g, '0').replace(/[Il|]/g, '1').replace(/[Ss](?=\d)/g, '5');
+    const m = t.match(/(\d{6})\s*[-–]?\s*(\d{2})\s*[-–]?\s*(\d{4})/);
+    return m ? m[1] + '-' + m[2] + '-' + m[3] : null;
+  }
+  const digitsOnly = s => String(s || '').replace(/\D/g, '');
+
+  /* ICAO 9303 machine-readable zone, TD3 (passport): weights 7-3-1. */
+  function mrzValue(c) {
+    if (c === '<') return 0;
+    if (c >= '0' && c <= '9') return c.charCodeAt(0) - 48;
+    if (c >= 'A' && c <= 'Z') return c.charCodeAt(0) - 55;
+    return -1;
+  }
+  function mrzCheckDigit(str) {
+    const w = [7, 3, 1]; let sum = 0;
+    for (let i = 0; i < str.length; i++) { const v = mrzValue(str[i]); if (v < 0) return -1; sum += v * w[i % 3]; }
+    return sum % 10;
+  }
+  const cd = ch => (ch === '<' ? 0 : /\d/.test(ch) ? +ch : NaN);
+
+  function findMrzLines(text) {
+    const lines = String(text || '').toUpperCase().replace(/[«‹]/g, '<<').split(/\r?\n/)
+      .map(l => l.replace(/\s+/g, '')).filter(l => l.length >= 30 && /^[A-Z0-9<]+$/.test(l) && l.includes('<'));
+    const i = lines.findIndex(l => /^P[A-Z<]/.test(l));
+    if (i >= 0 && lines[i + 1]) return [lines[i], lines[i + 1]];
+    return lines.length >= 2 ? lines.slice(-2) : lines;
+  }
+
+  /* OCR often swaps 0/O, 1/I, 5/S, 8/B. Fix only what the MRZ layout makes certain
+     (digit-only and letter-only fields), then use the check digits to settle O/0 in the
+     document number. Used on OCR output only: typed MRZ is checked as typed. */
+  const TO_DIGIT = {O: '0', Q: '0', D: '0', I: '1', L: '1', Z: '2', S: '5', B: '8', G: '6'};
+  const TO_ALPHA = {'0': 'O', '1': 'I', '2': 'Z', '5': 'S', '8': 'B'};
+  function repairMrz(lines) {
+    if (lines.length < 2) return lines;
+    const l1 = lines[0].replace(/[0-9]/g, ch => TO_ALPHA[ch] || ch);
+    const a = lines[1].padEnd(44, '<').slice(0, 44).split('');
+    for (const i of [9, ...range(13, 19), ...range(21, 27), 42, 43]) if (TO_DIGIT[a[i]]) a[i] = TO_DIGIT[a[i]];
+    for (const i of [10, 11, 12]) if (TO_ALPHA[a[i]]) a[i] = TO_ALPHA[a[i]];
+    const doc = a.slice(0, 9), amb = doc.map((ch, i) => ('O0'.includes(ch) ? i : -1)).filter(i => i >= 0);
+    const rest = a.slice(13, 20).join('') + a.slice(21, 43).join('');
+    if (mrzCheckDigit(doc.join('')) !== cd(a[9]) && amb.length && amb.length <= 10) {
+      let best = null, bestDigits = -1;
+      for (let mask = 0; mask < (1 << amb.length); mask++) {
+        const f = doc.slice(); amb.forEach((p, k) => { f[p] = (mask >> k) & 1 ? '0' : 'O'; });
+        const s = f.join('');
+        if (mrzCheckDigit(s) !== cd(a[9]) || mrzCheckDigit(s + a[9] + rest) !== cd(a[43])) continue;
+        const digits = f.filter(ch => /\d/.test(ch)).length;
+        if (digits > bestDigits) { best = f; bestDigits = digits; }
+      }
+      if (best) a.splice(0, 9, ...best);
+    }
+    return [l1, a.join('')];
+  }
+
+  function checkMRZ(text, today = new Date()) {
+    const r = {found: false, ok: false, lengthOk: false, checks: null, expired: null, nationality: null, issuer: null, reasons: []};
+    const lines = findMrzLines(text);
+    if (lines.length < 2) { r.reasons.push('No passport MRZ found (two 44-character lines).'); return r; }
+    const [l1, l2] = lines;
+    r.found = true;
+    r.lengthOk = l1.length === 44 && l2.length === 44;
+    if (!r.lengthOk) r.reasons.push('Each MRZ line must be 44 characters (found ' + l1.length + ' and ' + l2.length + ').');
+    const L = l2.padEnd(44, '<').slice(0, 44);
+    r.issuer = l1.slice(2, 5).replace(/</g, '');
+    r.nationality = L.slice(10, 13).replace(/</g, '');
+    r.checks = {
+      documentNumber: mrzCheckDigit(L.slice(0, 9)) === cd(L[9]),
+      birthDate: mrzCheckDigit(L.slice(13, 19)) === cd(L[19]),
+      expiryDate: mrzCheckDigit(L.slice(21, 27)) === cd(L[27]),
+      personalNumber: mrzCheckDigit(L.slice(28, 42)) === cd(L[42]),
+      composite: mrzCheckDigit(L.slice(0, 10) + L.slice(13, 20) + L.slice(21, 43)) === cd(L[43])
+    };
+    for (const [k, v] of Object.entries(r.checks)) if (!v) r.reasons.push('Check digit failed: ' + k + '.');
+    const ey = +L.slice(21, 23), em = +L.slice(23, 25), ed = +L.slice(25, 27);
+    const exp = realDate(2000 + ey, em, ed);
+    if (!exp) r.reasons.push('Expiry date is not a real date.');
+    else { r.expired = exp < today; if (r.expired) r.reasons.push('Passport has expired.'); }
+    const by = +L.slice(13, 15), bm = +L.slice(15, 17), bd = +L.slice(17, 19);
+    let dob = realDate(2000 + by, bm, bd);
+    if (!dob || dob > today) dob = realDate(1900 + by, bm, bd);
+    if (!dob) r.reasons.push('Birth date is not a real date.');
+    r.ok = r.lengthOk && Object.values(r.checks).every(Boolean) && r.expired === false && !!dob;
+    return r;
+  }
+
+  /* Head pose from 68 face points: where the nose tip sits between the outer eye corners.
+     Raw (unmirrored) camera frames: when the person turns to THEIR left, the nose moves to image right. */
+  function yawRatio(pts) {
+    const L = pts[36], R = pts[45], N = pts[30];
+    const w = R.x - L.x;
+    return w > 0 ? (N.x - L.x) / w : null;
+  }
+  function poseOf(ratio) {
+    if (ratio == null) return 'none';
+    if (ratio > 0.64) return 'LEFT';
+    if (ratio < 0.36) return 'RIGHT';
+    if (Math.abs(ratio - 0.5) < 0.08) return 'CENTER';
+    return 'between';
+  }
+
+  const STEP_TIMEOUT_MS = 12000, HOLD_FRAMES = 3;
+  function makeSequence(rand) {
+    const s = ['LEFT', 'RIGHT', 'SMILE'];
+    for (let i = s.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [s[i], s[j]] = [s[j], s[i]]; }
+    return ['CENTER', ...s];
+  }
+  function newLiveness(seq, now) {
+    return {seq, idx: 0, streak: 0, stepStart: now, done: false, failed: null, multiFace: false, noFaceFrames: 0, stepMs: [], justCompleted: null};
+  }
+  // f = {faces, pose, happy}
+  function stepLiveness(s, f, now) {
+    s.justCompleted = null;
+    if (s.done || s.failed) return s;
+    if (f.faces > 1) s.multiFace = true;
+    if (f.faces === 0) s.noFaceFrames++;
+    const want = s.seq[s.idx];
+    const hit = f.faces === 1 && (want === 'SMILE' ? f.happy > 0.7 && f.pose !== 'LEFT' && f.pose !== 'RIGHT' : f.pose === want);
+    s.streak = hit ? s.streak + 1 : 0;
+    if (s.streak >= HOLD_FRAMES) {
+      s.stepMs.push(Math.round(now - s.stepStart));
+      s.justCompleted = want; s.idx++; s.streak = 0; s.stepStart = now;
+      if (s.idx >= s.seq.length) s.done = true;
+    } else if (now - s.stepStart > STEP_TIMEOUT_MS) {
+      s.failed = 'Timed out waiting for: ' + want;
+    }
+    return s;
+  }
+
+  // Bands follow the face-api convention (0.6 = usual cut-off). Not calibrated for MyKad photos.
+  function matchBand(d) {
+    if (d == null || Number.isNaN(d)) return 'not run';
+    if (d < 0.45) return 'strong';
+    if (d < 0.6) return 'weak';
+    return 'no match';
+  }
+  const VIRTUAL_CAM = /virtual|obs|manycam|snap camera|xsplit|droidcam|epoccam|camo\b|iriun|vcam|splitcam/i;
+  const looksVirtual = label => VIRTUAL_CAM.test(String(label || ''));
+
+  // Lab routing: the same pass / review / reject idea a real risk engine uses. Not calibrated.
+  function decide(c) {
+    const fail = [], review = [];
+    if (c.docType === 'MyKad') {
+      if (!c.mykad) review.push('MyKad number not checked');
+      else if (!c.mykad.ok) fail.push('MyKad number structure is invalid');
+      if (c.ocrNumberMatch === false) fail.push('Declared number differs from the number read off the card');
+      else if (c.ocrNumberMatch == null) review.push('Number not read off the card');
+    } else {
+      if (!c.mrz || !c.mrz.found) review.push('Passport MRZ not checked');
+      else if (!c.mrz.ok) fail.push('Passport MRZ failed (' + c.mrz.reasons.join(' ') + ')');
+    }
+    if (c.docFace === false) fail.push('No face found on the document photo');
+    else if (c.docFace == null) review.push('Document photo not checked for a face');
+    if (!c.liveness) review.push('Live challenge not done');
+    else {
+      if (!c.liveness.passed) fail.push('Live challenge failed');
+      if (c.liveness.multiFace) fail.push('More than one face seen');
+      if (c.liveness.sameFace === false) fail.push('Face changed during the challenge');
+    }
+    if (c.virtualCamera) fail.push('Camera name looks like a virtual camera');
+    const band = matchBand(c.faceDistance);
+    if (band === 'no match') fail.push('Selfie does not match the document photo');
+    else if (band === 'weak') review.push('Weak similarity between selfie and document photo');
+    else if (band === 'not run') review.push('Face match not run');
+    const route = fail.length ? 'REJECT OR RETRY' : review.length ? 'HUMAN REVIEW' : 'AUTO-PASS (lab logic only)';
+    return {route, fail, review};
+  }
+
+  function buildReport(ctx) {
+    const c = ctx.checks, dec = decide(c);
+    return {
+      tool: 'MY-KYC Lab', version: '0.2', session: ctx.sid, started: ctx.started, generated: new Date().toISOString(),
+      documentType: c.docType,
+      checks: {
+        myKadStructure: c.mykad ? {twelveDigits: c.mykad.digits12, realBirthDate: c.mykad.dateValid, placeOfBirthCodeValid: c.mykad.pbValid} : null,
+        declaredMatchesOcr: c.ocrNumberMatch,
+        passportMrz: c.mrz ? {found: c.mrz.found, lineLengthOk: c.mrz.lengthOk, checkDigits: c.mrz.checks, expired: c.mrz.expired} : null,
+        faceOnDocument: c.docFace,
+        liveChallenge: c.liveness ? {passed: c.liveness.passed, sequence: c.liveness.seq, stepMs: c.liveness.stepMs, multipleFaces: c.liveness.multiFace, sameFaceThroughout: c.liveness.sameFace, failure: c.liveness.failed || null} : null,
+        faceDistance: c.faceDistance == null ? null : Math.round(c.faceDistance * 1000) / 1000,
+        faceBand: matchBand(c.faceDistance),
+        cameraNameLooksVirtual: c.virtualCamera
+      },
+      notDone: {
+        documentAuthenticity: 'NOT VERIFIED (no hologram, print, chip or forgery checks)',
+        governmentRecordMatch: 'NOT VERIFIED (needs authorised JPN or MyDigital ID access)',
+        presentationAttackDetection: 'NOT TESTED (no ISO/IEC 30107-3 evaluation; replay, mask and injection attacks not blocked)',
+        existingAccountCreditTransfer: 'NOT DONE (BNM e-KYC policy, Appendix 4)',
+        amlSanctionsScreening: 'NOT CHECKED'
+      },
+      labRouting: dec.route, failReasons: dec.fail, reviewReasons: dec.review,
+      decision: 'UNVERIFIED: lab demo, not a KYC decision',
+      privacy: 'No image, name, ID number or date of birth is included in this report.'
+    };
+  }
+
+  return {checkMyKad, findMyKadNumber, digitsOnly, mrzCheckDigit, findMrzLines, repairMrz, checkMRZ, yawRatio, poseOf,
+          makeSequence, newLiveness, stepLiveness, matchBand, looksVirtual, decide, buildReport, STEP_TIMEOUT_MS};
+})();
+
+/* ---------- Page wiring ---------- */
+const $ = id => document.getElementById(id);
+const state = {sid: '', started: '', docImg: null, docDescriptor: null, selfieDescriptor: null, stream: null, report: null,
+  checks: {docType: 'MyKad', mykad: null, ocrNumberMatch: null, mrz: null, docFace: null, liveness: null, faceDistance: null, virtualCamera: false}};
+const CUES = {CENTER: 'Look straight at the camera', LEFT: 'Turn your head to your LEFT', RIGHT: 'Turn your head to your RIGHT', SMILE: 'Smile'};
+
+function secureRandom() { return crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296; }
+
+function loadScript(src, integrity) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.crossOrigin = 'anonymous'; if (integrity) s.integrity = integrity;
+    s.onload = resolve; s.onerror = () => reject(new Error('Could not load ' + src.split('/npm/')[1]));
+    document.head.appendChild(s);
+  });
+}
+let faceReady = null, ocrReady = null;
+function ensureFace(say) {
+  if (!faceReady) {
+    faceReady = (async () => {
+      say('Loading face models (about 8 MB, first time only)…');
+      await loadScript(CDN.faceapi.src, CDN.faceapi.integrity);
+      await faceapi.tf.ready();
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(CDN.faceModels),
+        faceapi.nets.faceLandmark68TinyNet.loadFromUri(CDN.faceModels),
+        faceapi.nets.faceRecognitionNet.loadFromUri(CDN.faceModels),
+        faceapi.nets.faceExpressionNet.loadFromUri(CDN.faceModels)
+      ]);
+    })();
+    faceReady.catch(() => { faceReady = null; });
+  }
+  return faceReady;
+}
+function ensureOcr(say) {
+  if (!ocrReady) {
+    ocrReady = (async () => {
+      say('Loading OCR (about 7 MB, first time only)…');
+      await loadScript(CDN.tesseract.src, CDN.tesseract.integrity);
+      return Tesseract.createWorker('eng', 1, {
+        workerPath: CDN.tessWorker, corePath: CDN.tessCore, langPath: CDN.tessLang,
+        logger: m => { if (m.status === 'recognizing text') say('Reading… ' + Math.round(m.progress * 100) + '%'); }
+      });
+    })();
+    ocrReady.catch(() => { ocrReady = null; });
+  }
+  return ocrReady;
+}
+function toCanvas(src, maxSide) {
+  const w = src.videoWidth || src.naturalWidth || src.width, h = src.videoHeight || src.naturalHeight || src.height;
+  const k = Math.min(1, maxSide / Math.max(w, h));
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+const sayDoc = t => { $('docStatus').textContent = t; };
+const sayLive = t => { $('liveStatus').textContent = t; };
+
+function render() {
+  const c = state.checks, dec = KYC.decide(c), items = [];
+  const add = (cls, label, text) => items.push('<li><span class="chip ' + cls + '">' + label + '</span><span>' + text + '</span></li>');
+  if (c.docType === 'MyKad') {
+    if (c.mykad) add(c.mykad.ok ? 'ok' : 'bad', c.mykad.ok ? 'PASS' : 'FAIL', c.mykad.ok ? 'MyKad number structure is valid (' + c.mykad.pbLabel + '). Format only: it does not prove the number exists.' : c.mykad.reasons.join(' '));
+    else add('na', 'NOT RUN', 'MyKad number structure');
+    if (c.ocrNumberMatch === true) add('ok', 'PASS', 'Declared number matches the number read off the card.');
+    else if (c.ocrNumberMatch === false) add('bad', 'FAIL', 'Declared number does not match the number read off the card.');
+    else add('rev', 'REVIEW', 'Number not read off the card yet (run OCR).');
+  } else if (c.mrz) {
+    add(c.mrz.ok ? 'ok' : 'bad', c.mrz.ok ? 'PASS' : 'FAIL', c.mrz.ok ? 'MRZ check digits all correct and passport not expired (issuer ' + (c.mrz.issuer || '?') + '). Data consistency only, not authenticity.' : c.mrz.reasons.join(' '));
+  } else add('na', 'NOT RUN', 'Passport MRZ check digits');
+  if (c.docFace === true) add('ok', 'PASS', 'A face was found on the document photo.');
+  else if (c.docFace === false) add('bad', 'FAIL', 'No face found on the document photo.');
+  else add('na', 'NOT RUN', 'Face on document');
+  if (c.liveness) {
+    add(c.liveness.passed ? 'ok' : 'bad', c.liveness.passed ? 'PASS' : 'FAIL', c.liveness.passed ? 'Live challenge done in random order: ' + c.liveness.seq.join(' → ') + '.' : 'Live challenge failed: ' + c.liveness.failed);
+    if (c.liveness.sameFace === false) add('bad', 'FAIL', 'The face at the end differs from the face at the start.');
+    if (c.liveness.multiFace) add('bad', 'FAIL', 'More than one face appeared during the challenge.');
+  } else add('na', 'NOT RUN', 'Live challenge');
+  if (c.virtualCamera) add('bad', 'FAIL', 'Camera name looks like a virtual camera.');
+  const band = KYC.matchBand(c.faceDistance);
+  if (band === 'not run') add('na', 'NOT RUN', 'Face match (needs a face on the document and a passed challenge)');
+  else add(band === 'strong' ? 'ok' : band === 'weak' ? 'rev' : 'bad', band === 'strong' ? 'PASS' : band === 'weak' ? 'REVIEW' : 'FAIL',
+    'Face distance ' + c.faceDistance.toFixed(3) + ' (' + band + '; below 0.6 usually means same person). Threshold not tested on MyKad photos.');
+  add('na', 'NOT DONE', 'Government record match (JPN / MyDigital ID), forgery checks, AML screening, existing-account transfer.');
+  $('checks').innerHTML = items.join('');
+  const r = $('route');
+  r.textContent = 'Lab routing: ' + dec.route;
+  r.className = 'route ' + (dec.fail.length ? 'bad' : dec.review.length ? 'rev' : 'ok');
+  state.report = null; $('download').disabled = true; $('output').hidden = true;
+}
+
+function setKind() {
+  state.checks.docType = $('kind').value;
+  const passport = state.checks.docType === 'Passport';
+  $('mykadBox').hidden = passport; $('mrzBox').hidden = !passport;
+  state.checks.mykad = null; state.checks.mrz = null; state.checks.ocrNumberMatch = null;
+  render();
+}
+
+async function findDocFace() {
+  if (!state.docImg) return;
+  try {
+    await ensureFace(sayDoc);
+    sayDoc('Looking for a face on the document…');
+    const canvas = toCanvas(state.docImg, 1280);
+    const found = await faceapi.detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions({inputSize: 608, scoreThreshold: 0.3}))
+      .withFaceLandmarks(true).withFaceDescriptors();
+    found.sort((a, b) => b.detection.box.area - a.detection.box.area);
+    state.checks.docFace = found.length > 0;
+    state.docDescriptor = found.length ? found[0].descriptor : null;
+    sayDoc(found.length ? 'Face found on the document.' : 'No face found on the document. Try a sharper, closer photo.');
+    matchFaces();
+  } catch (e) { sayDoc('Face models could not load: ' + e.message); }
+  render();
+}
+
+function matchFaces() {
+  if (state.docDescriptor && state.selfieDescriptor) state.checks.faceDistance = faceapi.euclideanDistance(state.docDescriptor, state.selfieDescriptor);
+}
+
+function checkDocument() {
+  const c = state.checks;
+  if (c.docType === 'MyKad') {
+    c.mykad = KYC.checkMyKad($('number').value);
+    const read = KYC.digitsOnly($('ocrNumber').value);
+    c.ocrNumberMatch = read ? (read === KYC.digitsOnly($('number').value)) : null;
+    sayDoc(c.mykad.ok ? 'Number structure checked.' : 'Number structure failed.');
+  } else {
+    c.mrz = KYC.checkMRZ($('mrz').value);
+    sayDoc(c.mrz.found ? 'MRZ checked.' : 'No MRZ found. Run OCR or type the two lines.');
+  }
+  render();
+}
+
+async function runOcr() {
+  if (!state.docImg) return;
+  $('ocr').disabled = true;
+  try {
+    const worker = await ensureOcr(sayDoc);
+    const canvas = toCanvas(state.docImg, 1600);
+    if (state.checks.docType === 'MyKad') {
+      await worker.setParameters({tessedit_char_whitelist: ''});
+      const {data} = await worker.recognize(canvas);
+      const n = KYC.findMyKadNumber(data.text);
+      $('ocrNumber').value = n || '';
+      sayDoc(n ? 'Number read off the card. Now type the number you declare and press Check.' : 'Could not read a 12-digit number. Try a flatter, sharper photo.');
+    } else {
+      const crop = document.createElement('canvas');
+      const top = Math.round(canvas.height * 0.65);
+      crop.width = canvas.width; crop.height = canvas.height - top;
+      crop.getContext('2d').drawImage(canvas, 0, top, canvas.width, crop.height, 0, 0, canvas.width, crop.height);
+      await worker.setParameters({tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<'});
+      const {data} = await worker.recognize(crop);
+      await worker.setParameters({tessedit_char_whitelist: ''});
+      const lines = KYC.repairMrz(KYC.findMrzLines(data.text));
+      $('mrz').value = lines.join('\n');
+      sayDoc(lines.length >= 2 ? 'MRZ read. Check it, then press Check document.' : 'Could not find the MRZ. Type the two lines by hand.');
+    }
+  } catch (e) { sayDoc('OCR failed: ' + e.message); }
+  $('ocr').disabled = !state.docImg;
+  state.checks.ocrNumberMatch = null; state.checks.mykad = null; state.checks.mrz = null;
+  render();
+}
+
+function stopCamera() {
+  if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+  state.stream = null; $('video').srcObject = null;
+}
+
+async function describe(canvas) {
+  const d = await faceapi.detectSingleFace(canvas, new faceapi.TinyFaceDetectorOptions({inputSize: 416, scoreThreshold: 0.4}))
+    .withFaceLandmarks(true).withFaceDescriptor();
+  return d ? d.descriptor : null;
+}
+
+async function runLiveness() {
+  $('live').disabled = true;
+  sayLive('Starting camera…');
+  state.checks.liveness = null; state.selfieDescriptor = null; state.checks.faceDistance = null; render();
+  try {
+    await ensureFace(sayLive);
+    stopCamera();
+    state.stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: 'user', width: {ideal: 640}, height: {ideal: 480}}, audio: false});
+    const track = state.stream.getVideoTracks()[0];
+    state.checks.virtualCamera = KYC.looksVirtual(track && track.label);
+    const v = $('video'); $('camBox').hidden = false; v.srcObject = state.stream;
+    $('camBox').scrollIntoView({behavior: 'smooth', block: 'center'});
+    await v.play().catch(() => {});
+    await new Promise(r => { if (v.readyState >= 2) r(); else v.onloadeddata = r; });
+    const seq = KYC.makeSequence(secureRandom);
+    const s = KYC.newLiveness(seq, performance.now());
+    $('dots').innerHTML = seq.map(() => '<span></span>').join('');
+    let firstFrame = null, lastFrame = null;
+    sayLive('Follow the instruction on the video.');
+    const opts = new faceapi.TinyFaceDetectorOptions({inputSize: 320, scoreThreshold: 0.5});
+    while (!s.done && !s.failed && state.stream) {
+      if (v.paused) v.play().catch(() => {}); // browsers pause muted video that scrolls out of view
+      const res = await faceapi.detectAllFaces(v, opts).withFaceLandmarks(true).withFaceExpressions();
+      const f = {faces: res.length, pose: 'none', happy: 0};
+      if (res.length === 1) { f.pose = KYC.poseOf(KYC.yawRatio(res[0].landmarks.positions)); f.happy = res[0].expressions.happy; }
+      KYC.stepLiveness(s, f, performance.now());
+      if (s.justCompleted === 'CENTER') firstFrame = toCanvas(v, 640);
+      if (s.done) lastFrame = toCanvas(v, 640);
+      $('cue').textContent = s.done ? 'Done' : s.failed ? 'Stopped' : (f.faces === 0 ? 'Show your face' : f.faces > 1 ? 'Only one face, please' : CUES[s.seq[s.idx]]);
+      [...$('dots').children].forEach((d, i) => { d.className = i < s.idx ? 'done' : i === s.idx ? 'now' : ''; });
+      await new Promise(r => setTimeout(r, 60));
+    }
+    stopCamera(); $('camBox').hidden = true;
+    const live = {passed: s.done && !s.multiFace, seq: s.seq, stepMs: s.stepMs, multiFace: s.multiFace, failed: s.failed || (state.stream === null && !s.done ? 'stopped' : null), sameFace: null};
+    if (s.done && firstFrame && lastFrame) {
+      sayLive('Comparing faces…');
+      const a = await describe(firstFrame), b = await describe(lastFrame);
+      live.sameFace = a && b ? faceapi.euclideanDistance(a, b) < 0.5 : null;
+      state.selfieDescriptor = a;
+      matchFaces();
+    }
+    state.checks.liveness = live;
+    sayLive(live.passed ? 'Challenge passed. Camera is off and frames are kept only in this tab.' : 'Challenge not passed: ' + (live.failed || 'more than one face') + '.');
+  } catch (e) {
+    stopCamera(); $('camBox').hidden = true;
+    sayLive('Camera or model problem: ' + e.message);
+  }
+  $('live').disabled = false;
+  render();
+}
+
+$('start').onclick = () => {
+  if (!$('consent').checked) { $('session').textContent = 'Please tick the consent box first.'; return; }
+  if (state.sid) return;
+  state.sid = crypto.randomUUID(); state.started = new Date().toISOString();
+  $('session').textContent = 'Session ' + state.sid.slice(0, 8) + ' started. Nothing leaves this phone.';
+  $('flow').disabled = false; $('start').disabled = true;
+  render();
+};
+$('consent').onchange = () => { if (state.sid && !$('consent').checked) $('reset').click(); };
+$('kind').onchange = setKind;
+$('doc').onchange = () => {
+  const f = $('doc').files[0];
+  state.docImg = null; state.docDescriptor = null; state.checks.docFace = null; state.checks.faceDistance = null;
+  $('ocrNumber').value = ''; $('mrz').value = ''; $('ocr').disabled = true; $('preview').hidden = true;
+  if (!f || !f.type.startsWith('image/') || f.size > 15e6) { sayDoc('Choose an image under 15 MB.'); render(); return; }
+  const url = URL.createObjectURL(f), img = $('preview');
+  img.onload = () => { state.docImg = img; img.hidden = false; $('ocr').disabled = false; sayDoc('Photo loaded.'); findDocFace(); };
+  img.onerror = () => { sayDoc('That file could not be opened as an image.'); };
+  img.src = url;
+  render();
+};
+$('ocr').onclick = runOcr;
+$('checkDoc').onclick = checkDocument;
+for (const id of ['number', 'mrz']) $(id).oninput = () => { state.checks.mykad = null; state.checks.mrz = null; state.checks.ocrNumberMatch = null; render(); };
+$('live').onclick = runLiveness;
+$('report').onclick = () => {
+  state.report = KYC.buildReport(state);
+  $('output').textContent = JSON.stringify(state.report, null, 2); $('output').hidden = false;
+  $('download').disabled = false;
+};
+$('download').onclick = () => {
+  if (!state.report) return;
+  const u = URL.createObjectURL(new Blob([JSON.stringify(state.report, null, 2)], {type: 'application/json'}));
+  const a = document.createElement('a'); a.href = u; a.download = 'my-kyc-lab-report.json'; a.click();
+  setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
+$('reset').onclick = () => { stopCamera(); location.reload(); };
+window.addEventListener('pagehide', stopCamera);
+render();
+</script>
+</body>
+</html>

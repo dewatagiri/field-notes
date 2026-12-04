@@ -1,0 +1,57 @@
+MY-KYC Lab v0.2 test run 2026-12-04 18:28 +08 (Chrome headless, fake camera)
+PASS MyKad: valid number passes
+PASS MyKad: number without dashes passes
+PASS MyKad: month 13 fails
+PASS MyKad: 29 Feb 2000 passes (leap year)
+PASS MyKad: 29 Feb 2001/1901 fails
+PASS MyKad: unused PB code 17 fails
+PASS MyKad: unused PB code 00 fails
+PASS MyKad: PB 71 (born abroad pre-2001) passes
+PASS MyKad: short input fails
+PASS OCR: fixes O/0 and I/1 swaps
+PASS OCR: no number gives null
+PASS MRZ: ICAO 9303 specimen check digits 6, 2, 9
+PASS MRZ: ICAO specimen all five check digits pass
+PASS MRZ: ICAO specimen flagged expired (2012)
+PASS MRZ: fresh specimen passes (JS agrees with independent Python digits)
+PASS MRZ: one changed digit fails document and composite checks
+PASS MRZ: single line is "not found"
+PASS MRZ repair: undoes O/0 swaps using layout and check digits
+PASS MRZ repair: cannot turn a tampered number into a valid one
+PASS Pose: centre / left / right / between
+PASS Liveness: full sequence completes
+PASS Liveness: stalls time out
+PASS Liveness: two faces flagged
+PASS Liveness: smile while turned away does not count
+PASS Liveness: all 6 move orders occur, always starts centre
+PASS Routing: clean case auto-passes (lab)
+PASS Routing: number mismatch rejects
+PASS Routing: missing liveness goes to human review
+PASS Routing: weak face similarity goes to human review
+PASS Routing: virtual camera rejects
+PASS Virtual camera names flagged, normal ones not
+PASS Report: no ID number in report
+PASS Flow unlocks after consent
+PASS Document: face found on specimen card
+PASS OCR: reads number off specimen card
+PASS Declared number differs from card -> reject
+PASS Declared number matches card
+PASS Still photo on camera fails the live challenge
+PASS Camera is switched off after the challenge
+PASS Failed challenge routes to reject
+PASS Simulated moves: challenge passes, same face start to end
+PASS Same person on card and camera: strong match (distance 0.101, needs < 0.45)
+PASS Clean MyKad run routes to auto-pass (lab)
+PASS Report: no image, ID number or name inside
+PASS Report: download enabled
+PASS Privacy: no POST or upload requests at all
+PASS Privacy: only this site and jsDelivr contacted
+PASS No page errors
+PASS Clear everything resets the session
+PASS Different person on card: no match and reject (distance 0.737, needs >= 0.6)
+PASS OCR: reads both MRZ lines off specimen passport
+PASS Passport MRZ passes after OCR
+PASS Edited passport number caught by check digit
+PASS No page errors (passport)
+
+54 checks, 54 passed, 0 failed
