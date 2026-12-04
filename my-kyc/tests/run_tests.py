@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MY-KYC Lab v0.2 test run.
+"""MY-KYC Lab v0.3 test run.
 
 Runs the page in headless Chrome with a fake camera, serves the pinned
 OCR/face libraries from a local npm install instead of the CDN, and checks
@@ -153,7 +153,9 @@ def main():
             repaired: KYC.repairMrz([l1.replace(/O/g, '0'), l2.replace(/0/g, 'O')]).join('\\n'),
             repairTamper: KYC.checkMRZ(KYC.repairMrz([l1, l2.replace('A00000000', 'A00000001')]).join('\\n'), T).ok,
             icao: KYC.checkMRZ(icao, T), fresh: KYC.checkMRZ(fresh, T), bad: KYC.checkMRZ(bad, T), oneLine: KYC.checkMRZ('P<MYS', T),
-            poses: [150, 175, 120, 160].map(x => { const p = []; p[36] = {x:100}; p[45] = {x:200}; p[30] = {x}; return KYC.poseOf(KYC.yawRatio(p)); }),
+            poses: [150, 175, 120, 160].map(x => { const p = []; p[36] = {x:100, y:0}; p[45] = {x:200, y:0}; p[30] = {x, y:45}; return KYC.poseOf(KYC.yawRatio(p)); }),
+            rollPoses: [-30, -15, 15, 30].map(deg => { const a = deg * Math.PI / 180, rot = (x, y) => ({x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a)});
+              const p = []; p[36] = rot(-50, 0); p[45] = rot(50, 0); p[30] = rot(0, 45); return KYC.poseOf(KYC.yawRatio(p)); }),
             livePass: seqRun([...rep('CENTER'), ...rep('LEFT'), ...rep('RIGHT'), ...rep('SMILE')]),
             liveTimeout: seqRun([...rep('CENTER'), {faces:1, pose:'CENTER', happy:0, dt:13000}]),
             liveMulti: seqRun([{faces:2, pose:'none', happy:0}, ...rep('CENTER')]),
@@ -189,6 +191,7 @@ def main():
         check('MRZ repair: undoes O/0 swaps using layout and check digits', u['repaired'] == l1 + '\n' + l2, u['repaired'])
         check('MRZ repair: cannot turn a tampered number into a valid one', u['repairTamper'] is False)
         check('Pose: centre / left / right / between', u['poses'] == ['CENTER', 'LEFT', 'RIGHT', 'between'], u['poses'])
+        check('Pose: a frontal face tilted sideways (roll 15-30 degrees) still reads as centre', u['rollPoses'] == ['CENTER'] * 4, u['rollPoses'])
         check('Liveness: full sequence completes', u['livePass']['done'] and len(u['livePass']['stepMs']) == 4, u['livePass'])
         check('Liveness: stalls time out', u['liveTimeout']['failed'] == 'Timed out waiting for: LEFT', u['liveTimeout'])
         check('Liveness: two faces flagged', u['liveMulti']['multiFace'])
@@ -207,8 +210,8 @@ def main():
         pg = open_page(); start(pg)
         check('Flow unlocks after consent', not pg.is_disabled('#ocr') or pg.evaluate("!document.getElementById('flow').disabled"))
         pg.set_input_files('#doc', os.path.join(tmp, 'mykad_a.png'))
-        pg.wait_for_function("document.getElementById('docStatus').textContent.startsWith('Face found') || document.getElementById('docStatus').textContent.startsWith('No face')", timeout=120000)
-        check('Document: face found on specimen card', pg.evaluate('state.checks.docFace') is True, pg.text_content('#docStatus'))
+        pg.wait_for_function("state.checks.docFace !== null", timeout=120000)
+        check('Document: face found on specimen card', pg.evaluate('state.checks.docFace') is True, pg.text_content('#faceStatus'))
         pg.click('#ocr')
         pg.wait_for_function("document.getElementById('docStatus').textContent.startsWith('Number read') || document.getElementById('docStatus').textContent.startsWith('Could not') || document.getElementById('docStatus').textContent.startsWith('OCR failed')", timeout=180000)
         check('OCR: reads number off specimen card', pg.input_value('#ocrNumber') == '900101-14-5678', pg.input_value('#ocrNumber') + ' | ' + pg.text_content('#docStatus'))
@@ -282,7 +285,7 @@ def main():
     failed = [r for r in RESULTS if not r[1]]
     print('\n%d checks, %d passed, %d failed' % (len(RESULTS), len(RESULTS) - len(failed), len(failed)))
     with open(os.path.join(HERE, 'last-run.txt'), 'w') as fh:
-        fh.write('MY-KYC Lab v0.2 test run %s (Chrome headless, fake camera)\n' % time.strftime('%Y-%m-%d %H:%M %Z'))
+        fh.write('MY-KYC Lab v0.3 test run %s (Chrome headless, fake camera)\n' % time.strftime('%Y-%m-%d %H:%M %Z'))
         for n, ok, _ in RESULTS: fh.write(('PASS ' if ok else 'FAIL ') + n + '\n')
         fh.write('\n%d checks, %d passed, %d failed\n' % (len(RESULTS), len(RESULTS) - len(failed), len(failed)))
     sys.exit(1 if failed else 0)

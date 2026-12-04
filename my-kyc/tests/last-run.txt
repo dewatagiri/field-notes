@@ -1,4 +1,4 @@
-MY-KYC Lab v0.2 test run 2026-12-04 18:28 +08 (Chrome headless, fake camera)
+MY-KYC Lab v0.3 test run 2026-12-04 19:45 +08 (Chrome headless, fake camera)
 PASS MyKad: valid number passes
 PASS MyKad: number without dashes passes
 PASS MyKad: month 13 fails
@@ -19,6 +19,7 @@ PASS MRZ: single line is "not found"
 PASS MRZ repair: undoes O/0 swaps using layout and check digits
 PASS MRZ repair: cannot turn a tampered number into a valid one
 PASS Pose: centre / left / right / between
+PASS Pose: a frontal face tilted sideways (roll 15-30 degrees) still reads as centre
 PASS Liveness: full sequence completes
 PASS Liveness: stalls time out
 PASS Liveness: two faces flagged
@@ -54,4 +55,4 @@ PASS Passport MRZ passes after OCR
 PASS Edited passport number caught by check digit
 PASS No page errors (passport)
 
-54 checks, 54 passed, 0 failed
+55 checks, 55 passed, 0 failed

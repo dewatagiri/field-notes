@@ -55,7 +55,7 @@ So the proposed "Malaysia Digital Trust Gateway" should not be built. MyDigital 
 
 Still not done, by design: JPN or MyDigital ID record match, forgery checks, AML screening, the existing-account credit transfer.
 
-The test run (54 checks, all passing) is in `tests/last-run.txt`. It includes a check that a still photo held to the camera fails the challenge, and that the page makes no upload request.
+The regression run is in `tests/last-run.txt`. It includes a check that a still photo held to the camera fails the challenge, and that the page makes no upload request. A later battle test found and fixed a tilted-photo spoof and other faults in v0.2: see [BATTLE-TEST.md](BATTLE-TEST.md).
 
 ## The better question
 
