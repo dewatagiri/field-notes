@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MY-KYC Lab v0.2 | Field Notes</title>
+<title>MY-KYC Lab v0.3 | Field Notes</title>
 <meta name="description" content="A lab demo of remote identity checks that run on your own phone: MyKad number structure, passport MRZ check digits, on-device OCR, face match and a head-turn liveness challenge. It does not verify identity.">
 <meta name="robots" content="noindex">
 <style>
@@ -66,7 +66,7 @@ footer a{color:#0b5cad}
 <div class="wrap">
 <div class="top"><span class="brand">FIELD NOTES · LAB</span><a href="https://github.com/dewatagiri/field-notes/tree/main/my-kyc">Source &amp; review</a></div>
 
-<h1>MY-KYC Lab <small>v0.2</small></h1>
+<h1>MY-KYC Lab <small>v0.3</small></h1>
 <p class="stand">How a phone can check a document, a face and a live person, step by step. Everything runs on your phone. Nothing is uploaded.</p>
 
 <div class="warn"><b>Lab demo. Not identity verification.</b>Use a specimen or fictional document only. This page does not check government records, does not detect forgeries and is not a bank product.</div>
@@ -93,6 +93,7 @@ footer a{color:#0b5cad}
   <label for="doc">Photo of the document</label>
   <input type="file" id="doc" accept="image/*">
   <img id="preview" class="preview" alt="Document photo preview" hidden>
+  <div class="status" id="faceStatus" aria-live="polite"></div>
   <button id="ocr" class="ghost" disabled>Read document (on-device OCR)</button>
   <div id="mykadBox">
     <div class="row">
@@ -135,7 +136,7 @@ footer a{color:#0b5cad}
 
 <footer>
   <h3>Privacy</h3>
-  <p>Your photo and camera frames stay in this browser tab. They are never uploaded or saved, and closing the tab clears them. On first use the page downloads open-source OCR and face models (about 15 MB) from the jsDelivr public CDN. The downloaded report holds no image, name, ID number or date of birth. The design follows the data-minimisation spirit of Malaysia's Personal Data Protection Act 2010 (as amended in 2024) and Indonesia's UU PDP (Law 27 of 2022). It is not a compliance certification.</p>
+  <p>Your photo and camera frames stay in this browser tab. They are never uploaded or saved, and closing the tab clears them. On first use the page downloads open-source OCR and face models (about 10 MB) from the jsDelivr public CDN. The downloaded report holds no image, name, ID number or date of birth. The design follows the data-minimisation spirit of Malaysia's Personal Data Protection Act 2010 (as amended in 2024) and Indonesia's UU PDP (Law 27 of 2022). It is not a compliance certification.</p>
   <h3>What this is not</h3>
   <p>Not an e-KYC solution under Bank Negara Malaysia's e-KYC policy document. Not connected to JPN or MyDigital ID. Face match thresholds come from the open-source library and have not been tested on MyKad photos. The routing at the end is lab logic only.</p>
   <h3>Credits</h3>
@@ -230,29 +231,32 @@ const KYC = (() => {
   }
 
   /* OCR often swaps 0/O, 1/I, 5/S, 8/B. Fix only what the MRZ layout makes certain
-     (digit-only and letter-only fields), then use the check digits to settle O/0 in the
-     document number. Used on OCR output only: typed MRZ is checked as typed. */
+     (digit-only and letter-only fields) and the document number as below.
+     Used on OCR output only: typed MRZ is checked as typed. */
   const TO_DIGIT = {O: '0', Q: '0', D: '0', I: '1', L: '1', Z: '2', S: '5', B: '8', G: '6'};
   const TO_ALPHA = {'0': 'O', '1': 'I', '2': 'Z', '5': 'S', '8': 'B'};
   function repairMrz(lines) {
     if (lines.length < 2) return lines;
-    const l1 = lines[0].replace(/[0-9]/g, ch => TO_ALPHA[ch] || ch);
+    // Line 1 holds letters and fillers only. Trailing fillers are often misread as L, K or C.
+    let l1 = lines[0].replace(/[0-9]/g, ch => TO_ALPHA[ch] || ch);
+    const tail = l1.match(/<[<LKC]*$/);
+    if (tail && tail.index < 44) l1 = l1.slice(0, tail.index).padEnd(44, '<');
     const a = lines[1].padEnd(44, '<').slice(0, 44).split('');
     for (const i of [9, ...range(13, 19), ...range(21, 27), 42, 43]) if (TO_DIGIT[a[i]]) a[i] = TO_DIGIT[a[i]];
     for (const i of [10, 11, 12]) if (TO_ALPHA[a[i]]) a[i] = TO_ALPHA[a[i]];
-    const doc = a.slice(0, 9), amb = doc.map((ch, i) => ('O0'.includes(ch) ? i : -1)).filter(i => i >= 0);
-    const rest = a.slice(13, 20).join('') + a.slice(21, 43).join('');
-    if (mrzCheckDigit(doc.join('')) !== cd(a[9]) && amb.length && amb.length <= 10) {
-      let best = null, bestDigits = -1;
-      for (let mask = 0; mask < (1 << amb.length); mask++) {
-        const f = doc.slice(); amb.forEach((p, k) => { f[p] = (mask >> k) & 1 ? '0' : 'O'; });
-        const s = f.join('');
-        if (mrzCheckDigit(s) !== cd(a[9]) || mrzCheckDigit(s + a[9] + rest) !== cd(a[43])) continue;
-        const digits = f.filter(ch => /\d/.test(ch)).length;
-        if (digits > bestDigits) { best = f; bestDigits = digits; }
-      }
-      if (best) a.splice(0, 9, ...best);
-    }
+    const pn = a.slice(28, 42).join('');
+    if (/^[<KLC]+$/.test(pn) && (pn.match(/</g) || []).length >= 7) a.splice(28, 14, ...'<'.repeat(14));
+    // Document number: O, Q and D are often zeros. Check digits alone cannot settle this
+    // (some swaps leave the check digit unchanged), so prefer a clean read, then the
+    // all-digits reading after the first character, and keep it only if both check digits pass.
+    const doc = a.slice(0, 9), rest = a.slice(13, 20).join('') + a.slice(21, 43).join('');
+    const zeroLike = ch => 'OQD'.includes(ch);
+    const passes = f => mrzCheckDigit(f.join('')) === cd(a[9]) && mrzCheckDigit(f.join('') + a[9] + rest) === cd(a[43]);
+    const cands = [];
+    if (!doc.slice(1).some(zeroLike)) cands.push(doc);
+    cands.push(doc.map((ch, i) => (i > 0 && zeroLike(ch) ? '0' : ch)), doc);
+    const pick = cands.find(passes);
+    if (pick) a.splice(0, 9, ...pick);
     return [l1, a.join('')];
   }
 
@@ -287,12 +291,14 @@ const KYC = (() => {
     return r;
   }
 
-  /* Head pose from 68 face points: where the nose tip sits between the outer eye corners.
+  /* Head pose from 68 face points: where the nose tip sits along the line between the outer
+     eye corners (0.5 = facing the camera). Measured along the eye line, not the screen's x-axis,
+     so tilting the head or a printed photo sideways does not fake a turn.
      Raw (unmirrored) camera frames: when the person turns to THEIR left, the nose moves to image right. */
   function yawRatio(pts) {
     const L = pts[36], R = pts[45], N = pts[30];
-    const w = R.x - L.x;
-    return w > 0 ? (N.x - L.x) / w : null;
+    const vx = R.x - L.x, vy = R.y - L.y, d = vx * vx + vy * vy;
+    return d > 0 && vx > 0 ? ((N.x - L.x) * vx + (N.y - L.y) * vy) / d : null;
   }
   function poseOf(ratio) {
     if (ratio == null) return 'none';
@@ -372,7 +378,7 @@ const KYC = (() => {
   function buildReport(ctx) {
     const c = ctx.checks, dec = decide(c);
     return {
-      tool: 'MY-KYC Lab', version: '0.2', session: ctx.sid, started: ctx.started, generated: new Date().toISOString(),
+      tool: 'MY-KYC Lab', version: '0.3', session: ctx.sid, started: ctx.started, generated: new Date().toISOString(),
       documentType: c.docType,
       checks: {
         myKadStructure: c.mykad ? {twelveDigits: c.mykad.digits12, realBirthDate: c.mykad.dateValid, placeOfBirthCodeValid: c.mykad.pbValid} : null,
@@ -417,11 +423,11 @@ function loadScript(src, integrity) {
     document.head.appendChild(s);
   });
 }
-let faceReady = null, ocrReady = null;
+let faceReady = null, ocrReady = null, ocrAttempt = '';
 function ensureFace(say) {
   if (!faceReady) {
     faceReady = (async () => {
-      say('Loading face models (about 8 MB, first time only)…');
+      say('Loading face models (about 5 MB, first time only)…');
       await loadScript(CDN.faceapi.src, CDN.faceapi.integrity);
       await faceapi.tf.ready();
       await Promise.all([
@@ -438,11 +444,11 @@ function ensureFace(say) {
 function ensureOcr(say) {
   if (!ocrReady) {
     ocrReady = (async () => {
-      say('Loading OCR (about 7 MB, first time only)…');
+      say('Loading OCR (about 6 MB, first time only)…');
       await loadScript(CDN.tesseract.src, CDN.tesseract.integrity);
       return Tesseract.createWorker('eng', 1, {
         workerPath: CDN.tessWorker, corePath: CDN.tessCore, langPath: CDN.tessLang,
-        logger: m => { if (m.status === 'recognizing text') say('Reading… ' + Math.round(m.progress * 100) + '%'); }
+        logger: m => { if (m.status === 'recognizing text') say((ocrAttempt || 'Reading') + '… ' + Math.round(m.progress * 100) + '%'); }
       });
     })();
     ocrReady.catch(() => { ocrReady = null; });
@@ -457,6 +463,7 @@ function toCanvas(src, maxSide) {
   return c;
 }
 const sayDoc = t => { $('docStatus').textContent = t; };
+const sayFace = t => { $('faceStatus').textContent = t; };
 const sayLive = t => { $('liveStatus').textContent = t; };
 
 function render() {
@@ -500,20 +507,41 @@ function setKind() {
   render();
 }
 
+function rotateCanvas(src, deg) {
+  const r = deg * Math.PI / 180, s = Math.abs(Math.sin(r)), c = Math.abs(Math.cos(r));
+  const out = document.createElement('canvas');
+  out.width = Math.round(src.width * c + src.height * s); out.height = Math.round(src.width * s + src.height * c);
+  const g = out.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, out.width, out.height);
+  g.translate(out.width / 2, out.height / 2); g.rotate(r); g.drawImage(src, -src.width / 2, -src.height / 2);
+  return out;
+}
+// Upright first, then upside-down and sideways photos, then tilted ones.
+const OCR_ANGLES = [0, 180, 90, 270, -3, 3, -6, 6, -12, 12];
+
 async function findDocFace() {
   if (!state.docImg) return;
+  const img = state.docImg;
   try {
-    await ensureFace(sayDoc);
-    sayDoc('Looking for a face on the document…');
-    const canvas = toCanvas(state.docImg, 1280);
-    const found = await faceapi.detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions({inputSize: 608, scoreThreshold: 0.3}))
-      .withFaceLandmarks(true).withFaceDescriptors();
+    await ensureFace(sayFace);
+    sayFace('Looking for a face on the document…');
+    // Normal size first; then full resolution (small card in a big photo); then sideways photos.
+    const tries = [[1280, 608, 0], [2560, 928, 0], [1280, 608, 90], [1280, 608, 270], [1280, 608, 180]];
+    let found = [];
+    for (const [side, size, deg] of tries) {
+      let canvas = toCanvas(img, side);
+      if (deg) canvas = rotateCanvas(canvas, deg);
+      found = await faceapi.detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions({inputSize: size, scoreThreshold: 0.3}))
+        .withFaceLandmarks(true).withFaceDescriptors();
+      if (found.length || state.docImg !== img) break;
+    }
+    if (state.docImg !== img) return; // a new photo was chosen meanwhile
     found.sort((a, b) => b.detection.box.area - a.detection.box.area);
     state.checks.docFace = found.length > 0;
     state.docDescriptor = found.length ? found[0].descriptor : null;
-    sayDoc(found.length ? 'Face found on the document.' : 'No face found on the document. Try a sharper, closer photo.');
+    sayFace(found.length ? 'Face found on the document.' : 'No face found on the document. Try a sharper, closer photo.');
     matchFaces();
-  } catch (e) { sayDoc('Face models could not load: ' + e.message); }
+  } catch (e) { sayFace('Face models could not load: ' + e.message + '. Check your connection and choose the photo again.'); }
   render();
 }
 
@@ -539,27 +567,42 @@ async function runOcr() {
   if (!state.docImg) return;
   $('ocr').disabled = true;
   try {
+    const img = state.docImg;
     const worker = await ensureOcr(sayDoc);
-    const canvas = toCanvas(state.docImg, 1600);
-    if (state.checks.docType === 'MyKad') {
-      await worker.setParameters({tessedit_char_whitelist: ''});
-      const {data} = await worker.recognize(canvas);
-      const n = KYC.findMyKadNumber(data.text);
-      $('ocrNumber').value = n || '';
-      sayDoc(n ? 'Number read off the card. Now type the number you declare and press Check.' : 'Could not read a 12-digit number. Try a flatter, sharper photo.');
-    } else {
-      const crop = document.createElement('canvas');
-      const top = Math.round(canvas.height * 0.65);
-      crop.width = canvas.width; crop.height = canvas.height - top;
-      crop.getContext('2d').drawImage(canvas, 0, top, canvas.width, crop.height, 0, 0, canvas.width, crop.height);
-      await worker.setParameters({tessedit_char_whitelist: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<'});
-      const {data} = await worker.recognize(crop);
-      await worker.setParameters({tessedit_char_whitelist: ''});
-      const lines = KYC.repairMrz(KYC.findMrzLines(data.text));
-      $('mrz').value = lines.join('\n');
-      sayDoc(lines.length >= 2 ? 'MRZ read. Check it, then press Check document.' : 'Could not find the MRZ. Type the two lines by hand.');
+    const base = toCanvas(img, 1600), small = toCanvas(img, 1200); // retries use a smaller copy to save time
+    const mykad = state.checks.docType === 'MyKad';
+    await worker.setParameters({tessedit_char_whitelist: mykad ? '' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<'});
+    // Try angles until the result passes its own check (a valid MyKad structure, or all MRZ check digits).
+    let best = null, fallback = null;
+    const t0 = performance.now(); // stop retrying after 25 s so a hard photo never hangs the page
+    for (let i = 0; i < OCR_ANGLES.length && !best && state.docImg === img && (i === 0 || performance.now() - t0 < 25000); i++) {
+      ocrAttempt = i ? 'Trying another angle (' + (i + 1) + ' of ' + OCR_ANGLES.length + ')' : 'Reading';
+      const canvas = OCR_ANGLES[i] ? rotateCanvas(small, OCR_ANGLES[i]) : base;
+      if (mykad) {
+        const n = KYC.findMyKadNumber((await worker.recognize(canvas)).data.text);
+        if (n && KYC.checkMyKad(n).ok) best = n; else if (n && !fallback) fallback = n;
+      } else {
+        const crop = document.createElement('canvas'), top = Math.round(canvas.height * 0.6);
+        crop.width = canvas.width; crop.height = canvas.height - top;
+        crop.getContext('2d').drawImage(canvas, 0, top, canvas.width, crop.height, 0, 0, canvas.width, crop.height);
+        const lines = KYC.repairMrz(KYC.findMrzLines((await worker.recognize(crop)).data.text));
+        const r = KYC.checkMRZ(lines.join('\n'));
+        if (r.found && r.lengthOk && Object.values(r.checks).every(Boolean)) best = lines;
+        else if (lines.length >= 2 && !fallback) fallback = lines;
+      }
     }
-  } catch (e) { sayDoc('OCR failed: ' + e.message); }
+    ocrAttempt = '';
+    await worker.setParameters({tessedit_char_whitelist: ''});
+    if (state.docImg !== img) return;
+    const result = best || fallback;
+    if (mykad) {
+      $('ocrNumber').value = result || '';
+      sayDoc(result ? 'Number read off the card. Now type the number you declare and press Check.' : 'Could not read a 12-digit number. Try a flatter, sharper photo.');
+    } else {
+      $('mrz').value = result ? result.join('\n') : '';
+      sayDoc(best ? 'MRZ read. Check it, then press Check document.' : result ? 'MRZ read, but it may have errors. Correct it by hand, then press Check document.' : 'Could not find the MRZ. Type the two lines by hand.');
+    }
+  } catch (e) { sayDoc('OCR failed: ' + e.message + '. Check your connection and try again.'); }
   $('ocr').disabled = !state.docImg;
   state.checks.ocrNumberMatch = null; state.checks.mykad = null; state.checks.mrz = null;
   render();
@@ -589,11 +632,13 @@ async function runLiveness() {
     const v = $('video'); $('camBox').hidden = false; v.srcObject = state.stream;
     $('camBox').scrollIntoView({behavior: 'smooth', block: 'center'});
     await v.play().catch(() => {});
-    await new Promise(r => { if (v.readyState >= 2) r(); else v.onloadeddata = r; });
+    // Never wait forever: some cameras never send a frame, or the user leaves while it starts.
+    await new Promise(r => { if (v.readyState >= 2) return r(); v.onloadeddata = r; setTimeout(r, 8000); });
+    if (!state.stream || v.readyState < 2) throw new Error('the camera did not start');
     const seq = KYC.makeSequence(secureRandom);
     const s = KYC.newLiveness(seq, performance.now());
     $('dots').innerHTML = seq.map(() => '<span></span>').join('');
-    let firstFrame = null, lastFrame = null;
+    const shots = []; // one frame per completed move, to check the same face did every move
     sayLive('Follow the instruction on the video.');
     const opts = new faceapi.TinyFaceDetectorOptions({inputSize: 320, scoreThreshold: 0.5});
     while (!s.done && !s.failed && state.stream) {
@@ -602,26 +647,40 @@ async function runLiveness() {
       const f = {faces: res.length, pose: 'none', happy: 0};
       if (res.length === 1) { f.pose = KYC.poseOf(KYC.yawRatio(res[0].landmarks.positions)); f.happy = res[0].expressions.happy; }
       KYC.stepLiveness(s, f, performance.now());
-      if (s.justCompleted === 'CENTER') firstFrame = toCanvas(v, 640);
-      if (s.done) lastFrame = toCanvas(v, 640);
+      if (s.justCompleted) shots.push({move: s.justCompleted, canvas: toCanvas(v, 640)});
       $('cue').textContent = s.done ? 'Done' : s.failed ? 'Stopped' : (f.faces === 0 ? 'Show your face' : f.faces > 1 ? 'Only one face, please' : CUES[s.seq[s.idx]]);
       [...$('dots').children].forEach((d, i) => { d.className = i < s.idx ? 'done' : i === s.idx ? 'now' : ''; });
       await new Promise(r => setTimeout(r, 60));
     }
     stopCamera(); $('camBox').hidden = true;
-    const live = {passed: s.done && !s.multiFace, seq: s.seq, stepMs: s.stepMs, multiFace: s.multiFace, failed: s.failed || (state.stream === null && !s.done ? 'stopped' : null), sameFace: null};
-    if (s.done && firstFrame && lastFrame) {
+    const live = {passed: false, seq: s.seq, stepMs: s.stepMs, multiFace: s.multiFace, failed: s.failed || (state.stream === null && !s.done ? 'stopped' : null), sameFace: null};
+    if (s.done && shots.length) {
       sayLive('Comparing faces…');
-      const a = await describe(firstFrame), b = await describe(lastFrame);
-      live.sameFace = a && b ? faceapi.euclideanDistance(a, b) < 0.5 : null;
-      state.selfieDescriptor = a;
+      // Compare the face at every move with the face at "look straight". Turned faces match less
+      // closely, so they get the usual 0.6 cut-off; straight-on frames get a tighter 0.5.
+      const ref = await describe(shots[0].canvas);
+      const results = [];
+      for (const shot of shots.slice(1)) {
+        const d = ref && await describe(shot.canvas);
+        if (d) results.push(faceapi.euclideanDistance(ref, d) < (shot.move === 'LEFT' || shot.move === 'RIGHT' ? 0.6 : 0.5));
+      }
+      live.sameFace = results.length ? results.every(Boolean) : null;
+      state.selfieDescriptor = ref;
       matchFaces();
     }
+    live.passed = s.done && !s.multiFace && live.sameFace !== false;
+    if (s.done && live.sameFace === false) live.failed = 'the face changed during the challenge';
     state.checks.liveness = live;
     sayLive(live.passed ? 'Challenge passed. Camera is off and frames are kept only in this tab.' : 'Challenge not passed: ' + (live.failed || 'more than one face') + '.');
   } catch (e) {
     stopCamera(); $('camBox').hidden = true;
-    sayLive('Camera or model problem: ' + e.message);
+    const why = {
+      NotAllowedError: 'camera permission was refused. Allow the camera for this site in your browser settings, then try again',
+      NotFoundError: 'no front camera was found on this device',
+      OverconstrainedError: 'no front camera was found on this device',
+      NotReadableError: 'the camera is busy in another app. Close it and try again'
+    }[e && e.name] || e.message;
+    sayLive('Camera or model problem: ' + why + '.');
   }
   $('live').disabled = false;
   render();
@@ -641,6 +700,7 @@ $('doc').onchange = () => {
   const f = $('doc').files[0];
   state.docImg = null; state.docDescriptor = null; state.checks.docFace = null; state.checks.faceDistance = null;
   $('ocrNumber').value = ''; $('mrz').value = ''; $('ocr').disabled = true; $('preview').hidden = true;
+  sayFace(''); sayDoc('');
   if (!f || !f.type.startsWith('image/') || f.size > 15e6) { sayDoc('Choose an image under 15 MB.'); render(); return; }
   const url = URL.createObjectURL(f), img = $('preview');
   img.onload = () => { state.docImg = img; img.hidden = false; $('ocr').disabled = false; sayDoc('Photo loaded.'); findDocFace(); };
