@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Siapa di Hujung Telefon Itu? Saya Bina Makmal e-KYC dan Cuba Memecahkannya | Field Notes</title>
+<meta name="description" content="Malaysia sudah membuka akaun bank melalui telefon. Ancaman kini akaun keldai, deepfake dan PMKS yang sukar disahkan. Makmal e-KYC, ujian serangan dan senarai semak keselamatan. Field Notes oleh Azman Taufik, BM dan EN."/>
+<meta property="og:type" content="article"/>
+<meta property="og:title" content="Siapa di Hujung Telefon Itu? Saya Bina Makmal e-KYC dan Cuba Memecahkannya"/>
+<meta property="og:description" content="Kerugian penipuan dalam talian RM2.97 bilion pada 2025. 173,224 akaun keldai. 18 bank menguji MyDigital ID. Apa yang diperlukan untuk e-KYC yang selamat. Field Notes oleh Azman Taufik."/>
+<meta property="og:image" content="https://dewatagiri.github.io/field-notes/siapa-di-hujung-telefon/cover.png"/>
+<meta property="og:url" content="https://dewatagiri.github.io/field-notes/siapa-di-hujung-telefon/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#13263a;--blue:#0b5cad;--red:#b42318;--green:#16794a;--amber:#b54708;--grey:#9aa7b4;--muted:#536579;--line:#d5dce3;--soft:#f0f5fa}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 'Source Serif 4',Georgia,serif}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:auto;padding:10px 16px;display:flex;justify-content:space-between;align-items:center}
+.mark{font:800 14px Inter,Arial,sans-serif;letter-spacing:2.5px}
+.toggle button{font:700 13px Inter,Arial,sans-serif;background:#fff;border:1px solid var(--blue);color:var(--blue);padding:6px 12px;cursor:pointer;margin-left:4px}
+.toggle button[aria-pressed="true"]{background:var(--blue);color:#fff}
+main{max-width:760px;margin:auto;padding:0 16px 48px}
+h1,h2,h3,h4{font-family:Inter,Arial,sans-serif}
+p{margin:12px 0}
+a{color:var(--blue);overflow-wrap:anywhere}
+.kicker{font:700 12px Inter,Arial,sans-serif;color:var(--blue);letter-spacing:2px;margin-top:30px}
+h1{font-size:clamp(32px,6.5vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.4px;margin:10px 0 12px}
+.stand{color:var(--muted);font-size:21px;line-height:1.45;margin:0 0 18px}
+.by{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;font:600 14px Inter,Arial,sans-serif;color:var(--muted);border-bottom:5px solid var(--ink);padding-bottom:16px}
+.li-btn{display:inline-block;font:700 13px Inter,Arial,sans-serif;color:#fff;background:var(--blue);padding:8px 14px;text-decoration:none;border-radius:2px}
+.li-end{text-align:center;margin:28px 0 0}
+h2{display:flex;gap:12px;align-items:flex-start;font-size:24px;line-height:1.25;margin:46px 0 10px}
+.num{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:800 14px Inter,Arial,sans-serif;margin-top:-4px}
+h3{font-size:19px;margin:30px 0 8px}
+.box{margin:22px 0;padding:14px 18px;border-left:6px solid var(--ink);background:#f4f6f9}
+.box>p:first-of-type{margin-top:6px}
+.box p{margin:8px 0}
+.box ul,.box ol{margin:6px 0;padding-left:22px}
+.box li{margin:5px 0}
+.lab{font:800 11px Inter,Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.key .lab{color:var(--ink)}
+.data{border-color:var(--blue);background:var(--soft)}.data .lab{color:var(--blue)}
+.trap{border-color:var(--red);background:#fdf3f2}.trap .lab{color:var(--red)}
+.lesson{border-color:var(--green);background:#eff8f2}.lesson .lab{color:var(--green)}
+.watch{border-color:var(--amber);background:#fef6ee}.watch .lab{color:var(--amber)}
+.call{border:3px solid var(--blue);background:#fff}.call .lab{color:var(--blue)}
+.take{border:0;background:var(--ink);color:#fff;font-size:20px;line-height:1.55}.take .lab{color:#9cc3ec}
+.take p{margin:8px 0}
+.over{border:2px dashed var(--blue);background:#fff}.over .lab{color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px;font-family:Inter,Arial,sans-serif}
+.tile{border:1px solid var(--line);border-top:4px solid var(--blue);padding:12px;font-size:13px;line-height:1.35;color:var(--muted)}
+.tile b{display:block;font-size:27px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.tile.r{border-top-color:var(--red)}
+.src{display:block;font:12px/1.5 Inter,Arial,sans-serif;color:var(--muted);margin-top:6px}
+figure{margin:28px 0;padding:16px 16px 12px;border:1px solid var(--line)}
+.ft{font:800 15px/1.35 Inter,Arial,sans-serif;margin:0 0 10px}
+.br{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:center;margin:9px 0;font:13px/1.25 Inter,Arial,sans-serif}
+.br .l{font-weight:600}
+.br .b{display:flex;align-items:center;gap:8px;min-width:0}
+.br .b i{display:block;flex:none;height:22px;background:var(--grey)}
+.br .b em{font-style:normal;font-weight:700;white-space:nowrap}
+.br.acc .b i{background:var(--blue)}.br.acc .l,.br.acc em{color:var(--blue)}
+.br .b.seg{gap:0}.br .b.seg em{margin-left:8px}
+.br .b.seg i.s2{background:var(--blue)}
+.br.acc .b.seg i{background:var(--grey)}.br.acc .b.seg i.s2{background:var(--blue)}
+figcaption{font:12px/1.5 Inter,Arial,sans-serif;color:var(--muted);margin-top:10px}
+table{border-collapse:collapse;width:100%;font:14px/1.4 Inter,Arial,sans-serif;margin:6px 0}
+td,th{padding:6px 8px;border-bottom:1px solid #d6e2ee;vertical-align:top;text-align:left}
+.kv td:first-child{color:var(--muted);width:40%}
+.kv td:last-child{font-weight:700}
+.cmp th{font-weight:800;background:#eef4fb;color:var(--ink)}
+.cmp td:first-child{font-weight:700;color:var(--muted);width:22%}
+.tw{margin:16px 0}
+article{scroll-margin-top:70px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}
+.card{border:1px solid var(--line);border-top:4px solid var(--blue);padding:12px 14px;font-size:16px;line-height:1.5}
+.card h4{font-size:15px;line-height:1.3;margin:0 0 2px}
+.card p{margin:4px 0 0}
+.card ul{margin:6px 0 0;padding-left:20px}.card li{margin:4px 0}
+.card.ok{border-top-color:var(--green)}.card.mix{border-top-color:var(--amber)}.card.no{border-top-color:var(--red)}
+.tag{display:inline-block;font:800 10.5px Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-bottom:6px}
+.ok .tag{background:#e3f3e9;color:var(--green)}.mix .tag{background:#fdeedf;color:var(--amber)}.no .tag{background:#fbe8e6;color:var(--red)}
+.legend{font:13px/1.6 Inter,Arial,sans-serif;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;margin:0 5px 0 0;vertical-align:0}
+.legend span{margin-right:14px;white-space:nowrap}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:6px;margin:14px 0 6px;font-family:Inter,Arial,sans-serif}
+.step{border:1px solid var(--line);border-top:4px solid var(--blue);padding:9px 10px;font-size:13px;line-height:1.4}
+.step b{display:block;font-size:15px;font-weight:800;color:var(--blue);margin-bottom:2px}
+.step.g{border-top-color:var(--green)}.step.g b{color:var(--green)}
+.arr{align-self:center;justify-self:center;color:var(--grey);font:800 20px Inter,Arial,sans-serif}
+.prop{display:grid;grid-template-columns:34px 1fr;gap:12px;margin:16px 0}
+.prop .n{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:800 14px Inter,Arial,sans-serif}
+.prop p{margin:0}
+.measure{color:var(--green);font:700 14px/1.45 Inter,Arial,sans-serif;margin-top:4px!important}
+.q{background:#eef4fb;border-left:4px solid var(--blue);padding:10px 14px;margin:10px 0;font-size:17px;line-height:1.5}
+.q small{display:block;font:800 10.5px Inter,Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,Arial,sans-serif}
+details{margin-top:34px;border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font:800 16px Inter,Arial,sans-serif}
+details ol{font:14px/1.6 Inter,Arial,sans-serif;padding-left:24px}
+details li{margin:4px 0}
+.also{font:600 14px/1.5 Inter,Arial,sans-serif;margin:26px 0 0;padding:10px 14px;border:1px solid var(--line)}
+.bio{display:flex;gap:14px;align-items:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font:15px/1.5 Inter,Arial,sans-serif}
+.av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Inter,Arial,sans-serif}
+footer{font:13px/1.6 Inter,Arial,sans-serif;color:var(--muted);margin-top:14px}
+@media(max-width:640px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr}
+ .arr{transform:rotate(90deg)}
+ .br{grid-template-columns:1fr;gap:3px}
+ .stand{font-size:19px}
+ .take{font-size:18px}
+ .cmp{font-size:12px}
+ .cmp td,.cmp th{padding:5px 3px}
+ .cmp td:first-child{width:19%}
+}
+/* additions for this article */
+.layer{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;border:1px solid var(--line);border-left:6px solid var(--blue);padding:10px 12px;margin:8px 0;font:14px/1.45 Inter,Arial,sans-serif}
+.layer .ln{width:34px;height:34px;border-radius:50%;background:var(--soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font:800 14px Inter,Arial,sans-serif}
+.layer b{display:block;font-size:15px;color:var(--ink)}
+.layer span{color:var(--muted)}
+.layer.hot{border-left-color:var(--red)}.layer.hot .ln{background:#fbe8e6;color:var(--red)}
+.chip{display:inline-block;font:800 10px Inter,Arial,sans-serif;letter-spacing:.8px;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin:4px 4px 0 0}
+.c-ok{background:#e3f3e9;color:var(--green)}.c-mix{background:#fdeedf;color:var(--amber)}.c-no{background:#fbe8e6;color:var(--red)}
+.tl{list-style:none;margin:6px 0 0;padding:0 0 0 18px;border-left:3px solid var(--line);font:14px/1.45 Inter,Arial,sans-serif}
+.tl li{position:relative;margin:0 0 12px}
+.tl li:before{content:"";position:absolute;left:-26px;top:4px;width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.tl li.red:before{border-color:var(--red)}
+.tl b{display:block;color:var(--blue);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.flowlab{font:800 12px Inter,Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:14px 0 0}
+.links{font:600 14px/1.7 Inter,Arial,sans-serif;margin:14px 0;padding:10px 14px;border:1px solid var(--line);background:#fafcfe}
+.br .v{font:600 12px Inter,Arial,sans-serif;color:var(--muted)}
+.ask td:first-child{font-weight:700;width:26%}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in"><span class="mark">FIELD NOTES</span><div class="toggle"><button type="button" data-l="en" aria-pressed="false" onclick="setLang('en')">EN</button><button type="button" data-l="bm" aria-pressed="true" onclick="setLang('bm')">BM</button></div></div></div>
+<main>
+
+<!-- ===================== BAHASA MALAYSIA ===================== -->
+<article id="bm" lang="ms">
+<div class="kicker">FIELD NOTES · IDENTITI DIGITAL</div>
+<h1>Siapa di Hujung Telefon Itu? Saya Bina Makmal e-KYC dan Cuba Memecahkannya</h1>
+<p class="stand">Malaysia sudah lama membuka akaun bank melalui telefon. Cabaran yang lebih sukar kini ialah orang sebenar yang menyewakan akaun mereka, deepfake yang disuap terus ke dalam kamera, dan golongan yang masih tercicir. Tinjauan secara langsung, berserta makmal yang berfungsi dan senarai semak keselamatan.</p>
+<div class="by"><span>Azman Taufik · 4 Disember 2026 · Bacaan 16 minit</span><a class="li-btn" href="#" target="_blank" rel="noopener">Komen di LinkedIn</a></div>
+
+<div class="box key"><div class="lab">Ringkasan pantas</div><ul>
+<li>e-KYC jarak jauh bukan perkara baharu di negara ini. Bank Negara Malaysia (BNM) membenarkannya sejak <b>Jun 2020</b> dan menyemak semula peraturannya pada <b>15 April 2024</b>. Lima bank digital membuka akaun sepenuhnya melalui aplikasi.</li>
+<li>Ancaman sudah beralih. Kerugian penipuan dalam talian meningkat daripada <b>RM1.57 bilion</b> pada 2024 kepada <b>RM2.97 bilion</b> pada 2025, dan polis mengenal pasti <b>173,224</b> akaun keldai antara 2022 hingga Julai 2025. Akaun ini dibuka oleh orang sebenar dengan MyKad yang sah.</li>
+<li>Serangan terhadap semakan wajah juga berubah. Sebuah syarikat pengesahan identiti global mengaitkan deepfake dengan <b>1 daripada 5</b> cubaan penipuan biometrik, dan melaporkan serangan suntikan (<i>injection attack</i>) meningkat <b>40%</b> dalam setahun.</li>
+<li>Penyelesaian peringkat negara sedang dibina. <b>18 bank</b> sedang menguji e-pengesahan MyDigital ID, dan 15 bank serta syarikat fintech menandatangani perjanjian dengan MyDigital ID pada Februari 2026.</li>
+<li>Saya membina sebuah makmal e-KYC kecil yang berjalan dalam pelayar telefon, kemudian cuba memecahkannya. Versi pertama tertipu dengan sekeping gambar bercetak yang dicondongkan. Versi semasa menyekat <b>tujuh jenis serangan</b>, namun sebuah laman web sahaja tidak akan pernah memadai.</li>
+</ul></div>
+
+<p>Apabila suara di hujung telefon berkata, "Saya Ahmad bin Abu," sejauh mana bank boleh yakin? Dan jika bank sudah yakin sekalipun, adakah masalahnya selesai?</p>
+<p>Soalan permulaan saya mudah sahaja. Bursa kripto boleh mengesahkan orang yang tidak dikenali dalam beberapa minit. Mengapa perkara yang sama terasa begitu sukar dalam perbankan Malaysia? Saya memilih untuk menjawabnya sebagai pembina, bukan pengulas. Saya membina makmal e-KYC yang berfungsi, membaca peraturannya satu demi satu, dan menghabiskan satu petang cuba memperdaya sistem saya sendiri.</p>
+<p>Jawapannya lain daripada jangkaan saya. Malaysia sudah mampu melaksanakan KYC jarak jauh. Titik lemahnya terletak di tempat lain, dan yang paling terkesan ialah PMKS serta mereka yang belum mempunyai akaun bank.</p>
+
+<div class="stats">
+<div class="tile r"><b>RM2.97b</b>Kerugian penipuan dalam talian pada 2025, berbanding RM1.57b pada 2024</div>
+<div class="tile r"><b>173,224</b>Akaun keldai dikenal pasti, 2022 hingga Julai 2025</div>
+<div class="tile"><b>1 daripada 5</b>Cubaan penipuan biometrik dikaitkan dengan deepfake (Entrust, laporan 2026)</div>
+<div class="tile"><b>18</b>Bank dalam kotak pasir Fasa 2 MyDigital ID, Januari 2026</div>
+</div>
+<span class="src">Sumber: Kementerian Dalam Negeri melalui Malay Mail (24 Jun 2026); Bernama (26 Ogos 2025); Entrust (18 Nov 2025); Bernama (23 Jan 2026).</span>
+
+<h2><span class="num">01</span>Malaysia sudah melakukannya. Masalahnya sudah berpindah.</h2>
+<p>Pembukaan akaun dari jauh dibenarkan sejak dasar e-KYC BNM bertarikh 30 Jun 2020. Dasar yang disemak semula pada 15 April 2024 meliputi bank, institusi kewangan pembangunan, syarikat insurans hayat, pengendali takaful keluarga dan sebahagian penyedia pembayaran, serta meluaskan e-KYC kepada syarikat. Ia menuntut tiga semakan berjalan serentak: dokumen pengenalan itu tulen, wajah sepadan dengannya, dan orang itu benar-benar hadir (perenggan 8.10).</p>
+<p>Dasar itu juga menetapkan angka. Bank yang menggunakan semakan wajah berasaskan AI perlu memantau kadar penerimaan palsu (<i>false acceptance rate</i>) bagi sekurang-kurangnya 400 kes sebulan. Jika melebihi 3%, Lembaga Pengarah perlu dimaklumkan. Jika melebihi 5% dalam mana-mana dua daripada empat bulan, BNM perlu dimaklumkan dalam tempoh tujuh hari bekerja.</p>
+<p>Bagi akaun semasa dan akaun simpanan, pelanggan juga perlu membuktikan mereka menguasai akaun di bank lain, biasanya melalui pindahan wang yang kecil (Lampiran 4). Pelanggan yang tiada akaun lain masih boleh membuka akaun, tetapi akaun yang dipagari: had yang lebih rendah dan tiada pindahan rentas sempadan, sekurang-kurangnya selama 12 bulan. Peraturan itu membenarkan "Identiti Digital Nasional yang dipercayai" melonggarkan salah satu had tersebut, iaitu larangan memindahkan wang ke akaun lain atas nama pelanggan sendiri.</p>
+
+<div class="box data"><div class="lab">Apa kata peraturan tentang syarikat</div>
+<p>BNM turut membenarkan e-KYC bagi syarikat (perenggan 8.12 hingga 8.18). Bank perlu mengesahkan bahawa syarikat itu wujud, siapa orang yang diberi kuasa dan siapa pemilik benefisialnya. Pemilik tunggal dianggap sebagai individu.</p></div>
+
+<figure>
+<p class="ft">Rajah 1. Kerugian penipuan dalam talian hampir berganda pada 2025</p>
+<div class="br"><span class="l">2024</span><span class="b"><i style="width:29%"></i><em>RM1.57b</em></span></div>
+<div class="br acc"><span class="l">2025</span><span class="b"><i style="width:55%"></i><em>RM2.97b</em></span></div>
+<div class="br"><span class="l">Jan hingga Mei 2026</span><span class="b"><i style="width:15%"></i><em>RM0.83b (lima bulan)</em></span></div>
+<figcaption>Sumber: angka Kementerian Dalam Negeri yang dilaporkan Malay Mail, 24 Jun 2026. Bilangan kes meningkat daripada 35,368 kepada 66,204 dalam tempoh dua tahun yang sama (Business Today, 15 Jun 2026).</figcaption>
+</figure>
+
+<p>Sebahagian besar wang ini mengalir melalui akaun yang sudah lulus KYC. Pada Februari 2025, Timbalan Menteri Kewangan memberitahu Dewan Rakyat bahawa kira-kira 95% transaksi perbankan dalam talian yang melibatkan akaun keldai dibenarkan sendiri oleh mangsa.</p>
+
+<div class="box trap"><div class="lab">Perangkap: padanan wajah yang sempurna tidak menghalang akaun keldai</div>
+<p>Akaun keldai dibuka oleh orang sebenar, dengan MyKad sebenar dan wajah sebenar. Pemiliknya kemudian menjual atau menyewakan akaun itu. Setiap semakan identiti akan lulus. Pertahanan perlu datang selepas akaun dibuka, melalui isyarat tingkah laku, peranti dan rangkaian pembayaran.</p></div>
+
+<div class="box trap"><div class="lab">Perangkap: Binance bukan contoh ikutan</div>
+<p>Binance sering dijadikan penanda aras pembukaan akaun yang pantas. Pada November 2023, syarikat itu mengaku bersalah di Amerika Syarikat atas pelanggaran undang-undang pencegahan pengubahan wang haram dan sekatan, serta bersetuju membayar kira-kira USD 4.3 bilion. Suruhanjaya Sekuriti Malaysia pula telah mengambil tindakan terhadapnya pada Julai 2021 kerana mengendalikan bursa yang tidak berdaftar.</p></div>
+
+<h2><span class="num">02</span>Bagaimana e-KYC telefon berfungsi, lapis demi lapis</h2>
+<p>Semakan melalui telefon terdiri daripada lima lapis, dan setiap lapis menyekat serangan yang berbeza. Perbincangan umum banyak tertumpu pada lapis 2, iaitu wajah. Sebahagian besar wang yang hilang pula mengalir melalui lapis 5.</p>
+<figure>
+<p class="ft">Rajah 2. Lima lapis semakan identiti melalui telefon</p>
+<div class="layer"><span class="ln">1</span><div><b>Dokumen</b><span>Adakah kad pengenalan itu tulen? Cip, hologram, cetakan dan digit semak.</span></div></div>
+<div class="layer"><span class="ln">2</span><div><b>Individu</b><span>Adakah ini pemiliknya, dan adakah dia hidup serta hadir? Padanan wajah dan pengesanan keaslian (<i>liveness</i>).</span></div></div>
+<div class="layer"><span class="ln">3</span><div><b>Peranti dan saluran</b><span>Adakah kamera itu tulen dan telefon itu miliknya? Pengesanan serangan suntikan, integriti peranti, semakan SIM.</span></div></div>
+<div class="layer"><span class="ln">4</span><div><b>Data dan rekod</b><span>Adakah bukti itu selamat dan boleh diaudit? Persetujuan, penyulitan, log yang ditandatangani.</span></div></div>
+<div class="layer hot"><span class="ln">5</span><div><b>Selepas akaun dibuka</b><span>Adakah akaun itu bergerak seperti akaun keldai? Analitik rangkaian pembayaran, had transaksi, semakan tambahan.</span></div></div>
+<figcaption>Ilustrasi, bukan data. Berdasarkan dasar e-KYC BNM (2024) dan piawaian dalam bahagian 04.</figcaption>
+</figure>
+
+<h2><span class="num">03</span>Saya bina sebuah makmal dan cuba memecahkannya</h2>
+<p>MY-KYC Lab ialah sebuah laman web tunggal yang berjalan dalam telefon. Tiada apa-apa yang dimuat naik. Ia menyemak struktur nombor MyKad (tarikh lahir yang wujud dan kod tempat lahir JPN yang sah) dan membaca nombor itu daripada kad menggunakan OCR dalam peranti. Ia menyemak baris mesin pada pasport menggunakan digit semak ICAO dan mencari wajah pada dokumen. Kemudian ia menjalankan cabaran memusingkan kepala dan senyum dalam susunan rawak, membandingkan kedua-dua wajah, dan menyalurkan kes sama ada lulus, semakan manusia atau ditolak.</p>
+<p>Makmal ini tidak menyemak rekod kerajaan, tidak mengesan pemalsuan dan tidak menggantikan alat pengesanan keaslian yang diperakui. Ia makmal pembelajaran. Gunakannya dengan dokumen contoh atau dokumen rekaan sahaja.</p>
+<p>Kemudian saya menyerangnya: 25 gambar yang diambil secara cuai, video serangan yang disuap ke dalam kamera palsu, dan 17 keadaan gagal seperti kamera yang ditolak, sambungan yang terputus dan kod yang ditampal ke dalam borang.</p>
+
+<figure>
+<p class="ft">Rajah 3. Apa yang ditemui ujian serangan, dan apa yang berubah selepas pembaikan</p>
+<div class="br"><span class="l">Nombor MyKad dibaca, 18 gambar cuai</span><span class="b"><i style="width:43%"></i><em>v0.2: 14 daripada 18</em></span></div>
+<div class="br acc"><span class="l"></span><span class="b"><i style="width:55%"></i><em>v0.3: 18 daripada 18</em></span></div>
+<div class="br"><span class="l">Baris pasport dibaca, 7 gambar cuai</span><span class="b"><i style="width:8%"></i><em>v0.2: 1 daripada 7</em></span></div>
+<div class="br acc"><span class="l"></span><span class="b"><i style="width:55%"></i><em>v0.3: 7 daripada 7</em></span></div>
+<div class="br"><span class="l">Gambar dicondongkan dibaca sebagai pusingan kepala (lebih rendah lebih baik)</span><span class="b"><i style="width:33%;background:var(--red)"></i><em>v0.2: 15 daripada 25 bingkai</em></span></div>
+<div class="br acc"><span class="l"></span><span class="b"><i style="width:1%"></i><em>v0.3: 0 daripada 30 bingkai</em></span></div>
+<figcaption>Sumber: ujian serangan MY-KYC, 4 Disember 2026. Ujian saya sendiri menggunakan dokumen contoh yang dijana dan gambar ujian stok, bukan kad pengenalan sebenar.</figcaption>
+</figure>
+
+<div class="box lesson"><div class="lab">Pengajaran: helah gambar condong</div>
+<p>Versi pertama menilai pusingan kepala berdasarkan kedudukan hidung di antara dua mata pada skrin. Apabila kepala, atau gambar bercetak, dicondongkan ke sisi, hidung turut beralih ke tepi pada skrin, lalu gambar yang condong disangka kepala yang berpusing. Pembaikannya mengukur di sepanjang garis antara dua mata, jadi kecondongan tidak lagi mengubah apa-apa. Ia dibaiki dalam beberapa minit, tetapi saya tidak akan menemuinya tanpa cuba memecahkan sistem itu sendiri.</p></div>
+
+<div class="box lesson"><div class="lab">Pengajaran: digit semak ada hadnya</div>
+<p>Digit semak pasport berjaya mengesan setiap nombor yang diubah dalam ujian. Namun ia tidak selalu dapat mengesan OCR yang membaca huruf O sebagai sifar: "A00O00O0O" dan "A00000000" lulus semakan yang sama. Makmal ini kini mengutamakan bacaan yang semuanya digit dan memaparkannya untuk disahkan oleh pengguna.</p></div>
+
+<div class="box watch"><div class="lab">Awas: perkara yang tidak mampu dilakukan oleh laman web</div>
+<p>Laman web tidak dapat menghalang video rakaman orang sebenar yang dimainkan semula, satu set gambarnya, topeng, atau deepfake yang disuap melalui kamera maya. Laman itu hanya dapat melihat nama kamera, dan penyerang boleh menukar nama itu. Untuk menyekatnya, aplikasi asli dengan semakan peranti dan penyedia yang diperakui diperlukan.</p></div>
+
+<p class="links">Cuba makmal ini (dokumen contoh sahaja): <a href="https://dewatagiri.github.io/field-notes/my-kyc/">MY-KYC Lab</a> · <a href="https://github.com/dewatagiri/field-notes/blob/main/my-kyc/BATTLE-TEST.md">Laporan ujian serangan</a> · <a href="https://github.com/dewatagiri/field-notes/blob/main/my-kyc/REVIEW.md">Ulasan kritis</a> · <a href="https://github.com/dewatagiri/field-notes/tree/main/my-kyc">Kod sumber</a></p>
+
+<h2><span class="num">04</span>Ciri keselamatan yang diperlukan dalam pelaksanaan sebenar</h2>
+<p>Inilah senarai semak yang akan saya serahkan kepada mana-mana bank, pemberi pinjaman atau penyedia. Setiap kad menyatakan apa yang disekat oleh ciri itu, peraturan atau piawaian di sebaliknya, dan sama ada makmal saya memilikinya.</p>
+<div class="cards">
+<div class="card no"><span class="tag">Perlu akses JPN</span><h4>1. Semakan dokumen berasaskan cip</h4><p>Menyekat kad palsu dan kad yang diubah. MyKad generasi baharu, yang dikeluarkan mulai 17 September 2026, mempunyai cip sentuh dan NFC, tetapi hanya sistem yang diluluskan JPN boleh membacanya. Pasport pula membawa cip yang ditandatangani oleh negara pengeluar (ICAO Doc 9303).</p><p><span class="chip c-mix">Makmal: digit semak sahaja</span></p></div>
+<div class="card mix"><span class="tag">Sebahagian dalam makmal</span><h4>2. Padanan wajah yang diukur</h4><p>Menyekat penyamar yang mirip wajahnya. Pantau kadar penerimaan palsu dan penolakan palsu setiap bulan berbanding ambang 3% dan 5% BNM.</p><p><span class="chip c-mix">Makmal: model terbuka, ambang belum diuji dengan gambar MyKad</span></p></div>
+<div class="card no"><span class="tag">Perlu penyedia diperakui</span><h4>3. Pengesanan keaslian yang diperakui</h4><p>Menyekat gambar, skrin dan topeng yang ditunjukkan kepada kamera. Uji mengikut ISO/IEC 30107-3; makmal seperti iBeta menguji pada tahap 1 dan 2, dan mulai 2025 tahap 3. Piawaian ini hanya meliputi serangan di hadapan kamera.</p><p><span class="chip c-mix">Makmal: cabaran pusingan kepala rawak</span></p></div>
+<div class="card no"><span class="tag">Perlu aplikasi asli</span><h4>4. Pengesanan serangan suntikan</h4><p>Menyekat deepfake dan video rakaman yang disuap di belakang kamera. Panduan: CEN/TS 18099 (2024). iProov melaporkan serangan kamera maya meningkat 2,665% dalam setahun. Tambah semakan integriti peranti seperti Play Integrity bagi Android dan App Attest bagi iOS.</p><p><span class="chip c-no">Makmal: semakan nama kamera sahaja</span></p></div>
+<div class="card mix"><span class="tag">Perlu telco dan bank</span><h4>5. Pengikatan nombor telefon dan peranti</h4><p>Menyekat pertukaran SIM dan kecurian kata laluan sekali guna. Pada September 2022, BNM mengarahkan bank beralih daripada SMS OTP, mengenakan tempoh bertenang bagi peranti baharu, dan mengehadkan pengesahan kepada satu peranti. Pengesahan nombor telefon berasaskan SIM dilancarkan di Malaysia pada Oktober 2026.</p><p><span class="chip c-no">Makmal: tiada</span></p></div>
+<div class="card ok"><span class="tag">Ada dalam makmal</span><h4>6. Perlindungan data</h4><p>Menyekat kebocoran data yang paling sensitif. Data biometrik menjadi data peribadi sensitif di bawah PDPA mulai 1 April 2025, manakala pelantikan pegawai perlindungan data (DPO) dan pemberitahuan pelanggaran data berkuat kuasa pada 1 Jun 2025. Simpan templat wajah, bukan gambar. Sulitkan, padam awal, dan tandatangani log bukti.</p><p><span class="chip c-ok">Makmal: tiada apa yang keluar dari telefon</span></p></div>
+<div class="card no"><span class="tag">Perlu data rangkaian</span><h4>7. Pemantauan akaun keldai dan tingkah laku</h4><p>Menyekat orang sebenar yang menyewakan akaun. Portal Penipuan Kebangsaan (NFP) telah merintis analitik rangkaian pembayaran sejak Oktober 2025 dan menandakan lebih 1,600 akaun berisiko tinggi. Pagari akaun baharu seperti yang dikehendaki Lampiran 4, dan saring dengan senarai AML dan sekatan.</p><p><span class="chip c-no">Makmal: tiada</span></p></div>
+<div class="card mix"><span class="tag">Perlu MyDigital ID</span><h4>8. Pengesahan semula pada saat berisiko</h4><p>Menyekat pengambilalihan akaun pada saat berisiko: telefon baharu, nombor ditukar, atau pindahan besar. e-Pengesahan MyDigital ID sedang diuji untuk pembukaan akaun dan transaksi perbankan masa nyata yang selamat.</p><p><span class="chip c-no">Makmal: tiada</span></p></div>
+</div>
+<div class="box watch"><div class="lab">Awas: minta laporan ujian, bukan risalah</div>
+<p>Penyedia yang mendakwa produknya "kebal deepfake" sepatutnya mampu menunjukkan laporan ISO/IEC 30107-3 daripada makmal bertauliah dan pelan bertulis untuk menguji serangan suntikan. Jika kedua-duanya tiada, anggap dakwaan itu sekadar pemasaran.</p></div>
+
+<h2><span class="num">05</span>Kegunaan: siapa boleh menggunakannya, dan bila</h2>
+<p>Lapis yang sama boleh berkhidmat untuk keperluan yang sangat berbeza. Enam kegunaan ini paling penting di Malaysia.</p>
+<div class="cards">
+<div class="card mix"><span class="tag">Boleh, dengan had</span><h4>Akaun bank pertama bagi yang belum berakaun</h4><p>Hari ini, ia bermaksud akaun yang dipagari. Peraturan BNM membenarkan identiti digital nasional yang dipercayai melonggarkan salah satu hadnya. GXBank masih meminta pemohon mempunyai akaun di bank lain.</p></div>
+<div class="card ok"><span class="tag">Boleh sekarang</span><h4>Usahawan mikro memohon pembiayaan</h4><p>Pemilik tunggal dikira sebagai individu, jadi proses yang sepenuhnya jarak jauh sudah boleh dilaksanakan hari ini: e-KYC, pendaftaran SSM, bukti akaun bank dan persetujuan untuk laporan kredit.</p></div>
+<div class="card mix"><span class="tag">Dibenarkan, sukar dilaksana</span><h4>Sdn Bhd memohon pinjaman atau jaminan</h4><p>Pemberi pinjaman perlu mengesahkan siapa yang boleh menandatangani bagi pihak syarikat dan siapa pemiliknya. Padanan wajah tidak dapat menjawab soalan "bolehkah orang ini meminjam RM500,000 bagi pihak syarikat ini?" Panggilan video dengan pengarah ialah salah satu kaedah yang disenaraikan.</p></div>
+<div class="card mix"><span class="tag">Sedang diuji</span><h4>Semakan tambahan selepas akaun dibuka</h4><p>Semak semula wajah dan MyDigital ID apabila telefon baharu dipautkan, nombor ditukar atau pindahan besar dimulakan. Sasarannya ialah pengambilalihan akaun.</p></div>
+<div class="card mix"><span class="tag">Baru bermula</span><h4>Pemberi pinjaman bukan bank</h4><p>Koperasi, platform P2P dan pemberi pinjam wang berlesen memerlukan jaminan yang sama tanpa bajet sebesar bank. Sekurang-kurangnya sebuah penyedia e-KYC tempatan mula menawarkan semakan MyDigital ID kepada perniagaan pada Oktober 2026.</p></div>
+<div class="card ok"><span class="tag">Boleh sekarang</span><h4>Warga emas dan pelanggan luar bandar</h4><p>Bukan semua orang mampu menyelesaikan cabaran pusingan kepala bersendirian. BNM mengiktiraf pengesahan video yang dikendalikan manusia melalui peranti mudah alih (perenggan 8.26), yang boleh dibantu oleh ejen atau ahli keluarga.</p></div>
+</div>
+<figure>
+<p class="ft">Rajah 4. Pendaftaran PMKS: pemilik tunggal mudah, syarikat tidak</p>
+<p class="flowlab">Pemilik tunggal</p>
+<div class="flow"><div class="step g"><b>1</b>e-KYC sebagai individu</div><span class="arr">→</span><div class="step g"><b>2</b>Semakan pendaftaran SSM</div><span class="arr">→</span><div class="step g"><b>3</b>Pemilikan akaun bank</div><span class="arr">→</span><div class="step g"><b>4</b>Persetujuan laporan kredit</div></div>
+<p class="flowlab">Sdn Bhd</p>
+<div class="flow"><div class="step"><b>1</b>e-KYC orang yang diberi kuasa</div><span class="arr">→</span><div class="step"><b>2</b>Syarikat wujud (SSM)</div><span class="arr">→</span><div class="step"><b>3</b>Pengarah dan pemilik benefisial</div><span class="arr">→</span><div class="step"><b>4</b>Resolusi lembaga atau mandat</div></div>
+<figcaption>Ilustrasi, bukan data. Berdasarkan dasar e-KYC BNM, perenggan 8.12 hingga 8.18 dan nota kaki 5. Syarat akses data berbeza antara institusi.</figcaption>
+</figure>
+
+<h2><span class="num">06</span>Siapa yang beruntung dengan keadaan sekarang</h2>
+<p>Ini bacaan saya tentang insentif, bukan dapatan daripada sumber.</p>
+<div class="cards">
+<div class="card"><h4>Bank</h4><p>BNM telah menyatakan bahawa bank menanggung kerugian daripada transaksi tanpa kebenaran yang berpunca daripada kelemahan kawalan keselamatan mereka sendiri. Ini mendorong bank bersikap ketat, dan sikap ketat menolak pelanggan yang rekodnya nipis.</p></div>
+<div class="card"><h4>Penyedia e-KYC</h4><p>Pendapatan mereka bertambah mengikut bilangan semakan. Apabila MyDigital ID meliputi identiti asas, nilai mereka akan beralih kepada isyarat penipuan dan pertahanan terhadap serangan suntikan.</p></div>
+<div class="card no"><h4>Sindiket penipuan</h4><p>Mereka meraih untung daripada akaun yang lulus KYC. Pengesanan akaun keldai yang lebih pantas, serta akibat yang nyata bagi sesiapa yang menyewakan akaun, akan mengubah kiraan mereka.</p></div>
+<div class="card"><h4>Pelanggan dan PMKS</h4><p>Mereka mahukan kepantasan. Akhirnya, mereka jugalah yang menanggung kerugian, sebanyak RM2.97 bilion pada 2025.</p></div>
+</div>
+<p>Singapura pernah mencuba utiliti KYC bersama untuk industri dan menghentikannya pada November 2018, selepas kos melebihi jangkaan dan keperluan bank-bank semakin berbeza. Jalan penyelesaian yang akhirnya berkesan ialah identiti digital kerajaan, Singpass dan Myinfo. Malaysia sedang menempuh jalan yang sama melalui MyDigital ID. Atas sebab itu, saya tidak akan membina gerbang pengesahan nasional milik swasta, walaupun idea itu menarik.</p>
+<figure>
+<p class="ft">Rajah 5. Perjalanan identiti digital Malaysia setakat ini</p>
+<ul class="tl">
+<li><b>Jun 2020</b>Dasar e-KYC BNM membenarkan pembukaan akaun dari jauh.</li>
+<li><b>Apr 2024</b>Dasar disemak semula; e-KYC diluaskan kepada syarikat.</li>
+<li><b>Apr hingga Jun 2025</b>Pindaan PDPA berkuat kuasa; data biometrik menjadi data sensitif.</li>
+<li><b>Jun 2025</b>Kotak pasir Fasa 1 MyDigital ID tamat: 15 bank, enam berjaya diintegrasikan.</li>
+<li><b>Jan 2026</b>Kotak pasir Fasa 2: 18 bank menguji e-pengesahan.</li>
+<li><b>Feb 2026</b>Perjanjian dengan 15 bank dan fintech; kira-kira 10 juta pengguna MyDigital ID, sasaran 17 juta menjelang akhir 2026.</li>
+<li class="red"><b>Sep 2026</b>MyKad baharu dengan cip NFC. Dalam beberapa hari pertama, kad baharu itu gagal e-KYC di TNG eWallet, GXBank, AEON Bank dan Ryt Bank.</li>
+<li><b>Okt 2026</b>Pengesahan nombor telefon berasaskan SIM dilancarkan; penyedia menambah e-KYC MyDigital ID.</li>
+</ul>
+<figcaption>Sumber: BNM; Malay Mail; Bernama; Fintech News Malaysia; SoyaCincau; Baker McKenzie. Senarai penuh di bawah.</figcaption>
+</figure>
+
+<h2><span class="num">07</span>Soalan yang sukar</h2>
+<div class="q"><small>Untuk BNM dan MyDigital ID Sdn Bhd</small>Bilakah e-pengesahan MyDigital ID akan dibuka kepada koperasi, platform P2P, pemberi pinjam wang dan skim jaminan, dan atas syarat apa?</div>
+<div class="q"><small>Untuk bank</small>Jika pelanggan sudah disahkan melalui MyDigital ID, adakah anda masih akan meminta pindahan wang dari bank lain?</div>
+<div class="q"><small>Untuk JPN</small>Adakah institusi berlesen akan dibenarkan membaca cip MyKad baharu untuk semakan jarak jauh, atau semua semakan mesti melalui sistem JPN?</div>
+<div class="q"><small>Untuk penyedia</small>Bolehkah anda menunjukkan laporan ISO/IEC 30107-3 dan ujian serangan suntikan, bukan sekadar risalah?</div>
+<div class="q"><small>Untuk MyDigital ID</small>Apa yang berlaku apabila telefon yang menyimpan MyDigital ID seseorang dicuri, atau pemiliknya dipaksa?</div>
+<div class="q"><small>Untuk pembuat dasar</small>Siapakah yang sepatutnya menanggung kerugian apabila orang sebenar yang telah disahkan sepenuhnya menyewakan akaunnya?</div>
+<div class="q"><small>Untuk pemilik PMKS</small>Sanggupkah anda membenarkan satu pengesahan digunakan semula oleh beberapa pemberi pinjaman, jika ia memendekkan permohonan anda berminggu-minggu?</div>
+
+<h2><span class="num">08</span>Apa yang akan saya lakukan</h2>
+<div class="prop"><span class="n">1</span><div><p><b>Buka MyDigital ID kepada pemberi pinjaman bukan bank.</b> Terbitkan laluan akses bagi koperasi, platform P2P, pemberi pinjam wang dan skim jaminan, dengan standard keselamatan yang sama seperti bank.</p><p class="measure">Ukuran: bilangan institusi bukan bank yang aktif menjelang akhir 2027.</p></div></div>
+<div class="prop"><span class="n">2</span><div><p><b>Sebut serangan suntikan dalam peraturan.</b> Jangkakan pengesanan serangan suntikan yang telah diuji, di samping ujian pengesanan keaslian, dalam setiap pelaksanaan e-KYC.</p><p class="measure">Ukuran: peratusan pelaksanaan e-KYC yang mempunyai pertahanan suntikan yang diuji.</p></div></div>
+<div class="prop"><span class="n">3</span><div><p><b>Hentikan SMS OTP dalam proses pembukaan akaun.</b> Gunakan pengesahan nombor berasaskan SIM merentas semua telco untuk semakan telefon.</p><p class="measure">Ukuran: peratusan akaun baharu yang disahkan tanpa SMS OTP.</p></div></div>
+<div class="prop"><span class="n">4</span><div><p><b>Salurkan isyarat pembukaan akaun kepada pengesanan akaun keldai.</b> Peranti, wajah atau alamat yang sama di sebalik banyak akaun baharu ialah tanda amaran yang boleh digunakan oleh Portal Penipuan Kebangsaan.</p><p class="measure">Ukuran: akaun keldai yang ditandakan dalam tempoh 30 hari selepas dibuka.</p></div></div>
+<div class="prop"><span class="n">5</span><div><p><b>Bina pakej pengesahan PMKS yang standard.</b> Rekod SSM, identiti pengarah dan akuan pemilik benefisial, yang boleh digunakan semula dengan persetujuan pemilik.</p><p class="measure">Ukuran: bilangan hari dari permohonan PMKS hingga status disahkan.</p></div></div>
+
+<div class="box call"><div class="lab">Seruan tindakan: Kementerian Kewangan, BNM dan MyDigital ID Sdn Bhd</div>
+<ul>
+<li>Dalam tempoh enam bulan: umumkan bila dan bagaimana e-pengesahan MyDigital ID beralih daripada kotak pasir kepada penggunaan sebenar di bank.</li>
+<li>Dalam tempoh dua belas bulan: buka laluan bagi pemberi pinjaman bukan bank dan skim jaminan.</li>
+<li>Dalam tempoh dua belas bulan: keluarkan panduan tentang pengesanan serangan suntikan dan pengesahan nombor berasaskan SIM untuk e-KYC.</li>
+</ul></div>
+<div class="tw"><table class="cmp ask">
+<tr><th>Siapa</th><th>Permintaan</th></tr>
+<tr><td>Bank dan bank digital</td><td>Terbitkan kadar penolakan palsu e-KYC anda, dan terima MyDigital ID sebagai ganti pindahan dari bank lain apabila peraturan membenarkan.</td></tr>
+<tr><td>Pemberi pinjaman bukan bank</td><td>Beli semakan yang diperakui, jangan bina sendiri. Minta laporan ujian.</td></tr>
+<tr><td>Penyedia</td><td>Tunjukkan keputusan ISO/IEC 30107-3 dan ujian serangan suntikan dalam bahasa yang mudah difahami.</td></tr>
+<tr><td>Telco</td><td>Tawarkan pengesahan nombor berasaskan SIM di setiap rangkaian.</td></tr>
+<tr><td>PMKS dan orang awam</td><td>Daftar MyDigital ID. Jangan sekali-kali berkongsi gambar MyKad melalui aplikasi sembang, dan jangan sekali-kali menyewakan akaun bank.</td></tr>
+</table></div>
+
+<div class="box watch"><div class="lab">Semak diri</div><ol>
+<li>Pernahkah saya menghantar gambar MyKad melalui aplikasi sembang?</li>
+<li>Jika telefon saya dicuri malam ini, akaun apa yang boleh dibuka atau dicapai oleh orang lain?</li>
+<li>Adakah saya tahu bank mana yang menerima MyDigital ID?</li>
+<li>Pernahkah sesiapa menawarkan wang untuk "meminjam" akaun bank saya?</li>
+<li>Bagi pemilik perniagaan: adakah senarai terkini yang jelas tentang siapa yang boleh menandatangani pinjaman bagi pihak syarikat saya?</li>
+</ol></div>
+
+<div class="box take"><div class="lab">Pandangan saya</div>
+<p>Teknologi KYC Malaysia sudah cukup baik. Jurangnya ialah akaun keldai, serangan yang disuap di belakang kamera, dan PMKS yang masih sukar disahkan. MyDigital ID ialah asas yang betul, dan lebih cepat ia sampai kepada pemberi pinjaman bukan bank, lebih baik. Membina makmal sendiri mengajar saya lebih banyak daripada membaca tentangnya: kelemahan kecil yang tidak pernah saya duga ditemui dalam satu petang mencuba memecahkannya. Bank dan pemberi pinjaman wajar menjalankan ujian serangan yang serupa terhadap apa sahaja yang mereka beli.</p></div>
+
+<div class="box over"><div class="lab">Giliran anda</div>
+<p>Adakah anda sanggup membuka akaun bank, atau memohon pembiayaan perniagaan, hanya dengan MyDigital ID dan telefon anda? Apa yang akan membuatkan anda mempercayainya?</p></div>
+
+<details><summary>Sumber</summary><ol>
+<li><a href="https://www.bnm.gov.my/-/pd-ekyc-en">Bank Negara Malaysia, Dokumen Dasar e-KYC, 15 Apr 2024</a> (<a href="https://www.bnm.gov.my/media/p2klcd44/pd_ekyc-apr2024.pdf">PDF</a>)</li>
+<li><a href="https://www.bnm.gov.my/-/digital-on-boarding-policy-to-enable-account-opening-anytime-anywhere">BNM, kenyataan media dasar pembukaan akaun digital, 30 Jun 2020</a></li>
+<li><a href="https://soyacincau.com/2026/01/26/mof-bnm-digital-bank-mydigital-id-integration-verification-process-for-unbanked/">SoyaCincau, 18 bank menguji MyDigital ID; lima bank digital, 26 Jan 2026</a></li>
+<li><a href="https://bernama.com/tv/news.php?id=2515776">Bernama, kotak pasir Fasa 2 MyDigital ID melibatkan 18 bank, 23 Jan 2026</a></li>
+<li><a href="https://www.malaymail.com/news/malaysia/2026/01/23/finance-ministry-eighteen-banks-join-phase-2-sandbox-for-mydigital-id-rollout/206423">Malay Mail, keputusan kotak pasir Fasa 1, 23 Jan 2026</a></li>
+<li><a href="https://fintechnews.my/56649/regtech-fintech-regulation-malaysia/mydigital-id-bank/">Fintech News Malaysia, perjanjian MyDigital ID dengan 15 bank dan fintech, 16 Feb 2026</a></li>
+<li><a href="https://www.malaymail.com/amp/news/malaysia/2026/02/12/malaysias-mydigital-id-surges-to-10-million-users-targets-17-million-by-end2026-to-fight-online-scams/209013">Malay Mail, 10 juta pengguna MyDigital ID, 12 Feb 2026</a></li>
+<li><a href="https://www.malaymail.com/amp/news/malaysia/2026/06/24/online-scam-losses-surge-to-rm297b-in-2025-says-home-ministry-as-fraud-trend-worsens-across-malaysia/225000">Malay Mail, kerugian penipuan dalam talian RM2.97b pada 2025, 24 Jun 2026</a></li>
+<li><a href="https://www.businesstoday.com.my/2026/06/15/online-scam-losses-surge-to-rm2-97-billion-in-2025/">Business Today, kes penipuan 2024 dan 2025, 15 Jun 2026</a></li>
+<li><a href="https://www.bernama.com/en/news.php?id=2460750">Bernama, 173,224 akaun keldai dikenal pasti, 26 Ogos 2025</a></li>
+<li><a href="https://www.thestar.com.my/news/nation/2025/02/17/most-fraudulent-online-transactions-using-mule-accounts-voluntarily-authorised-by-victims-says-deputy-finance-minister">The Star, transaksi akaun keldai dibenarkan mangsa; tanggungjawab bank, 17 Feb 2025</a></li>
+<li><a href="https://www.businesstoday.com.my/2026/10/06/malaysias-financial-sector-blocked-rm1-9-billion-in-fraud-attempts-in-1h26/">Business Today, analitik akaun keldai Portal Penipuan Kebangsaan, 6 Okt 2026</a></li>
+<li><a href="https://www.entrust.com/company/newsroom/deepfakes-social-engineering-and-injection-attacks-on-the-rise">Entrust, Laporan Penipuan Identiti 2026, 18 Nov 2025</a></li>
+<li><a href="https://www.hstoday.us/subject-matter-areas/cybersecurity/surge-in-digital-injection-and-deepfake-attacks-on-identity-verification-systems/">HSToday tentang Laporan Risikan Ancaman iProov 2025</a></li>
+<li><a href="https://www.iso.org/standard/79520.html">ISO/IEC 30107-3:2023, ujian pengesanan serangan persembahan</a></li>
+<li><a href="https://www.biometricupdate.com/202506/ibetas-biometric-presentation-attack-detection-testing-levels-up">Biometric Update, ujian Tahap 3 iBeta, Jun 2025</a></li>
+<li><a href="https://www.evs.ee/en/cen-ts-18099-2024">CEN/TS 18099:2024, pengesanan serangan suntikan data biometrik</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/63/a/4/final">NIST SP 800-63A-4, pembuktian identiti, Jul 2025</a></li>
+<li><a href="https://developer.android.com/google/play/integrity">Android, Play Integrity API</a> · <a href="https://developer.apple.com/documentation/devicecheck">Apple, DeviceCheck dan App Attest</a></li>
+<li><a href="https://www.icao.int/publications/pages/publication.aspx?docnum=9303">ICAO Doc 9303, dokumen perjalanan boleh baca mesin</a></li>
+<li><a href="https://insightplus.bakermckenzie.com/bm/data-technology/malaysia-personal-data-protection-amendment-act-2024-to-come-into-force">Baker McKenzie, tarikh kuat kuasa pindaan PDPA, 27 Dis 2024</a></li>
+<li><a href="https://www.bnm.gov.my/-/financial-crime-exhibition-speech-en">Gabenor BNM, lima langkah anti-penipuan, 26 Sep 2022</a></li>
+<li><a href="https://soyacincau.com/2026/10/09/u-mobile-telenor-linx-sim-based-verification-pnv/">SoyaCincau, pengesahan nombor telefon berasaskan SIM, 9 Okt 2026</a></li>
+<li><a href="https://soyacincau.com/2026/09/19/new-mykad-nric-ekyc-online-verification-issues/">SoyaCincau, isu e-KYC MyKad baharu, 19 Sep 2026</a></li>
+<li><a href="https://www.biometricupdate.com/202508/malaysias-mykad-id-card-to-get-upgraded-security">Biometric Update, cip MyKad hanya boleh dibaca sistem yang diluluskan JPN, Ogos 2025</a></li>
+<li><a href="https://fintechnews.my/46172/security/toppan-idgate-innov8tif-partnership/">Fintech News Malaysia, tajuk berita e-KYC MyDigital ID untuk perniagaan, 23 Okt 2026</a></li>
+<li><a href="https://help.gxbank.my/Personal%2F%2Fdeposits/Eligibility_and_Requirements/04_What_do_I_need_to_open_a_GX_Account">Pusat Bantuan GXBank, syarat membuka Akaun GX</a></li>
+<li><a href="https://news.bloomberglaw.com/us-law-week/binance-ceo-zhao-to-plead-guilty-in-us-settlement-wsj">Bloomberg Law, pengakuan bersalah Binance, 21 Nov 2023</a></li>
+<li><a href="https://www.sc.com.my/resources/media/media-release/sc-takes-enforcement-actions-on-binance-for-illegally-operating-in-malaysia">Suruhanjaya Sekuriti Malaysia, tindakan terhadap Binance, Jul 2021</a></li>
+<li><a href="https://www.theedgemarkets.com/article/mas-aborts-shared-know-your-customer-project">The Edge, MAS menghentikan projek KYC bersama, 12 Nov 2018</a> · <a href="https://asianprivatebanker.com/private-wealth/regulations/mas-not-succeeded-building-kyc-utility-ravi-menon/">Asian Private Banker</a></li>
+<li><a href="https://github.com/dewatagiri/field-notes/blob/main/my-kyc/BATTLE-TEST.md">Laporan ujian serangan MY-KYC Lab, 4 Dis 2026</a></li>
+</ol></details>
+
+<div class="bio"><span class="av">AT</span><div><b>Azman Taufik</b><br/>Menulis tentang pembiayaan PMKS, automasi AI untuk perniagaan kecil, serta dasar dan strategi jangka panjang Malaysia.</div></div>
+<footer>
+<p>Pandangan dalam artikel ini ialah pandangan peribadi saya. Ia tidak mewakili majikan saya atau mana-mana organisasi yang pernah atau sedang saya sertai. Artikel ini tidak berkaitan dengan, tidak disokong oleh dan tidak ditulis bagi pihak mana-mana institusi yang disebut. Semua angka diambil daripada sumber awam yang disenaraikan, dan keputusan ujian saya sendiri dilabelkan. Sebarang kesilapan adalah tanggungjawab saya sendiri. Artikel ini bukan nasihat kewangan, pelaburan atau undang-undang. MY-KYC Lab ialah alat pembelajaran, bukan perkhidmatan pengesahan identiti.</p>
+<p>Kajian dan penulisan artikel ini dibantu oleh alat AI. Semua fakta telah disemak dengan sumber asal.</p>
+</footer>
+<p class="li-end"><a class="li-btn" href="#" target="_blank" rel="noopener">Komen di LinkedIn</a></p>
+</article>
+
+<!-- ===================== ENGLISH ===================== -->
+<article id="en" lang="en" hidden>
+<div class="kicker">FIELD NOTES · DIGITAL IDENTITY</div>
+<h1>Who Is on the Other End of the Phone? I Built an e-KYC Lab and Tried to Break It</h1>
+<p class="stand">Malaysia already opens bank accounts by phone. The harder problems now are real people renting out their accounts, deepfakes fed straight into the camera, and the people still left out. A hands-on look, with a working lab and a security checklist.</p>
+<div class="by"><span>Azman Taufik · 4 December 2026 · 16 min read</span><a class="li-btn" href="#" target="_blank" rel="noopener">Comment on LinkedIn</a></div>
+
+<div class="box key"><div class="lab">The short version</div><ul>
+<li>Remote e-KYC is not new here. Bank Negara Malaysia (BNM) allowed it in <b>June 2020</b> and revised the rules on <b>15 April 2024</b>. Five digital banks open accounts entirely by app.</li>
+<li>The threat has moved. Online scam losses rose from <b>RM1.57 billion</b> in 2024 to <b>RM2.97 billion</b> in 2025, and police identified <b>173,224</b> mule accounts between 2022 and July 2025. Real people open these accounts with real MyKads.</li>
+<li>Attacks on face checks are changing too. One global identity vendor links deepfakes to <b>1 in 5</b> biometric fraud attempts and reports injection attacks up <b>40%</b> in a year.</li>
+<li>The national fix is under way. <b>18 banks</b> are testing MyDigital ID e-verification, and 15 banks and fintechs signed agreements with MyDigital ID in February 2026.</li>
+<li>I built a small e-KYC lab that runs in a phone browser and tried to break it. A tilted printed photo fooled the first version. The current version blocks <b>seven attack types</b>, but a web page on its own will never be enough.</li>
+</ul></div>
+
+<p>When a voice on the phone says "I am Ahmad bin Abu", how sure can a bank be? And if the bank is sure, does that settle anything?</p>
+<p>My starting question was simple. Crypto exchanges verify strangers in minutes, so why does it feel so hard in Malaysian banking? I chose to answer it as a builder rather than a reviewer. I built a working e-KYC lab, read the rules line by line, and spent an afternoon trying to fool my own system.</p>
+<p>The answer surprised me. Malaysia can already do remote KYC. The weak points sit elsewhere, and they hurt SMEs and people without a bank account more than anyone else.</p>
+
+<div class="stats">
+<div class="tile r"><b>RM2.97b</b>Online scam losses in 2025, up from RM1.57b in 2024</div>
+<div class="tile r"><b>173,224</b>Mule accounts identified, 2022 to July 2025</div>
+<div class="tile"><b>1 in 5</b>Biometric fraud attempts linked to deepfakes (Entrust, 2026 report)</div>
+<div class="tile"><b>18</b>Banks in the MyDigital ID Phase 2 sandbox, January 2026</div>
+</div>
+<span class="src">Sources: Home Ministry via Malay Mail (24 Jun 2026); Bernama (26 Aug 2025); Entrust (18 Nov 2025); Bernama (23 Jan 2026).</span>
+
+<h2><span class="num">01</span>Malaysia already does this. The problem has moved.</h2>
+<p>Remote onboarding has been allowed since BNM's e-KYC policy of 30 June 2020. The revised policy of 15 April 2024 covers banks, development financial institutions, life insurers, family takaful operators and some payment providers, and extends e-KYC to companies. It expects three checks to work together: the ID document is genuine, the face matches it, and a live person is present (paragraph 8.10).</p>
+<p>The policy also sets numbers. A bank using AI-based face checks must track its false acceptance rate on at least 400 cases a month. Above 3%, the Board must be told. Above 5% in any two of four months, BNM must be told within seven working days.</p>
+<p>For current and savings accounts, the customer must also prove control of an account at another bank, usually with a small transfer (Appendix 4). A customer without one can still open an account, but a ring-fenced one: lower limits and no cross-border transfers for at least 12 months. The rules let a "trusted National Digital Identity" lift one of these limits, the ban on transfers to other accounts in the customer's own name.</p>
+
+<div class="box data"><div class="lab">What the rules say about companies</div>
+<p>BNM allows e-KYC for companies too (paragraphs 8.12 to 8.18). The bank must confirm the company exists, who the authorised person is and who the beneficial owners are. Sole proprietors are treated as individuals.</p></div>
+
+<figure>
+<p class="ft">Exhibit 1. Online scam losses almost doubled in 2025</p>
+<div class="br"><span class="l">2024</span><span class="b"><i style="width:29%"></i><em>RM1.57b</em></span></div>
+<div class="br acc"><span class="l">2025</span><span class="b"><i style="width:55%"></i><em>RM2.97b</em></span></div>
+<div class="br"><span class="l">Jan to May 2026</span><span class="b"><i style="width:15%"></i><em>RM0.83b (five months)</em></span></div>
+<figcaption>Source: Home Ministry figures reported by Malay Mail, 24 June 2026. Cases rose from 35,368 to 66,204 over the same two years (Business Today, 15 June 2026).</figcaption>
+</figure>
+
+<p>Much of this money moves through accounts that passed KYC. In February 2025 the Deputy Finance Minister told Parliament that about 95% of fraudulent online banking transactions involving mule accounts were authorised by the victims themselves.</p>
+
+<div class="box trap"><div class="lab">Trap: a perfect face match does not stop a mule</div>
+<p>A mule account is opened by a real person, with a real MyKad and a real face. The owner then sells or rents it. Every identity check passes. The defence has to come after onboarding, from behaviour, device and payment-network signals.</p></div>
+
+<div class="box trap"><div class="lab">Trap: Binance is not the model</div>
+<p>Binance is often held up as the benchmark for fast onboarding. In November 2023 it pleaded guilty in the US to anti-money laundering and sanctions violations and agreed to pay about USD 4.3 billion. The Securities Commission Malaysia had acted against it in July 2021 for running an unregistered exchange.</p></div>
+
+<h2><span class="num">02</span>How phone e-KYC works, layer by layer</h2>
+<p>A phone check is five layers, and each one stops a different attack. Most public debate is about layer 2, the face. Much of the money lost moves through layer 5.</p>
+<figure>
+<p class="ft">Exhibit 2. The five layers of a phone identity check</p>
+<div class="layer"><span class="ln">1</span><div><b>Document</b><span>Is the ID genuine? Chip, hologram, print and check digits.</span></div></div>
+<div class="layer"><span class="ln">2</span><div><b>Person</b><span>Is this the owner, and are they alive and present? Face match and liveness.</span></div></div>
+<div class="layer"><span class="ln">3</span><div><b>Device and channel</b><span>Is the camera real and the phone theirs? Injection detection, device integrity, SIM check.</span></div></div>
+<div class="layer"><span class="ln">4</span><div><b>Data and records</b><span>Is the evidence safe and auditable? Consent, encryption, signed logs.</span></div></div>
+<div class="layer hot"><span class="ln">5</span><div><b>After onboarding</b><span>Is the account behaving like a mule? Payment-network analytics, limits, step-up checks.</span></div></div>
+<figcaption>Illustration, not data. Based on BNM's e-KYC policy (2024) and the standards in section 04.</figcaption>
+</figure>
+
+<h2><span class="num">03</span>I built a lab and tried to break it</h2>
+<p>MY-KYC Lab is a single web page that runs on the phone. Nothing is uploaded. It checks a MyKad number's structure (a real birth date and a valid JPN place-of-birth code) and reads the number off the card with on-device OCR. It checks a passport's machine-readable lines with the ICAO check digits and finds the face on the document. It then runs a random head-turn and smile challenge, compares the faces, and routes the case to pass, human review or reject.</p>
+<p>It does not check government records, detect forgeries or replace a certified liveness tool. It is a teaching lab. Use it only with a specimen or fictional document.</p>
+<p>Then I attacked it: 25 badly taken photos, attack videos fed into a fake camera, and 17 failure cases such as a refused camera, a dropped connection and code pasted into the form.</p>
+
+<figure>
+<p class="ft">Exhibit 3. What the battle test found, and what the fixes changed</p>
+<div class="br"><span class="l">MyKad number read, 18 messy photos</span><span class="b"><i style="width:43%"></i><em>v0.2: 14 of 18</em></span></div>
+<div class="br acc"><span class="l"></span><span class="b"><i style="width:55%"></i><em>v0.3: 18 of 18</em></span></div>
+<div class="br"><span class="l">Passport lines read, 7 messy photos</span><span class="b"><i style="width:8%"></i><em>v0.2: 1 of 7</em></span></div>
+<div class="br acc"><span class="l"></span><span class="b"><i style="width:55%"></i><em>v0.3: 7 of 7</em></span></div>
+<div class="br"><span class="l">Tilted photo read as a head turn (lower is better)</span><span class="b"><i style="width:33%;background:var(--red)"></i><em>v0.2: 15 of 25 frames</em></span></div>
+<div class="br acc"><span class="l"></span><span class="b"><i style="width:1%"></i><em>v0.3: 0 of 30 frames</em></span></div>
+<figcaption>Source: MY-KYC battle test, 4 December 2026. My own test on generated specimen documents and stock test photos, not real ID cards.</figcaption>
+</figure>
+
+<div class="box lesson"><div class="lab">Lesson: the tilt trick</div>
+<p>The first version judged a head turn by where the nose sat between the eyes on the screen. Tilting the head, or a printed photo, moves the nose sideways on the screen too, so a tilted photo looked like a turn. The fix measures along the line between the eyes, so tilting changes nothing. It took minutes to fix, and I would never have seen it without trying to break the system.</p></div>
+
+<div class="box lesson"><div class="lab">Lesson: check digits have limits</div>
+<p>Passport check digits caught every edited number in the test. They cannot always catch OCR reading the letter O as a zero: "A00O00O0O" and "A00000000" passed the same checks. The lab now prefers the all-digit reading and shows it to the user to confirm.</p></div>
+
+<div class="box watch"><div class="lab">Watch: what a browser page cannot do</div>
+<p>It cannot stop a replayed video of the real person, a set of their photos, a mask, or a deepfake fed in through a virtual camera. The page sees only the camera's name, and an attacker can rename it. Stopping that needs a native app with device checks and a certified vendor.</p></div>
+
+<p class="links">Try the lab (specimen documents only): <a href="https://dewatagiri.github.io/field-notes/my-kyc/">MY-KYC Lab</a> · <a href="https://github.com/dewatagiri/field-notes/blob/main/my-kyc/BATTLE-TEST.md">Battle-test report</a> · <a href="https://github.com/dewatagiri/field-notes/blob/main/my-kyc/REVIEW.md">Critical review</a> · <a href="https://github.com/dewatagiri/field-notes/tree/main/my-kyc">Source code</a></p>
+
+<h2><span class="num">04</span>The security features a real deployment needs</h2>
+<p>This is the checklist I would hand to any bank, lender or vendor. Each card says what the feature stops, the rule or standard behind it, and whether my lab has it.</p>
+<div class="cards">
+<div class="card no"><span class="tag">Needs JPN access</span><h4>1. Chip-based document check</h4><p>Stops forged and altered cards. The new MyKad, issued from 17 September 2026, has a contact and NFC chip, but only JPN-approved systems can read it. Passports carry a chip signed by the issuing state (ICAO Doc 9303).</p><p><span class="chip c-mix">Lab: check digits only</span></p></div>
+<div class="card mix"><span class="tag">Partly in lab</span><h4>2. Measured face matching</h4><p>Stops impostors who look alike. Track false accepts and false rejects every month against BNM's 3% and 5% thresholds.</p><p><span class="chip c-mix">Lab: open model, thresholds untested on MyKad photos</span></p></div>
+<div class="card no"><span class="tag">Needs certified vendor</span><h4>3. Certified liveness</h4><p>Stops photos, screens and masks held up to the camera. Test to ISO/IEC 30107-3; labs such as iBeta test at levels 1 and 2, and from 2025 level 3. The standard covers attacks at the camera only.</p><p><span class="chip c-mix">Lab: random head-turn challenge</span></p></div>
+<div class="card no"><span class="tag">Needs native app</span><h4>4. Injection attack detection</h4><p>Stops deepfakes and recorded video fed in behind the camera. Guidance: CEN/TS 18099 (2024). iProov reported virtual camera attacks up 2,665% in a year. Add device integrity checks such as Play Integrity on Android and App Attest on iOS.</p><p><span class="chip c-no">Lab: camera-name check only</span></p></div>
+<div class="card mix"><span class="tag">Needs telco and bank</span><h4>5. Phone and device binding</h4><p>Stops SIM swaps and stolen one-time passwords. In September 2022 BNM told banks to move away from SMS OTP, add a cooling-off period for new devices and limit authentication to one device. SIM-based number verification launched in Malaysia in October 2026.</p><p><span class="chip c-no">Lab: none</span></p></div>
+<div class="card ok"><span class="tag">In lab</span><h4>6. Data protection</h4><p>Stops leaks of the most sensitive data. Biometric data became sensitive personal data under the PDPA from 1 April 2025, and DPO appointment and breach notification took effect on 1 June 2025. Keep face templates, not photos. Encrypt, delete early and sign the evidence log.</p><p><span class="chip c-ok">Lab: nothing leaves the phone</span></p></div>
+<div class="card no"><span class="tag">Needs network data</span><h4>7. Mule and behaviour monitoring</h4><p>Stops real people renting out accounts. The National Fraud Portal has piloted payment-network analytics since October 2025 and flagged more than 1,600 high-risk accounts. Ring-fence new accounts as Appendix 4 requires, and screen against AML and sanctions lists.</p><p><span class="chip c-no">Lab: none</span></p></div>
+<div class="card mix"><span class="tag">Needs MyDigital ID</span><h4>8. Step-up re-verification</h4><p>Stops account takeover at risky moments: a new phone, a changed number, a large transfer. MyDigital ID e-verification is being tested for account opening and for secure real-time banking transactions.</p><p><span class="chip c-no">Lab: none</span></p></div>
+</div>
+<div class="box watch"><div class="lab">Watch: ask for test reports, not brochures</div>
+<p>A vendor that calls its product "deepfake-proof" should be able to show an ISO/IEC 30107-3 report from an accredited lab and a written plan for testing injection attacks. If neither exists, treat the claim as marketing.</p></div>
+
+<h2><span class="num">05</span>Use cases: who can use this, and when</h2>
+<p>The same layers serve very different jobs. These six matter most in Malaysia.</p>
+<div class="cards">
+<div class="card mix"><span class="tag">Possible, with limits</span><h4>A first bank account for the unbanked</h4><p>Today this means a ring-fenced account. BNM's rules let a trusted national digital ID ease one of its limits. GXBank still asks applicants for an account at another bank.</p></div>
+<div class="card ok"><span class="tag">Works now</span><h4>A micro-business owner seeking financing</h4><p>A sole proprietor counts as an individual, so a fully remote journey is possible today: e-KYC, SSM registration, proof of bank account, consent for a credit report.</p></div>
+<div class="card mix"><span class="tag">Allowed, hard in practice</span><h4>A Sdn Bhd applying for a loan or guarantee</h4><p>The lender must confirm who can sign for the company and who owns it. A face match cannot answer "may this person borrow RM500,000 for this company?" Video calls with directors are one of the listed methods.</p></div>
+<div class="card mix"><span class="tag">Being tested</span><h4>Step-up checks after onboarding</h4><p>Re-check the face and MyDigital ID when a new phone is linked, a number changes or a large transfer starts. This targets account takeover.</p></div>
+<div class="card mix"><span class="tag">Starting</span><h4>Non-bank lenders</h4><p>Cooperatives, P2P platforms and licensed moneylenders need the same assurance without a bank's budget. At least one Malaysian e-KYC vendor began offering MyDigital ID checks to businesses in October 2026.</p></div>
+<div class="card ok"><span class="tag">Works now</span><h4>Elderly and rural customers</h4><p>Not everyone can complete a head-turn challenge alone. BNM recognises human-led video verification on mobile devices (paragraph 8.26), which an agent or family member can support.</p></div>
+</div>
+<figure>
+<p class="ft">Exhibit 4. SME onboarding: a sole proprietor is simple, a company is not</p>
+<p class="flowlab">Sole proprietor</p>
+<div class="flow"><div class="step g"><b>1</b>e-KYC as an individual</div><span class="arr">→</span><div class="step g"><b>2</b>SSM registration check</div><span class="arr">→</span><div class="step g"><b>3</b>Bank account ownership</div><span class="arr">→</span><div class="step g"><b>4</b>Credit report consent</div></div>
+<p class="flowlab">Sdn Bhd</p>
+<div class="flow"><div class="step"><b>1</b>e-KYC of the authorised person</div><span class="arr">→</span><div class="step"><b>2</b>Company exists (SSM)</div><span class="arr">→</span><div class="step"><b>3</b>Directors and beneficial owners</div><span class="arr">→</span><div class="step"><b>4</b>Board resolution or mandate</div></div>
+<figcaption>Illustration, not data. Based on BNM's e-KYC policy, paragraphs 8.12 to 8.18 and footnote 5. Data access terms differ between institutions.</figcaption>
+</figure>
+
+<h2><span class="num">06</span>Who gains from the way things are</h2>
+<p>This is my reading of the incentives, not a finding from the sources.</p>
+<div class="cards">
+<div class="card"><h4>Banks</h4><p>BNM has said banks bear the losses from unauthorised transactions caused by lapses in their own security controls. That pushes them to be strict, and strictness pushes away customers with thin records.</p></div>
+<div class="card"><h4>e-KYC vendors</h4><p>Their income grows with the number of checks. Once MyDigital ID covers basic identity, their value moves to fraud signals and injection defence.</p></div>
+<div class="card no"><h4>Scam syndicates</h4><p>They profit from accounts that pass KYC. Faster mule detection, and real consequences for renting out accounts, would change their maths.</p></div>
+<div class="card"><h4>Customers and SMEs</h4><p>They want speed. In the end they also carry the losses, RM2.97 billion of them in 2025.</p></div>
+</div>
+<p>Singapore tried a shared industry KYC utility and halted it in November 2018, after costs ran over and the banks' needs pulled apart. Its working answer became the government digital identity, Singpass and Myinfo. Malaysia is on the same road with MyDigital ID. For that reason I would not build a private national verification gateway, even though the idea is tempting.</p>
+<figure>
+<p class="ft">Exhibit 5. Malaysia's digital identity road so far</p>
+<ul class="tl">
+<li><b>Jun 2020</b>BNM's e-KYC policy allows remote onboarding.</li>
+<li><b>Apr 2024</b>Revised policy; e-KYC extended to companies.</li>
+<li><b>Apr to Jun 2025</b>PDPA amendments in force; biometric data becomes sensitive data.</li>
+<li><b>Jun 2025</b>MyDigital ID Phase 1 sandbox ends: 15 banks, six fully integrated.</li>
+<li><b>Jan 2026</b>Phase 2 sandbox: 18 banks testing e-verification.</li>
+<li><b>Feb 2026</b>Agreements with 15 banks and fintechs; about 10 million MyDigital ID users, target 17 million by end-2026.</li>
+<li class="red"><b>Sep 2026</b>New MyKad with NFC chip. In its first days, the new card failed e-KYC at TNG eWallet, GXBank, AEON Bank and Ryt Bank.</li>
+<li><b>Oct 2026</b>SIM-based phone number verification launches; vendors add MyDigital ID e-KYC.</li>
+</ul>
+<figcaption>Sources: BNM; Malay Mail; Bernama; Fintech News Malaysia; SoyaCincau; Baker McKenzie. Full list below.</figcaption>
+</figure>
+
+<h2><span class="num">07</span>Hard questions</h2>
+<div class="q"><small>For BNM and MyDigital ID Sdn Bhd</small>When will MyDigital ID e-verification be open to cooperatives, P2P platforms, moneylenders and guarantee schemes, and on what terms?</div>
+<div class="q"><small>For banks</small>If a customer verifies with MyDigital ID, will you still ask for a transfer from another bank?</div>
+<div class="q"><small>For JPN</small>Will licensed institutions ever be able to read the new MyKad chip for remote checks, or will every check go through JPN systems?</div>
+<div class="q"><small>For vendors</small>Can you show an ISO/IEC 30107-3 report and an injection-attack test, not a brochure?</div>
+<div class="q"><small>For MyDigital ID</small>What happens when the phone holding someone's MyDigital ID is stolen, or the owner is coerced?</div>
+<div class="q"><small>For policymakers</small>Who should carry the loss when a fully verified, real person rents out their account?</div>
+<div class="q"><small>For SME owners</small>Would you consent to one verification being reused by several lenders, if it cut weeks off your application?</div>
+
+<h2><span class="num">08</span>What I would do</h2>
+<div class="prop"><span class="n">1</span><div><p><b>Open MyDigital ID to non-bank lenders.</b> Publish an access path for cooperatives, P2P platforms, moneylenders and guarantee schemes, with the same security bar as banks.</p><p class="measure">Measure: number of non-bank institutions live by end-2027.</p></div></div>
+<div class="prop"><span class="n">2</span><div><p><b>Name injection attacks in the rules.</b> Expect tested injection-attack detection alongside liveness testing in e-KYC deployments.</p><p class="measure">Measure: share of e-KYC deployments with a tested injection defence.</p></div></div>
+<div class="prop"><span class="n">3</span><div><p><b>Retire SMS OTP from onboarding.</b> Use SIM-based number verification across all telcos for the phone check.</p><p class="measure">Measure: share of new accounts verified without SMS OTP.</p></div></div>
+<div class="prop"><span class="n">4</span><div><p><b>Feed onboarding signals into mule detection.</b> The same device, face or address behind many new accounts is a warning sign the National Fraud Portal can use.</p><p class="measure">Measure: mule accounts flagged within 30 days of opening.</p></div></div>
+<div class="prop"><span class="n">5</span><div><p><b>Build a standard SME verification pack.</b> SSM records, director identity and beneficial-owner declaration, reusable with the owner's consent.</p><p class="measure">Measure: days from SME application to verified status.</p></div></div>
+
+<div class="box call"><div class="lab">Call to action: Ministry of Finance, BNM and MyDigital ID Sdn Bhd</div>
+<ul>
+<li>Within six months: publish when and how MyDigital ID e-verification moves from sandbox to live use in banks.</li>
+<li>Within twelve months: open a path for non-bank lenders and guarantee schemes.</li>
+<li>Within twelve months: issue guidance on injection-attack detection and SIM-based number verification for e-KYC.</li>
+</ul></div>
+<div class="tw"><table class="cmp ask">
+<tr><th>Who</th><th>Ask</th></tr>
+<tr><td>Banks and digital banks</td><td>Publish your false-reject rate for e-KYC, and accept MyDigital ID in place of the transfer from another bank once rules allow.</td></tr>
+<tr><td>Non-bank lenders</td><td>Buy certified checks instead of building your own. Ask for test reports.</td></tr>
+<tr><td>Vendors</td><td>Show ISO/IEC 30107-3 results and injection-attack testing in plain language.</td></tr>
+<tr><td>Telcos</td><td>Offer SIM-based number verification on every network.</td></tr>
+<tr><td>SMEs and the public</td><td>Register for MyDigital ID. Never share MyKad photos on chat apps, and never rent out a bank account.</td></tr>
+</table></div>
+
+<div class="box watch"><div class="lab">Self-check</div><ol>
+<li>Have I ever sent a photo of my MyKad over a chat app?</li>
+<li>If my phone were stolen tonight, what accounts could someone open or reach with it?</li>
+<li>Do I know which of my banks accept MyDigital ID?</li>
+<li>Has anyone ever offered me money to "borrow" my bank account?</li>
+<li>For business owners: is there a clear, current list of who may sign for loans on behalf of my company?</li>
+</ol></div>
+
+<div class="box take"><div class="lab">My take</div>
+<p>Malaysia's KYC technology is good enough. The gaps are mule accounts, attacks fed in behind the camera, and SMEs that are still hard to verify. MyDigital ID is the right foundation, and the faster it reaches non-bank lenders the better. Building my own lab taught me more than reading about it: a small flaw I would never have guessed was found in one afternoon of trying to break it. Banks and lenders should run the same kind of attack tests on whatever they buy.</p></div>
+
+<div class="box over"><div class="lab">Over to you</div>
+<p>Would you open a bank account, or apply for business financing, using only MyDigital ID and your phone? What would make you trust it?</p></div>
+
+<details><summary>Sources</summary><ol>
+<li><a href="https://www.bnm.gov.my/-/pd-ekyc-en">Bank Negara Malaysia, Policy Document on e-KYC, 15 Apr 2024</a> (<a href="https://www.bnm.gov.my/media/p2klcd44/pd_ekyc-apr2024.pdf">PDF</a>)</li>
+<li><a href="https://www.bnm.gov.my/-/digital-on-boarding-policy-to-enable-account-opening-anytime-anywhere">BNM, digital on-boarding policy press release, 30 Jun 2020</a></li>
+<li><a href="https://soyacincau.com/2026/01/26/mof-bnm-digital-bank-mydigital-id-integration-verification-process-for-unbanked/">SoyaCincau, 18 banks testing MyDigital ID; five digital banks, 26 Jan 2026</a></li>
+<li><a href="https://bernama.com/tv/news.php?id=2515776">Bernama, MyDigital ID Phase 2 sandbox involves 18 banks, 23 Jan 2026</a></li>
+<li><a href="https://www.malaymail.com/news/malaysia/2026/01/23/finance-ministry-eighteen-banks-join-phase-2-sandbox-for-mydigital-id-rollout/206423">Malay Mail, Phase 1 sandbox results, 23 Jan 2026</a></li>
+<li><a href="https://fintechnews.my/56649/regtech-fintech-regulation-malaysia/mydigital-id-bank/">Fintech News Malaysia, MyDigital ID agreements with 15 banks and fintechs, 16 Feb 2026</a></li>
+<li><a href="https://www.malaymail.com/amp/news/malaysia/2026/02/12/malaysias-mydigital-id-surges-to-10-million-users-targets-17-million-by-end2026-to-fight-online-scams/209013">Malay Mail, MyDigital ID at 10 million users, 12 Feb 2026</a></li>
+<li><a href="https://www.malaymail.com/amp/news/malaysia/2026/06/24/online-scam-losses-surge-to-rm297b-in-2025-says-home-ministry-as-fraud-trend-worsens-across-malaysia/225000">Malay Mail, online scam losses RM2.97b in 2025, 24 Jun 2026</a></li>
+<li><a href="https://www.businesstoday.com.my/2026/06/15/online-scam-losses-surge-to-rm2-97-billion-in-2025/">Business Today, scam cases 2024 and 2025, 15 Jun 2026</a></li>
+<li><a href="https://www.bernama.com/en/news.php?id=2460750">Bernama, 173,224 mule accounts identified, 26 Aug 2025</a></li>
+<li><a href="https://www.thestar.com.my/news/nation/2025/02/17/most-fraudulent-online-transactions-using-mule-accounts-voluntarily-authorised-by-victims-says-deputy-finance-minister">The Star, mule transactions authorised by victims; bank liability, 17 Feb 2025</a></li>
+<li><a href="https://www.businesstoday.com.my/2026/10/06/malaysias-financial-sector-blocked-rm1-9-billion-in-fraud-attempts-in-1h26/">Business Today, National Fraud Portal mule analytics, 6 Oct 2026</a></li>
+<li><a href="https://www.entrust.com/company/newsroom/deepfakes-social-engineering-and-injection-attacks-on-the-rise">Entrust, 2026 Identity Fraud Report, 18 Nov 2025</a></li>
+<li><a href="https://www.hstoday.us/subject-matter-areas/cybersecurity/surge-in-digital-injection-and-deepfake-attacks-on-identity-verification-systems/">HSToday on iProov Threat Intelligence Report 2025</a></li>
+<li><a href="https://www.iso.org/standard/79520.html">ISO/IEC 30107-3:2023, presentation attack detection testing</a></li>
+<li><a href="https://www.biometricupdate.com/202506/ibetas-biometric-presentation-attack-detection-testing-levels-up">Biometric Update, iBeta Level 3 testing, Jun 2025</a></li>
+<li><a href="https://www.evs.ee/en/cen-ts-18099-2024">CEN/TS 18099:2024, biometric data injection attack detection</a></li>
+<li><a href="https://csrc.nist.gov/pubs/sp/800/63/a/4/final">NIST SP 800-63A-4, identity proofing, Jul 2025</a></li>
+<li><a href="https://developer.android.com/google/play/integrity">Android, Play Integrity API</a> · <a href="https://developer.apple.com/documentation/devicecheck">Apple, DeviceCheck and App Attest</a></li>
+<li><a href="https://www.icao.int/publications/pages/publication.aspx?docnum=9303">ICAO Doc 9303, machine readable travel documents</a></li>
+<li><a href="https://insightplus.bakermckenzie.com/bm/data-technology/malaysia-personal-data-protection-amendment-act-2024-to-come-into-force">Baker McKenzie, PDPA amendment dates, 27 Dec 2024</a></li>
+<li><a href="https://www.bnm.gov.my/-/financial-crime-exhibition-speech-en">BNM Governor, five anti-scam measures, 26 Sep 2022</a></li>
+<li><a href="https://soyacincau.com/2026/10/09/u-mobile-telenor-linx-sim-based-verification-pnv/">SoyaCincau, SIM-based phone number verification, 9 Oct 2026</a></li>
+<li><a href="https://soyacincau.com/2026/09/19/new-mykad-nric-ekyc-online-verification-issues/">SoyaCincau, new MyKad e-KYC issues, 19 Sep 2026</a></li>
+<li><a href="https://www.biometricupdate.com/202508/malaysias-mykad-id-card-to-get-upgraded-security">Biometric Update, MyKad chip readable only by JPN-approved systems, Aug 2025</a></li>
+<li><a href="https://fintechnews.my/46172/security/toppan-idgate-innov8tif-partnership/">Fintech News Malaysia, headline on MyDigital ID e-KYC for businesses, 23 Oct 2026</a></li>
+<li><a href="https://help.gxbank.my/Personal%2F%2Fdeposits/Eligibility_and_Requirements/04_What_do_I_need_to_open_a_GX_Account">GXBank Help Centre, requirements to open a GX Account</a></li>
+<li><a href="https://news.bloomberglaw.com/us-law-week/binance-ceo-zhao-to-plead-guilty-in-us-settlement-wsj">Bloomberg Law, Binance guilty plea, 21 Nov 2023</a></li>
+<li><a href="https://www.sc.com.my/resources/media/media-release/sc-takes-enforcement-actions-on-binance-for-illegally-operating-in-malaysia">Securities Commission Malaysia, enforcement on Binance, Jul 2021</a></li>
+<li><a href="https://www.theedgemarkets.com/article/mas-aborts-shared-know-your-customer-project">The Edge, MAS halts shared KYC project, 12 Nov 2018</a> · <a href="https://asianprivatebanker.com/private-wealth/regulations/mas-not-succeeded-building-kyc-utility-ravi-menon/">Asian Private Banker</a></li>
+<li><a href="https://github.com/dewatagiri/field-notes/blob/main/my-kyc/BATTLE-TEST.md">MY-KYC Lab battle-test report, 4 Dec 2026</a></li>
+</ol></details>
+
+<div class="bio"><span class="av">AT</span><div><b>Azman Taufik</b><br/>Writes on MSME financing, AI automation for small businesses, and Malaysia's policy and long-term strategy.</div></div>
+<footer>
+<p>The views in this article are my own. They do not represent the views of my employer or any organisation I am, or have been, associated with. This article is not affiliated with, endorsed by or written on behalf of any institution mentioned. All figures come from publicly available sources listed above, and my own test results are labelled. Any errors are mine. Nothing here is financial, investment or legal advice. MY-KYC Lab is a learning tool, not an identity verification service.</p>
+<p>Research and drafting were assisted by AI tools. All facts were checked against the sources listed.</p>
+</footer>
+<p class="li-end"><a class="li-btn" href="#" target="_blank" rel="noopener">Comment on LinkedIn</a></p>
+</article>
+
+</main>
+<script>
+/* Paste the LinkedIn post link between the quotes below. The "Comment on LinkedIn" buttons stay hidden until it is filled in. */
+var LINKEDIN_POST_URL = "";
+var TITLES = {bm:"Siapa di Hujung Telefon Itu? Saya Bina Makmal e-KYC dan Cuba Memecahkannya | Field Notes", en:"Who Is on the Other End of the Phone? I Built an e-KYC Lab and Tried to Break It | Field Notes"};
+function setLang(l){
+  document.getElementById("bm").hidden = l !== "bm";
+  document.getElementById("en").hidden = l !== "en";
+  document.documentElement.lang = l === "bm" ? "ms" : "en";
+  document.title = TITLES[l];
+  var b = document.querySelectorAll(".toggle button");
+  for (var i = 0; i < b.length; i++) b[i].setAttribute("aria-pressed", b[i].getAttribute("data-l") === l ? "true" : "false");
+  try { history.replaceState(null, "", "#" + l); } catch (e) {}
+}
+(function(){
+  var a = document.querySelectorAll(".li-btn");
+  for (var i = 0; i < a.length; i++) {
+    if (LINKEDIN_POST_URL) a[i].href = LINKEDIN_POST_URL;
+    else a[i].style.display = "none";
+  }
+  var q = (location.search.match(/[?&]lang=(en|bm)/) || [])[1];
+  var h = location.hash.slice(1);
+  var l = q || h;
+  if (l === "en" || l === "bm") {
+    setLang(l);
+    window.addEventListener("load", function(){ window.scrollTo(0, 0); });
+  }
+})();
+</script>
+</body>
+</html>
