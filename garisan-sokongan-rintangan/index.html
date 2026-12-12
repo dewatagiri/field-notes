@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garisan mana pada carta anda yang benar-benar dikira? | Field Notes, Azman Taufik</title>
+<title>Which lines on your chart actually count? | Field Notes, Azman Taufik</title>
 <meta name="description" content="A line on a chart is only useful if it changes what you do. These are the rules I now use to decide which levels count, when a break is real, and when there is no room to trade.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Garisan mana pada carta anda yang benar-benar dikira?">
-<meta property="og:description" content="Garisan pada carta hanya berguna jika ia mengubah tindakan kita. Ini peraturan yang saya gunakan sekarang untuk menentukan paras mana yang dikira, bila penembusan itu sah, dan bila tiada ruang untuk berdagang.">
+<meta property="og:title" content="Which lines on your chart actually count?">
+<meta property="og:description" content="A line on a chart is only useful if it changes what you do. These are the rules I now use to decide which levels count, when a break is real, and when there is no room to trade.">
 <meta property="og:image" content="https://dewatagiri.github.io/field-notes/garisan-sokongan-rintangan/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
@@ -88,13 +88,13 @@ footer p{margin:0 0 10px}
 .ans b{color:var(--ink)}
 </style>
 </head>
-<body class="bm">
+<body class="en">
 
 <div class="topbar"><div class="wrap">
   <div class="wordmark">FIELD <span>NOTES</span></div>
   <div class="toggle" role="group" aria-label="Language">
-    <button type="button" data-lang="bm" aria-pressed="true">BM</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <button type="button" data-lang="bm" aria-pressed="false">BM</button>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
   </div>
 </div>
 </div>
@@ -362,8 +362,8 @@ const LINKEDIN_POST_URL = "";
     if (push) { try { history.replaceState(null, '', '#' + l); } catch (e) {} }
   }
   btns.forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
-  window.addEventListener('hashchange', () => setLang(location.hash === '#en' ? 'en' : 'bm', false));
-  setLang(location.hash === '#en' ? 'en' : 'bm', false);
+  window.addEventListener('hashchange', () => setLang(location.hash === '#bm' ? 'bm' : 'en', false));
+  setLang(location.hash === '#bm' ? 'bm' : 'en', false);
   document.querySelectorAll('a[data-li]').forEach(a => {
     if (LINKEDIN_POST_URL) { a.href = LINKEDIN_POST_URL; a.target = '_blank'; a.rel = 'noopener'; }
     else { a.setAttribute('aria-disabled','true'); a.title = 'The LinkedIn link is added once the post is live'; a.addEventListener('click', e => e.preventDefault()); }
