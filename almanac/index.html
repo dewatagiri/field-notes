@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cut">
+<title>Almanac · Chinese, Javanese, Indian and Western calendars</title>
+<meta name="description" content="Free phone tools for Chinese, Javanese, Indian and Western calendars: the 2027 Year Guide, Pananggalan Jawa, LifePath and the Western Horoscope &amp; Almanac.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Almanac · four calendars, one place">
+<meta property="og:description" content="Free phone tools for Chinese, Javanese, Indian and Western calendars.">
+<meta property="og:url" content="https://dewatagiri.github.io/field-notes/almanac/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='46' rx='8' fill='%23fff' stroke='%23334' stroke-width='4'/%3E%3Crect x='6' y='10' width='52' height='13' rx='6' fill='%23b8282f'/%3E%3Ccircle cx='22' cy='39' r='5' fill='%238a5a3b'/%3E%3Ccircle cx='42' cy='39' r='5' fill='%230e7c86'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#1d2430;--muted:#5d6878;--line:#e3e8ef;--bg:#ffffff;--soft:#f6f8fb;
+ --cn:#b8282f;--cn-soft:#fbeeee;--jv:#8a5a3b;--jv-soft:#f7efe8;--in:#0e7c86;--in-soft:#e8f5f6;--wt:#34348a;--wt-soft:#eeeffb;--hj:#0e6b56;--hj-soft:#e7f3ee}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans SC","PingFang SC",sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:720px;margin:0 auto;padding:18px 18px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.brand{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.langs{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.langs button{border:0;background:#fff;color:var(--ink);padding:7px 11px;font:inherit;font-size:14px;cursor:pointer;min-height:36px}
+.langs button+button{border-left:1px solid var(--line)}
+.langs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.share{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;min-height:36px;display:inline-flex;gap:6px;align-items:center;color:var(--ink)}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:26px 0 8px;font-weight:800;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;font-size:17px}
+.cards{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:start;border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;border-left:6px solid var(--c)}
+.card .art{width:64px;height:64px;border-radius:14px;background:var(--s);display:grid;place-items:center}
+.card h2{margin:0 0 4px;font-size:19px;line-height:1.3}
+.card p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.meta b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.open{display:inline-flex;align-items:center;gap:6px;background:var(--c);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:10px;min-height:44px}
+.open:focus-visible,.alt:focus-visible,.langs button:focus-visible,.share:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.alt{color:var(--c);font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px 2px}
+.hj{--c:var(--hj);--s:var(--hj-soft)} .cn{--c:var(--cn);--s:var(--cn-soft)} .jv{--c:var(--jv);--s:var(--jv-soft)} .in{--c:var(--in);--s:var(--in-soft)} .wt{--c:var(--wt);--s:var(--wt-soft)}
+.note{margin-top:26px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
+.note h3{margin:0 0 6px;font-size:14px;color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.note p{margin:0 0 8px}.note p:last-child{margin:0}
+.group{font-size:15px;color:var(--muted);margin:26px 0 10px;font-weight:700}
+footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:420px){.card{grid-template-columns:1fr}.card .art{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top">
+  <div class="brand" data-t="brand">Almanac</div>
+  <div class="tools">
+   <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-l="en" aria-pressed="true">EN</button>
+    <button type="button" data-l="ms" aria-pressed="false">BM</button>
+    <button type="button" data-l="id" aria-pressed="false">ID</button>
+    <button type="button" data-l="zh" aria-pressed="false">中文</button>
+   </div>
+   <button class="share" type="button" id="share"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span data-t="share">Share</span></button>
+  </div>
+ </div>
+
+ <h1 data-t="h1">Five calendars, one place</h1>
+ <p class="sub" data-t="sub">Free phone tools: the Hijri calendar, plus Chinese, Indian, Javanese and Western calendars. Pick one to start.</p>
+
+ <div class="cards">
+  <section class="card hj">
+   <div class="art" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 64 64"><mask id="hjm"><rect width="64" height="64" fill="#fff"/><circle cx="39" cy="26" r="15.5" fill="#000"/></mask><circle cx="30" cy="33" r="19" fill="#0e6b56" mask="url(#hjm)"/><path d="M47 37l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z" fill="#0e6b56"/></svg></div>
+   <div>
+    <h2 data-t="hj_t">Takwim Hijri · Islamic calendar</h2>
+    <p data-t="hj_d">Hijri dates for Malaysia, Indonesia, Singapore and Brunei, Islamic observances and the next new crescent. Also a daily dua and sadaqah, wirid after solat, and Tahlil with Rumi.</p>
+    <div class="meta"><b data-t="lang">Languages:</b> BM · Indonesia · English</div>
+    <div class="acts"><a class="open" href="../takwim-hijri/"><span data-t="open">Open</span> →</a></div>
+   </div>
+  </section>
+ </div>
+
+ <h2 class="group" data-t="group2">Culture and horoscope calendars</h2>
+ <div class="cards">
+  <section class="card cn">
+   <div class="art" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40"><rect x="3" y="3" width="34" height="34" rx="4" fill="none" stroke="#b8282f" stroke-width="2.6"/><text x="20" y="25" text-anchor="middle" font-size="12.5" letter-spacing="0.5" font-weight="700" fill="#b8282f" font-family="'Noto Serif SC','Songti SC',serif">丁未</text></svg></div>
+   <div>
+    <h2 data-t="cn_t">2027 Year Guide · 丁未</h2>
+    <p data-t="cn_d">Pick your birth year to see your 2027 in plain words: your zodiac outlook, what to do and what to watch out for, and a rating for every day.</p>
+    <div class="meta"><b data-t="lang">Languages:</b> English · Indonesia · 中文 · 日本語</div>
+    <div class="acts"><a class="open" href="chinese-2027/"><span data-t="open">Open</span> →</a><a class="alt" href="chinese-2027/how-to-read/" data-t="cn_how">How to read your result</a></div>
+   </div>
+  </section>
+  <section class="card in">
+   <div class="art" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#0e7c86" stroke-width="2.4" stroke-linejoin="round"><path d="M20 8c4 5 4 13 0 20-4-7-4-15 0-20z"/><path d="M20 28c-2-7-7-12-13-12 0 7 5 12 13 12z"/><path d="M20 28c2-7 7-12 13-12 0 7-5 12-13 12z"/><path d="M8 32h24"/></svg></div>
+   <div>
+    <h2 data-t="in_t">LifePath · Indian calendar</h2>
+    <p data-t="in_d">Hindu Panchang and horoscope, plus good dates for marriage, moving house, travel, a new business and more. Vastu and numerology are in there too.</p>
+    <div class="meta"><b data-t="lang">Languages:</b> English</div>
+    <div class="acts"><a class="open" href="indian/"><span data-t="open">Open</span> →</a></div>
+   </div>
+  </section>
+  <section class="card jv">
+   <div class="art" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#8a5a3b" stroke-width="2.4"><ellipse cx="20" cy="10.5" rx="5" ry="8"/><ellipse cx="20" cy="29.5" rx="5" ry="8"/><ellipse cx="10.5" cy="20" rx="8" ry="5"/><ellipse cx="29.5" cy="20" rx="8" ry="5"/><circle cx="20" cy="20" r="2" fill="#8a5a3b" stroke="none"/></svg></div>
+   <div>
+    <h2 data-t="jv_t">Pananggalan Jawa</h2>
+    <p data-t="jv_d">Javanese calendar: your weton and neptu, pasaran, wuku, good days for big plans, couple matching and slametan dates.</p>
+    <div class="meta"><b data-t="lang">Languages:</b> English · BM · Jawa · Indonesia</div>
+    <div class="acts"><a class="open" href="javanese/"><span data-t="open">Open</span> →</a></div>
+   </div>
+  </section>
+  <section class="card wt">
+   <div class="art" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 64 64"><defs><clipPath id="wth"><circle cx="32" cy="35" r="15.5"/></clipPath></defs><g transform="rotate(-18 32 35)"><ellipse cx="32" cy="32" rx="25" ry="7.5" fill="none" stroke="#34348a" stroke-width="3.2"/><circle cx="32" cy="35" r="14" fill="#34348a"/><path d="M7 32A25 7.5 0 0 0 57 32" fill="none" stroke="#eeeffb" stroke-width="6" clip-path="url(#wth)"/><path d="M7 32A25 7.5 0 0 0 57 32" fill="none" stroke="#34348a" stroke-width="3.2"/></g><path d="M50 6l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z" fill="#34348a"/></svg></div>
+   <div>
+    <h2 data-t="wt_t">Western Horoscope &amp; Almanac</h2>
+    <p data-t="wt_d">Your daily horoscope with a star rating, love match, a Moon calendar with rise and set times, your birth chart, garden days by the Moon, tarot and numerology.</p>
+    <div class="meta"><b data-t="lang">Languages:</b> English</div>
+    <div class="acts"><a class="open" href="western/"><span data-t="open">Open</span> →</a></div>
+   </div>
+  </section>
+ </div>
+
+ <div class="note">
+  <h3 data-t="note_h">Before you use them</h3>
+  <p data-t="note1">The Hijri calendar shows calculated dates. For fasting and Raya, follow your religious authority. The other calendars are for culture and reflection only, and a date may differ slightly from your local temple, kraton or almanac. None of the readings are religious, medical, financial or legal advice.</p>
+  <p data-t="note2">Everything runs on your phone. What you type is not sent to any server, in line with Malaysia’s PDPA 2010 and Indonesia’s UU PDP (Law No. 27 of 2022).</p>
+ </div>
+ <footer data-t="foot">Free tools shared by Azman Taufik</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const T={
+en:{hj_t:"Takwim Hijri · Islamic calendar",hj_d:"Hijri dates for Malaysia, Indonesia, Singapore and Brunei, Islamic observances and the next new crescent. Also a daily dua and sadaqah, wirid after solat, and Tahlil with Rumi.",group2:"Culture and horoscope calendars",brand:"Almanac",share:"Share",h1:"Five calendars, one place",sub:"Free phone tools: the Hijri calendar, plus Chinese, Indian, Javanese and Western calendars. Pick one to start.",
+ cn_t:"2027 Year Guide · 丁未",cn_d:"Pick your birth year to see your 2027 in plain words: your zodiac outlook, what to do and what to watch out for, and a rating for every day.",cn_how:"How to read your result",
+ jv_t:"Pananggalan Jawa",jv_d:"Javanese calendar: your weton and neptu, pasaran, wuku, good days for big plans, couple matching and slametan dates.",
+ in_t:"LifePath · Indian calendar",wt_t:"Western Horoscope & Almanac",wt_d:"Your daily horoscope with a star rating, love match, a Moon calendar with rise and set times, your birth chart, garden days by the Moon, tarot and numerology.",in_d:"Hindu Panchang and horoscope, plus good dates for marriage, moving house, travel, a new business and more. Vastu and numerology are in there too.",
+ lang:"Languages:",open:"Open",note_h:"Before you use them",
+ note1:"The Hijri calendar shows calculated dates. For fasting and Raya, follow your religious authority. The other calendars are for culture and reflection only, and a date may differ slightly from your local temple, kraton or almanac. None of the readings are religious, medical, financial or legal advice.",
+ note2:"Everything runs on your phone. What you type is not sent to any server, in line with Malaysia’s PDPA 2010 and Indonesia’s UU PDP (Law No. 27 of 2022).",
+ foot:"Free tools shared by Azman Taufik",copied:"Link copied",shareText:"Free Hijri, Chinese, Indian, Javanese and Western calendars on your phone.",title:"Almanac · Hijri, Chinese, Indian, Javanese and Western calendars"},
+ms:{hj_t:"Takwim Hijri · Kalendar Islam",hj_d:"Tarikh Hijri untuk Malaysia, Indonesia, Singapura dan Brunei, hari kebesaran Islam dan anak bulan seterusnya. Ada juga doa dan sedekah harian, wirid selepas solat, serta tahlil berserta rumi.",group2:"Kalendar budaya dan horoskop",brand:"Almanak",share:"Kongsi",h1:"Lima kalendar, satu tempat",sub:"Alat percuma di telefon: Takwim Hijri, serta kalendar Cina, India, Jawa dan Barat. Pilih satu untuk mula.",
+ cn_t:"Panduan Tahun 2027 · 丁未",cn_d:"Pilih tahun lahir anda dan lihat 2027 anda dalam bahasa mudah: ramalan shio, apa yang patut dibuat, apa yang perlu dijaga, dan nilai untuk setiap hari.",cn_how:"Cara membaca keputusan anda",
+ jv_t:"Pananggalan Jawa",jv_d:"Kalendar Jawa: weton dan neptu anda, pasaran, wuku, hari baik untuk urusan besar, padanan pasangan dan tarikh slametan.",
+ in_t:"LifePath · Kalendar India",wt_t:"Horoskop & Almanak Barat",wt_d:"Horoskop harian dengan bintang penilaian, padanan cinta, kalendar bulan berserta waktu terbit dan terbenam, carta kelahiran anda, hari baik berkebun ikut bulan, tarot dan numerologi.",in_d:"Panchang Hindu dan horoskop, serta tarikh baik untuk kahwin, pindah rumah, melancong, buka bisnes dan banyak lagi. Ada juga Vastu dan numerologi.",
+ lang:"Bahasa:",open:"Buka",note_h:"Sebelum guna",
+ note1:"Takwim Hijri memaparkan tarikh kiraan. Untuk puasa dan raya, ikut pengumuman pihak berkuasa agama. Kalendar lain untuk budaya dan renungan sahaja, dan tarikhnya mungkin berbeza sedikit dengan kalendar tokong, kraton atau almanak di tempat anda. Bacaan di dalamnya bukan nasihat agama, perubatan, kewangan atau undang-undang.",
+ note2:"Semuanya berjalan di telefon anda. Apa yang anda taip tidak dihantar ke mana-mana pelayan, selaras dengan PDPA 2010 Malaysia dan UU PDP Indonesia (UU No. 27 Tahun 2022).",
+ foot:"Alat percuma daripada Azman Taufik",copied:"Pautan disalin",shareText:"Takwim Hijri serta kalendar Cina, India, Jawa dan Barat, percuma di telefon anda.",title:"Almanak · Takwim Hijri, kalendar Cina, India, Jawa dan Barat"},
+id:{hj_t:"Takwim Hijri · Kalender Islam",hj_d:"Tanggal Hijriah untuk Indonesia, Malaysia, Singapura, dan Brunei, hari besar Islam, dan hilal berikutnya. Ada juga doa dan sedekah harian, wirid setelah shalat, serta tahlil dengan teks Latin.",group2:"Kalender budaya dan horoskop",brand:"Almanak",share:"Bagikan",h1:"Lima kalender, satu tempat",sub:"Aplikasi gratis di HP: kalender Hijriah, plus kalender Tionghoa, India, Jawa, dan Barat. Pilih salah satu untuk mulai.",
+ cn_t:"Panduan Tahun 2027 · 丁未",cn_d:"Pilih tahun lahirmu dan lihat 2027-mu dengan bahasa sederhana: ramalan shio, apa yang sebaiknya dilakukan, apa yang perlu diwaspadai, dan nilai untuk setiap hari.",cn_how:"Cara membaca hasilnya",
+ jv_t:"Pananggalan Jawa",jv_d:"Kalender Jawa: weton dan neptu kamu, pasaran, wuku, hari baik untuk acara besar, kecocokan pasangan, dan tanggal selamatan.",
+ in_t:"LifePath · Kalender India",wt_t:"Horoskop & Almanak Barat",wt_d:"Horoskop harian lengkap dengan nilai bintang, kecocokan cinta, kalender bulan plus jam terbit dan terbenam, peta kelahiranmu, hari baik berkebun menurut bulan, tarot, dan numerologi.",in_d:"Panchang Hindu dan horoskop, plus hari baik untuk menikah, pindahan rumah, bepergian, buka usaha, dan lainnya. Ada juga Vastu dan numerologi.",
+ lang:"Bahasa:",open:"Buka",note_h:"Sebelum dipakai",
+ note1:"Kalender Hijriah menampilkan tanggal hasil hisab. Untuk puasa dan Lebaran, ikuti ketetapan otoritas agama. Kalender lainnya hanya untuk budaya dan renungan, dan tanggalnya bisa sedikit berbeda dengan kalender klenteng, keraton, atau primbon di tempatmu. Isinya bukan nasihat agama, medis, keuangan, atau hukum.",
+ note2:"Semuanya berjalan di HP kamu. Apa yang kamu ketik tidak dikirim ke server mana pun, sesuai PDPA 2010 Malaysia dan UU PDP Indonesia (UU No. 27 Tahun 2022).",
+ foot:"Aplikasi gratis dari Azman Taufik",copied:"Tautan disalin",shareText:"Kalender Hijriah, Tionghoa, India, Jawa, dan Barat gratis di HP kamu.",title:"Almanak · kalender Hijriah, Tionghoa, India, Jawa, dan Barat"},
+zh:{hj_t:"Takwim Hijri · 伊斯兰历",hj_d:"适用于马来西亚、印尼、新加坡和文莱的回历日期、伊斯兰节日和下一次新月。另有每日祈祷文与施舍提示、礼拜后赞念，以及附拉丁拼音的 Tahlil 诵读。",group2:"文化与星相历法",brand:"历书",share:"分享",h1:"五种历法，一处查看",sub:"免费手机工具：回历（伊斯兰历），以及中国、印度、爪哇和西洋历法。选一个开始吧。",
+ cn_t:"2027 年运指南 · 丁未",cn_d:"选择你的出生年份，用浅白的话看懂你的 2027：生肖运势、宜做什么、要注意什么，以及每一天的评分。",cn_how:"如何解读你的结果",
+ jv_t:"爪哇历 Pananggalan Jawa",jv_d:"爪哇历法：你的 weton 与 neptu、五日周（pasaran）、wuku、办大事的吉日、伴侣合婚，以及 slametan 祭祀日期。",
+ in_t:"LifePath · 印度历",wt_t:"西洋星座与天文历",wt_d:"每日星座运势与星级评分、爱情配对、附月出月落时间的月相历、你的出生星盘、依月相种植的好日子、塔罗牌与数字命理。",in_d:"印度教历书（Panchang）与星盘，以及结婚、搬家、出行、开业等择吉日期，另有 Vastu 风水与数字命理。",
+ lang:"语言：",open:"打开",note_h:"使用前请注意",
+ note1:"回历显示的是推算日期，斋戒和开斋节请以当地宗教当局的宣布为准。其他历法仅供文化参考与自我反思，日期可能与你当地的庙宇、宫廷或通书略有不同。内容不构成宗教、医疗、财务或法律建议。",
+ note2:"所有计算都在你的手机上完成，你输入的内容不会发送到任何服务器，符合马来西亚《2010年个人资料保护法》（PDPA）及印尼《个人资料保护法》（UU PDP，2022年第27号）。",
+ foot:"Azman Taufik 免费分享",copied:"链接已复制",shareText:"手机上免费查看回历、中国、印度、爪哇和西洋历法。",title:"历书 · 回历、中国、印度、爪哇和西洋历法"}};
+const HTML_LANG={en:"en",ms:"ms",id:"id",zh:"zh-Hans"};
+let L="en";
+try{const s=localStorage.getItem("almanac.lang");if(s&&T[s])L=s;else{const n=(navigator.language||"").toLowerCase();if(n.startsWith("ms"))L="ms";else if(n.startsWith("id"))L="id";else if(n.startsWith("zh"))L="zh"}}catch(e){}
+function apply(){const d=T[L];document.documentElement.lang=HTML_LANG[L];document.title=d.title;
+ document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(d[k]!=null)el.textContent=d[k]});
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===L)))}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("almanac.lang",L)}catch(e){}apply()}));
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._);toast._=setTimeout(()=>t.classList.remove("on"),1800)}
+document.getElementById("share").addEventListener("click",async()=>{const url="https://dewatagiri.github.io/field-notes/almanac/";const d=T[L];
+ try{if(navigator.share){await navigator.share({title:d.title,text:d.shareText,url});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(url);toast(d.copied)}catch(e){prompt(d.share,url)}});
+apply();
+</script>
+</body>
+</html>
