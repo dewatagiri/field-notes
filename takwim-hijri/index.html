@@ -277,10 +277,51 @@ table.pw tbody tr{cursor:pointer}
 table.pw tr.on th,table.pw tr.on td{background:var(--acc-soft)}
 table.pw tr.fri th{color:var(--acc2)}
 table.pw tr.now th{font-weight:800}
+/* solat sunat */
+.sjloc{color:var(--muted);font-size:.82rem}
+.sjad{list-style:none;margin:6px 0 0;padding:0}
+.sjad li{display:grid;gap:1px;padding:9px 8px;border-top:1px solid var(--line)}
+.sjad li:first-child{border-top:0}
+.sjad .w{font-size:.8rem;color:var(--muted);font-weight:600}
+.sjad b{font-size:.98rem}
+.sjad small{font-size:.82rem;color:var(--acc2);font-variant-numeric:tabular-nums}
+.sjad li.now{background:var(--acc-soft);border-radius:12px;border-top-color:transparent}
+.sjad li.now+li{border-top-color:transparent}
+.sncal .ct b{font-size:1.05rem}
+.sncal .ct small{display:block}
+.snsum{margin:8px 0 2px;font-weight:600;color:var(--acc2);text-align:center}
+.sng{font-size:.82rem;color:var(--muted);font-weight:700;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.snl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (max-width:360px){.snl{grid-template-columns:1fr}}
+.sni{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;min-height:48px;cursor:pointer}
+.sni i{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #b9cbc4}
+.sni span{display:grid;line-height:1.25;min-width:0}
+.sni b{font-size:.9rem;font-weight:600}
+.sni small{font-size:.74rem;color:var(--muted)}
+.sni em{font-style:normal;color:var(--acc);font-weight:700}
+.sni.on{background:var(--acc-soft);border-color:var(--acc)}
+.sni.on i{background:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 3px #fff}
+textarea{border:1px solid #cfdad5;border-radius:10px;padding:8px 10px;width:100%;font:inherit;font-weight:400;resize:vertical;min-height:72px}
+.snbars{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end;height:84px}
+.snbars button{display:grid;grid-template-rows:1fr auto;align-items:end;justify-items:center;height:100%;border:0;background:none;padding:0;cursor:pointer}
+.snbars i{display:block;width:70%;max-width:16px;background:var(--acc);border-radius:4px 4px 2px 2px;opacity:.75}
+.snbars button.cur i{opacity:1;box-shadow:0 0 0 2px var(--acc-soft)}
+.snbars small{font-size:.62rem;color:var(--muted);margin-top:3px}
+.snbars button.cur small{color:var(--acc2);font-weight:700}
+.snref h3{font-size:.98rem;margin:14px 0 6px}
+.snref h3:first-child{margin-top:6px}
+table.snt{width:100%;border-collapse:collapse;font-size:.86rem}
+.snt th,.snt td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.snt thead th{font-size:.74rem;color:var(--muted);font-weight:600}
+.snt tbody th{font-weight:600;width:30%}
+.snt td:nth-child(2){width:24%}
+.btns[hidden]{display:none}
+.snp{margin:6px 0 0;padding-left:18px}
+.snp li{margin:3px 0}
 </style>
 <script>window.KEEPSAFE_CONFIG={id:"takwim-hijri",name:"Takwim Hijri",url:"https://dewatagiri.github.io/field-notes/takwim-hijri/",keys:["takwim.v1"],file:"takwim-hijri",accent:"#0e6b56",tipBottom:84,
-what:{en:"your settings, saved names and dates for tahlil, and your sadaqah log",ms:"tetapan, nama arwah dan tarikh yang disimpan, serta rekod sedekah anda",id:"pengaturan, nama almarhum dan tanggal yang disimpan, serta catatan sedekahmu"},
-worth:function(d){try{var s=JSON.parse(d["takwim.v1"]||"{}");return ((s.arwah||[]).length>0)||Object.keys(s.done||{}).length>=3}catch(e){return false}}};</script>
+what:{en:"your settings, saved names and dates for tahlil, your sadaqah log and your sunnah prayer diary",ms:"tetapan, nama arwah dan tarikh yang disimpan, rekod sedekah serta diari solat sunat anda",id:"pengaturan, nama almarhum dan tanggal yang disimpan, catatan sedekah, serta buku harian salat sunahmu"},
+worth:function(d){try{var s=JSON.parse(d["takwim.v1"]||"{}");return ((s.arwah||[]).length>0)||Object.keys(s.done||{}).length>=3||Object.keys(s.sn||{}).length>=3}catch(e){return false}}};</script>
 <script>
 /* KeepSafe: back up and restore what an app keeps on this phone.
    Free tools by Azman Taufik. Everything stays with the user: the backup goes
@@ -763,6 +804,30 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
    <div class="tw"><table class="sky pw"><thead><tr><th scope="col" data-t="dayCol"></th><th scope="col" data-pn="fajr"></th><th scope="col" data-pn="rise"></th><th scope="col" data-pn="dhuhr"></th><th scope="col" data-pn="asr"></th><th scope="col" data-pn="maghrib"></th><th scope="col" data-pn="isha"></th></tr></thead><tbody id="pweek"></tbody></table></div>
    <p class="note" id="pmethod"></p>
   </section>
+  <div class="btns c"><a class="btn" href="#sunat" data-t="toSunat"></a></div>
+ </section>
+
+ <section class="page" id="p-sunat" hidden>
+  <section class="card" aria-labelledby="snh">
+   <h2 id="snh" data-t="sunatH"></h2>
+   <p data-t="sunatIntro"></p>
+  </section>
+  <section class="card" aria-labelledby="sjh">
+   <div class="line"><h2 id="sjh" data-t="sjH"></h2><small id="sjloc" class="sjloc"></small></div>
+   <ol class="sjad" id="sjad"></ol>
+   <p class="note" id="sjnote"></p>
+  </section>
+  <section class="card" aria-labelledby="sdyh">
+   <h2 id="sdyh" data-t="diaryH"></h2>
+   <div class="calhead sncal"><button type="button" class="ib" id="snprev" aria-label="‹">‹</button><div class="ct"><b id="snday"></b><small id="snhij"></small></div><button type="button" class="ib" id="snnext" aria-label="›">›</button></div>
+   <div class="btns c" id="sntodayw" hidden><button type="button" class="btn sm" id="sntoday" data-t="toToday"></button></div>
+   <p class="snsum" id="snsum"></p>
+   <div id="snlist"></div>
+   <label class="f"><span data-t="noteH"></span><textarea id="snote" rows="3" maxlength="600"></textarea></label>
+   <div class="snstats" id="snstats"></div>
+  </section>
+  <details class="card" id="snref"><summary><h2 data-t="refH"></h2></summary><div id="snrefbox" class="snref"></div></details>
+  <p class="note" data-t="sunatNote"></p>
  </section>
 
  <section class="page" id="p-doa" hidden>
@@ -851,6 +916,7 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
 </div>
 <nav class="tabs" aria-label="Menu">
  <a href="#takwim" data-tab="p-cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span data-t="tabCal"></span></a>
+ <a href="#sunat" data-tab="p-sunat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.5"/><path d="M7.5 9l1.5 1.5 2.5-2.5M7.5 15l1.5 1.5 2.5-2.5M14 9.5h2.5M14 15.5h2.5"/></svg><span data-t="tabSunat"></span></a>
  <a href="#doa" data-tab="p-doa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20v-6.5C7 11 5.5 9.5 5.5 7.5a2 2 0 0 1 4 0V12M17 20v-6.5c0-2.5 1.5-4 1.5-6a2 2 0 0 0-4 0V12"/></svg><span data-t="tabDoa"></span></a>
  <a href="#wirid" data-tab="p-wirid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="17" cy="7.5" r="1.6"/><circle cx="18.5" cy="13" r="1.6"/><circle cx="15.5" cy="17.8" r="1.6"/><circle cx="7" cy="7.5" r="1.6"/><circle cx="5.5" cy="13" r="1.6"/><circle cx="8.5" cy="17.8" r="1.6"/><path d="M12 19.5v2.5"/></svg><span data-t="tabWirid"></span></a>
  <a href="#tahlil" data-tab="p-tahlil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V9.5a7 7 0 0 1 14 0V20z"/><path d="M9 20v-5a3 3 0 0 1 6 0v5"/></svg><span data-t="tabTahlil"></span></a>
@@ -1805,6 +1871,7 @@ function prayerPage() {
 function refreshPrayer() {
  const b = document.querySelector('.ptab'); if (b) b.outerHTML = ptabHtml();
  if (!$('p-solat').hidden) prayerPage();
+ if (!$('p-sunat').hidden) sunatSched();
 }
 
 /* holidays */
@@ -1976,6 +2043,143 @@ Object.assign(I18N.en, {
  holAbout: "Public and school holidays: Prime Minister's Department and KPM (Malaysia), SKB 3 Menteri and the DKI Jakarta education office (Indonesia), MOM and MOE (Singapore). Brunei dates are estimates."
 });
 
+/* ---------- solat sunat: guide and diary ---------- */
+// [id, group (d daily, n by need, o other, e occasion), 1 = one to start with, names, rakaat]
+const SN_ITEMS = [
+ ['fajr','d',1,{ms:'Sunat Fajar (Qabliyah Subuh)',id:'Sunah Fajar (qabliyah Subuh)',en:'Sunnah of Fajr (before Subuh)'},'2'],
+ ['isyraq','d',0,{ms:'Isyraq',id:'Isyraq',en:'Ishraq'},'2'],
+ ['dhuha','d',1,{ms:'Dhuha',id:'Dhuha',en:'Dhuha'},'2–8'],
+ ['qzohor','d',1,{ms:'Qabliyah Zohor',id:'Qabliyah Dzuhur',en:'Rawatib before Dhuhr'},'2 / 4'],
+ ['bzohor','d',1,{ms:"Ba'diyah Zohor",id:"Ba'diyah Dzuhur",en:'Rawatib after Dhuhr'},'2 / 4'],
+ ['qasar','d',0,{ms:'Qabliyah Asar',id:'Qabliyah Ashar',en:'Rawatib before Asr'},'2 / 4'],
+ ['bmaghrib','d',1,{ms:"Ba'diyah Maghrib",id:"Ba'diyah Maghrib",en:'Rawatib after Maghrib'},'2'],
+ ['awwabin','d',0,{ms:'Awwabin',id:'Awwabin',en:'Awwabin'},'6'],
+ ['bisyak','d',1,{ms:"Ba'diyah Isyak",id:"Ba'diyah Isya",en:'Rawatib after Isha'},'2'],
+ ['tahajud','d',1,{ms:'Tahajud',id:'Tahajud',en:'Tahajjud'},'2+'],
+ ['witir','d',1,{ms:'Witir',id:'Witir',en:'Witr'},'1–11'],
+ ['taubat','n',1,{ms:'Taubat',id:'Taubat',en:'Tawbah'},'2'],
+ ['hajat','n',1,{ms:'Hajat',id:'Hajat',en:'Hajat'},'2+'],
+ ['istikharah','n',1,{ms:'Istikharah',id:'Istikharah',en:'Istikharah'},'2'],
+ ['tasbih','n',0,{ms:'Tasbih',id:'Tasbih',en:'Tasbih'},'4'],
+ ['tahiyat','o',0,{ms:'Tahiyatul Masjid',id:'Tahiyatul masjid',en:'Tahiyyat al-masjid'},'2'],
+ ['wuduk','o',0,{ms:'Sunat Wuduk',id:'Sunah wudu',en:'Sunnah of wudu'},'2'],
+ ['qiyam','o',0,{ms:'Qiyamullail',id:'Qiyamul lail',en:'Qiyam al-layl'},'2+'],
+ ['mutlak','o',0,{ms:'Sunat Mutlak',id:'Sunah mutlak',en:'Nafl mutlaq'},'2+'],
+ ['tarawih','e',0,{ms:'Tarawih',id:'Tarawih',en:'Tarawih'},'8 / 20'],
+ ['aidilfitri','e',0,{ms:'Solat Sunat Aidilfitri',id:'Salat Idulfitri',en:'Eid al-Fitr prayer'},'2'],
+ ['aidiladha','e',0,{ms:'Solat Sunat Aidiladha',id:'Salat Iduladha',en:'Eid al-Adha prayer'},'2']
+];
+const SN_DAILY_MAIN = SN_ITEMS.filter(x => x[1] === 'd' && x[2]).map(x => x[0]);
+/* The guide, from Azman's notes: daily, by need, by occasion, today's schedule, where to start */
+const SNREF = {
+ ms: {
+  t1: ['Solat sunat harian', ['Solat sunat', 'Rakaat', 'Waktu'], [['Tahajud','2 atau lebih','Malam, selepas tidur'],['Dhuha','2–8 atau lebih','Pagi hingga sebelum Zohor'],['Witir','1, 3 hingga 11','Selepas Isyak hingga sebelum Subuh'],['Rawatib','2 atau 4','Sebelum atau selepas solat fardu tertentu'],['Isyraq','2','Selepas matahari terbit dan tamat waktu larangan'],['Qiyamullail','2 atau lebih','Selepas Isyak hingga Subuh'],['Awwabin','Lazimnya 6',"Selepas Maghrib, menurut amalan yang masyhur dalam mazhab Syafi‘i"],['Tahiyatul Masjid','2','Ketika memasuki masjid, sebelum duduk'],['Sunat Wuduk','2','Selepas berwuduk'],['Sunat Mutlak','2 atau lebih','Bila-bila masa selain waktu larangan']]],
+  t2: ['Solat sunat mengikut keperluan', ['Solat sunat', 'Rakaat', 'Tujuan'], [['Hajat','2 atau lebih','Memohon pertolongan Allah'],['Taubat','2','Memohon keampunan atas dosa'],['Istikharah','2','Memohon petunjuk dalam membuat pilihan'],['Tasbih','4','Memperbanyakkan tasbih dan ibadah; terdapat perbezaan pandangan tentang dalilnya']]],
+  t3: ['Solat sunat mengikut peristiwa', ['Solat sunat', 'Rakaat', 'Peristiwa'], [['Tarawih','Lazimnya 8 atau 20','Malam Ramadan'],['Aidilfitri','2','1 Syawal'],['Aidiladha','2','10 Zulhijjah'],['Kusuf','2','Gerhana matahari'],['Khusuf','2','Gerhana bulan'],["Istisqa'",'2','Memohon hujan']]],
+  t5: ['Solat sunat yang patut diutamakan', 'Jika mahu membina amalan secara konsisten, mulakan dengan:', [['Sunat Fajar','dua rakaat sebelum Subuh.'],['Witir','penutup solat malam.'],['Rawatib Muakkad','mengiringi solat fardu.'],['Tahajud','mendekatkan diri kepada Allah pada waktu malam.'],['Dhuha','ibadah dan tanda kesyukuran pada waktu pagi.'],['Taubat','memohon keampunan.'],['Hajat','memohon pertolongan Allah.'],['Istikharah','memohon petunjuk dalam membuat keputusan.']]],
+  note: 'Terdapat sedikit perbezaan antara mazhab mengenai bilangan rakaat, penamaan dan kaifiat sesetengah solat sunat. Panduan ini secara umumnya mengikuti amalan masyarakat Islam di Malaysia.',
+  sj: [['3.00–5.00 pagi','Tahajud, Taubat, Hajat, Witir','night'],['Sebelum Subuh','Sunat Fajar (Qabliyah Subuh)','fajr'],['Selepas matahari terbit','Isyraq','rise'],['Waktu pagi','Dhuha','dhuha'],['Waktu Zohor','Rawatib sebelum dan selepas Zohor','dhuhr'],['Sebelum Asar','Sunat Qabliyah Asar','asr'],['Selepas Maghrib','Rawatib dan Awwabin','maghrib'],['Selepas Isyak','Rawatib, Istikharah dan Witir (jika belum dilakukan)','isha']],
+  sjNote: 'Waktu di atas adalah panduan umum. Waktu sebenar bergantung pada lokasi dan waktu solat fardu setempat. Waktu fardu di sini dikira untuk {p}.'
+ },
+ id: {
+  t1: ['Salat sunah harian', ['Salat sunah', 'Rakaat', 'Waktu'], [['Tahajud','2 atau lebih','Malam, setelah tidur'],['Dhuha','2–8 atau lebih','Pagi sampai sebelum Dzuhur'],['Witir','1, 3 sampai 11','Setelah Isya sampai sebelum Subuh'],['Rawatib','2 atau 4','Sebelum atau sesudah salat fardu tertentu'],['Isyraq','2','Setelah matahari terbit dan waktu terlarang selesai'],['Qiyamul lail','2 atau lebih','Setelah Isya sampai Subuh'],['Awwabin','Biasanya 6',"Setelah Maghrib, menurut amalan yang masyhur dalam mazhab Syafi‘i"],['Tahiyatul masjid','2','Saat masuk masjid, sebelum duduk'],['Sunah wudu','2','Setelah berwudu'],['Sunah mutlak','2 atau lebih','Kapan saja di luar waktu terlarang']]],
+  t2: ['Salat sunah karena kebutuhan', ['Salat sunah', 'Rakaat', 'Tujuan'], [['Hajat','2 atau lebih','Memohon pertolongan Allah'],['Taubat','2','Memohon ampunan atas dosa'],['Istikharah','2','Memohon petunjuk saat harus memilih'],['Tasbih','4','Memperbanyak tasbih dan ibadah; ulama berbeda pendapat tentang dalilnya']]],
+  t3: ['Salat sunah karena peristiwa', ['Salat sunah', 'Rakaat', 'Peristiwa'], [['Tarawih','Biasanya 8 atau 20','Malam Ramadan'],['Idulfitri','2','1 Syawal'],['Iduladha','2','10 Zulhijah'],['Kusuf','2','Gerhana matahari'],['Khusuf','2','Gerhana bulan'],['Istisqa','2','Memohon hujan']]],
+  t5: ['Salat sunah yang sebaiknya didahulukan', 'Kalau ingin membangun kebiasaan yang konsisten, mulailah dengan:', [['Sunah Fajar','dua rakaat sebelum Subuh.'],['Witir','penutup salat malam.'],['Rawatib muakkad','mengiringi salat fardu.'],['Tahajud','mendekatkan diri kepada Allah di waktu malam.'],['Dhuha','ibadah dan tanda syukur di pagi hari.'],['Taubat','memohon ampunan.'],['Hajat','memohon pertolongan Allah.'],['Istikharah','memohon petunjuk saat mengambil keputusan.']]],
+  note: 'Ada sedikit perbedaan antarmazhab soal jumlah rakaat, nama, dan tata cara sebagian salat sunah. Panduan ini umumnya mengikuti amalan umat Islam di Malaysia.',
+  sj: [['03.00–05.00 pagi','Tahajud, Taubat, Hajat, Witir','night'],['Sebelum Subuh','Sunah Fajar (qabliyah Subuh)','fajr'],['Setelah matahari terbit','Isyraq','rise'],['Pagi hari','Dhuha','dhuha'],['Waktu Dzuhur','Rawatib sebelum dan sesudah Dzuhur','dhuhr'],['Sebelum Ashar','Qabliyah Ashar','asr'],['Setelah Maghrib','Rawatib dan Awwabin','maghrib'],['Setelah Isya','Rawatib, Istikharah, dan Witir (kalau belum)','isha']],
+  sjNote: 'Waktu di atas hanya panduan umum. Waktu sebenarnya tergantung lokasi dan jadwal salat fardu setempat. Waktu fardu di sini dihitung untuk {p}.'
+ },
+ en: {
+  t1: ['Daily sunnah prayers', ['Prayer', 'Rakaat', 'When'], [['Tahajjud','2 or more','At night, after sleeping'],['Dhuha','2 to 8 or more','Morning until before Dhuhr'],['Witr','1, or 3 up to 11','After Isha until before Fajr'],['Rawatib','2 or 4','Before or after certain obligatory prayers'],['Ishraq','2','After sunrise, once the forbidden time has passed'],['Qiyam al-layl','2 or more','After Isha until Fajr'],['Awwabin','Usually 6',"After Maghrib, a well-known practice in the Shafi‘i school"],['Tahiyyat al-masjid','2','On entering a mosque, before sitting down'],['Sunnah of wudu','2','After making wudu'],['Nafl mutlaq','2 or more','Any time outside the forbidden times']]],
+  t2: ['Sunnah prayers for a need', ['Prayer', 'Rakaat', 'Purpose'], [['Hajat','2 or more','Asking Allah for help'],['Tawbah','2','Asking forgiveness for sins'],['Istikharah','2','Asking for guidance when making a choice'],['Tasbih','4','Many glorifications and extra worship; scholars differ on its evidence']]],
+  t3: ['Sunnah prayers for occasions', ['Prayer', 'Rakaat', 'Occasion'], [['Tarawih','Usually 8 or 20','Nights of Ramadan'],['Eid al-Fitr','2','1 Shawwal'],['Eid al-Adha','2','10 Dhul Hijjah'],['Kusuf','2','Solar eclipse'],['Khusuf','2','Lunar eclipse'],['Istisqa','2','Asking for rain']]],
+  t5: ['Sunnah prayers to start with', 'If you want to build a steady habit, start with:', [['Sunnah of Fajr','two rakaat before Fajr.'],['Witr','the close of the night prayer.'],["Rawatib mu'akkadah",'alongside the obligatory prayers.'],['Tahajjud','drawing close to Allah at night.'],['Dhuha','worship and thanks in the morning.'],['Tawbah','asking forgiveness.'],['Hajat','asking Allah for help.'],['Istikharah','asking for guidance on a decision.']]],
+  note: 'The schools differ a little on the number of rakaat, the names and the method of some sunnah prayers. This guide mostly follows common practice among Muslims in Malaysia.',
+  sj: [['3–5 am','Tahajjud, Tawbah, Hajat, Witr','night'],['Before Fajr','Sunnah of Fajr (before Subuh)','fajr'],['After sunrise','Ishraq','rise'],['Morning','Dhuha','dhuha'],['Dhuhr','Rawatib before and after Dhuhr','dhuhr'],['Before Asr','Rawatib before Asr','asr'],['After Maghrib','Rawatib and Awwabin','maghrib'],['After Isha','Rawatib, Istikharah and Witr (if not yet prayed)','isha']],
+  sjNote: 'These times are a general guide. Actual times depend on your location and the local prayer timetable. The prayer times here are worked out for {p}.'
+ }
+};
+Object.assign(I18N.ms, { tabSunat: 'Sunat', sunatH: 'Solat sunat', sunatIntro: 'Dalam Islam, terdapat pelbagai solat sunat (nawafil) yang boleh diamalkan mengikut waktu, keperluan dan keadaan seseorang.',
+ sjH: 'Jadual amalan hari ini', nowTag: 'sekarang', diaryH: 'Diari solat sunat', noteH: 'Catatan hari ini', rk: 'rakaat', mainTag: 'utama',
+ grpD: 'Harian', grpN: 'Ikut keperluan', grpO: 'Lain-lain', grpE: 'Hari ini juga', sumTxt: '{n} solat sunat ditanda · utama {m}/{t}', sumNone: 'Belum ada yang ditanda. Tekan solat yang sudah dibuat.',
+ streakTxt: '{n} hari berturut-turut', monthTxt: 'Bulan ini: {n} solat sunat', topTxt: 'Paling kerap bulan ini: {x} ({n} hari)', last14: '14 hari terakhir',
+ refH: 'Panduan solat sunat', toSunat: 'Solat sunat dan diari ›', myLoc: 'lokasi anda', toToday: 'Hari ini',
+ sunatNote: 'Diari ini disimpan dalam telefon anda sahaja. E-melkan sandaran kepada diri sendiri supaya ia tidak hilang jika telefon ditukar.' });
+Object.assign(I18N.id, { tabSunat: 'Sunah', sunatH: 'Salat sunah', sunatIntro: 'Dalam Islam ada banyak salat sunah (nawafil) yang bisa diamalkan sesuai waktu, kebutuhan, dan keadaan masing-masing.',
+ sjH: 'Jadwal amalan hari ini', nowTag: 'sekarang', diaryH: 'Buku harian salat sunah', noteH: 'Catatan hari ini', rk: 'rakaat', mainTag: 'utama',
+ grpD: 'Harian', grpN: 'Karena kebutuhan', grpO: 'Lainnya', grpE: 'Khusus hari ini', sumTxt: '{n} salat sunah dicentang · utama {m}/{t}', sumNone: 'Belum ada yang dicentang. Ketuk salat yang sudah dikerjakan.',
+ streakTxt: '{n} hari berturut-turut', monthTxt: 'Bulan ini: {n} salat sunah', topTxt: 'Paling sering bulan ini: {x} ({n} hari)', last14: '14 hari terakhir',
+ refH: 'Panduan salat sunah', toSunat: 'Salat sunah dan buku harian ›', myLoc: 'lokasi Anda', toToday: 'Hari ini',
+ sunatNote: 'Buku harian ini hanya disimpan di HP ini. Kirim cadangan lewat email ke diri sendiri supaya tidak hilang kalau ganti HP.' });
+Object.assign(I18N.en, { tabSunat: 'Sunnah', sunatH: 'Sunnah prayers', sunatIntro: 'Islam has many voluntary prayers (nawafil) that you can pray according to the time of day, your needs and your circumstances.',
+ sjH: "Today's schedule", nowTag: 'now', diaryH: 'Sunnah prayer diary', noteH: "Today's note", rk: 'rakaat', mainTag: 'key',
+ grpD: 'Daily', grpN: 'For a need', grpO: 'Other', grpE: 'Also today', sumTxt: '{n} sunnah prayers ticked · key ones {m}/{t}', sumNone: 'Nothing ticked yet. Tap a prayer once you have prayed it.',
+ streakTxt: '{n} days in a row', monthTxt: 'This month: {n} sunnah prayers', topTxt: 'Most often this month: {x} ({n} days)', last14: 'Last 14 days',
+ refH: 'Guide to sunnah prayers', toSunat: 'Sunnah prayers and diary ›', myLoc: 'your location', toToday: 'Today',
+ sunatNote: 'This diary is kept on this phone only. Email yourself a backup so it survives a phone change.' });
+
+let snDay = null;
+const snLog = () => (S.sn = S.sn || {});
+function snVisible(d) { // occasion prayers shown only when they apply
+ const h = hij(d), n = hij(d + 1), out = [];
+ if (h.m === 9 || (n.m === 9 && n.d === 1)) out.push('tarawih');
+ if (h.m === 10 && h.d === 1) out.push('aidilfitri');
+ if (h.m === 12 && h.d === 10) out.push('aidiladha');
+ return out;
+}
+function sunatSched() {
+ const t = T(), R = SNREF[S.lang], p = place(), d0 = placeToday(p), x = prayerTimes(d0, p), now = Date.now();
+ const tm = k => x[k] ? fmtT(x[k], x.tz) : '–', at = k => `${pName(k, d0)} ${tm(k)}`;
+ const hour = new Date(now + x.tz * 36e5).getUTCHours();
+ const cur = x.isha && now >= x.isha ? 'isha' : x.maghrib && now >= x.maghrib ? 'maghrib' : x.asr && now >= x.asr ? 'asr' : x.dhuhr && now >= x.dhuhr ? 'dhuhr'
+  : x.rise && now >= x.rise ? 'rise' : x.fajr && now >= x.fajr ? 'fajr' : hour >= 3 ? 'night' : 'isha';
+ $('sjloc').textContent = p.gps ? t.myLoc : placeName();
+ $('sjad').innerHTML = R.sj.map(([when, what, k]) => {
+  const anchor = k === 'night' ? at('fajr') : k === 'dhuha' ? fill(t.range, { a: at('rise'), b: at('dhuhr') }) : at(k);
+  const on = k === cur || (cur === 'rise' && k === 'dhuha');
+  return `<li class="${on ? 'now' : ''}"><span class="w">${esc(when)}${on ? ` <em class="tg f">${esc(t.nowTag)}</em>` : ''}</span><b>${esc(what)}</b><small>${esc(anchor)}</small></li>`;
+ }).join('');
+ $('sjnote').textContent = fill(R.sjNote, { p: p.gps ? t.myLoc : placeName() });
+}
+function snItemHtml(it, done) {
+ const t = T(), on = done.includes(it[0]);
+ return `<button type="button" class="sni${on ? ' on' : ''}" data-sn="${it[0]}" aria-pressed="${on}"><i aria-hidden="true"></i><span><b>${esc(it[3][S.lang])}</b><small>${esc(it[4])} ${esc(t.rk)}${it[2] ? ` · <em>${esc(t.mainTag)}</em>` : ''}</small></span></button>`;
+}
+function sunatPage() {
+ const t = T(), td = todayDn(), log = snLog();
+ if (snDay == null || snDay > td) snDay = td;
+ sunatSched();
+ $('snday').textContent = gLong(snDay);
+ $('snhij').textContent = (snDay === td ? t.today + ' · ' : '') + hLabel(hij(snDay));
+ $('snnext').disabled = snDay >= td; $('sntodayw').hidden = snDay === td;
+ const e = log[snDay] || {}, done = e.d || [];
+ const main = SN_DAILY_MAIN.filter(k => done.includes(k)).length;
+ $('snsum').textContent = done.length ? fill(t.sumTxt, { n: done.length, m: main, t: SN_DAILY_MAIN.length }) : t.sumNone;
+ const ev = snVisible(snDay), grp = (g, title, items) => items.length ? `<h3 class="sng">${esc(title)}</h3><div class="snl">${items.map(it => snItemHtml(it, done)).join('')}</div>` : '';
+ $('snlist').innerHTML = grp('e', t.grpE, SN_ITEMS.filter(x => ev.includes(x[0])))
+  + grp('d', t.grpD, SN_ITEMS.filter(x => x[1] === 'd')) + grp('n', t.grpN, SN_ITEMS.filter(x => x[1] === 'n')) + grp('o', t.grpO, SN_ITEMS.filter(x => x[1] === 'o'));
+ if (document.activeElement !== $('snote')) $('snote').value = e.n || '';
+ // stats
+ const cnt = d => (log[d] && log[d].d ? log[d].d.length : 0);
+ let streak = 0, d = cnt(td) ? td : td - 1; while (cnt(d) > 0) { streak++; d--; }
+ const g = gp(td), first = dnOf(g.y, g.m, 1), per = {}; let month = 0;
+ for (let x = first; x <= td; x++) { const r = log[x]; if (r && r.d) { month += r.d.length; r.d.forEach(k => { per[k] = (per[k] || 0) + 1; }); } }
+ const top = Object.entries(per).sort((a, b) => b[1] - a[1])[0], topIt = top && SN_ITEMS.find(x => x[0] === top[0]);
+ const days = Array.from({ length: 14 }, (_, i) => td - 13 + i), max = Math.max(1, ...days.map(cnt));
+ $('snstats').innerHTML = `<p class="sng">${esc(t.last14)}</p><div class="snbars">${days.map(x => `<button type="button" data-snday="${x}" class="${x === snDay ? 'cur' : ''}" aria-label="${esc(gMid(x))}: ${cnt(x)}"><i style="height:${cnt(x) ? Math.max(12, cnt(x) / max * 100) : 4}%"></i><small>${gp(x).d}</small></button>`).join('')}</div>`
+  + `<p class="streak">${[streak ? fill(t.streakTxt, { n: streak }) : '', month ? fill(t.monthTxt, { n: month }) : '', topIt ? fill(t.topTxt, { x: topIt[3][S.lang], n: top[1] }) : ''].filter(Boolean).map(esc).join(' · ')}</p>`;
+ // the guide
+ const R = SNREF[S.lang], table = ([title, cols, rows]) => `<h3>${esc(title)}</h3><div class="tw"><table class="snt"><thead><tr>${cols.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('')}</tbody></table></div>`;
+ $('snrefbox').innerHTML = table(R.t1) + table(R.t2) + table(R.t3)
+  + `<h3>${esc(R.t5[0])}</h3><p>${esc(R.t5[1])}</p><ul class="snp">${R.t5[2].map(([a, b]) => `<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul><p class="note">${esc(R.note)}</p>`;
+}
+function snSave() {
+ const log = snLog(), keep = todayDn() - 800;
+ for (const k of Object.keys(log)) { const r = log[k]; if (+k < keep || ((!r.d || !r.d.length) && !r.n)) delete log[k]; }
+ save();
+}
+
 /* ---------- hero ---------- */
 function hero() {
  const t = T(), h = hij(sel), next = hij(sel + 1), now = new Date((sel + 0.5) * DAY);
@@ -2120,7 +2324,7 @@ function convH() {
 function render() {
  staticText();
  $('regionhelp').textContent = T().regionHelp[S.region] + (S.region === 'sa' && !HJ.supportsUq() ? ' ' + T().unsupported : '');
- hero(); grid(); crescent(); list(); convG(); convH(); prayerPage();
+ hero(); grid(); crescent(); list(); convG(); convH(); prayerPage(); sunatPage();
  $('clear').textContent = clearArm ? T().clearArm : T().clear;
  $('install').hidden = standalone();
  if (window.renderPages) renderPages();
@@ -2195,6 +2399,27 @@ document.addEventListener('change', e => {
 });
 setInterval(refreshPrayer, 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPrayer(); });
+
+/* ---------- solat sunat diary events ---------- */
+document.addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ if (b.dataset.sn) {
+  const log = snLog(), r = log[snDay] || (log[snDay] = { d: [] }); r.d = r.d || [];
+  const i = r.d.indexOf(b.dataset.sn); if (i >= 0) r.d.splice(i, 1); else r.d.push(b.dataset.sn);
+  snSave(); buzz(10); sunatPage(); return;
+ }
+ if (b.dataset.snday) { snDay = +b.dataset.snday; sunatPage(); return; }
+ if (b.id === 'snprev') { snDay--; sunatPage(); return; }
+ if (b.id === 'snnext') { snDay = Math.min(todayDn(), snDay + 1); sunatPage(); return; }
+ if (b.id === 'sntoday') { snDay = todayDn(); sunatPage(); return; }
+});
+document.addEventListener('input', e => {
+ if (e.target.id !== 'snote') return;
+ const log = snLog(), r = log[snDay] || (log[snDay] = { d: [] }), v = e.target.value;
+ if (v.trim()) r.n = v; else delete r.n;
+ clearTimeout(document._sn); document._sn = setTimeout(snSave, 400);
+});
+
 
 
 /* ---------- install and share ---------- */
@@ -2302,7 +2527,7 @@ Object.assign(I18N.en, {
 });
 
 /* ---------- pages ---------- */
-const ROUTES = { takwim: 'p-cal', solat: 'p-solat', doa: 'p-doa', wirid: 'p-wirid', tahlil: 'p-tahlil', lagi: 'p-more' };
+const ROUTES = { takwim: 'p-cal', solat: 'p-solat', sunat: 'p-sunat', doa: 'p-doa', wirid: 'p-wirid', tahlil: 'p-tahlil', lagi: 'p-more' };
 function showPage(id, keepScroll) {
  document.querySelectorAll('.page').forEach(p => { p.hidden = p.id !== id; });
  const tab = id === 'p-solat' ? 'p-cal' : id;
