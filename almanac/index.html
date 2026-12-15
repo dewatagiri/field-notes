@@ -11,6 +11,11 @@
 <meta property="og:url" content="https://dewatagiri.github.io/field-notes/almanac/">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='10' width='52' height='46' rx='8' fill='%23fff' stroke='%23334' stroke-width='4'/%3E%3Crect x='6' y='10' width='52' height='13' rx='6' fill='%23b8282f'/%3E%3Ccircle cx='22' cy='39' r='5' fill='%238a5a3b'/%3E%3Ccircle cx='42' cy='39' r='5' fill='%230e7c86'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Almanac">
 <style>
 :root{--ink:#1d2430;--muted:#5d6878;--line:#e3e8ef;--bg:#ffffff;--soft:#f6f8fb;
  --cn:#b8282f;--cn-soft:#fbeeee;--jv:#8a5a3b;--jv-soft:#f7efe8;--in:#0e7c86;--in-soft:#e8f5f6;--wt:#34348a;--wt-soft:#eeeffb;--hj:#0e6b56;--hj-soft:#e7f3ee}
@@ -47,6 +52,16 @@ footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (max-width:420px){.card{grid-template-columns:1fr}.card .art{width:52px;height:52px}}
+.a2hs[hidden]{display:none}
+.a2hs{display:flex;gap:8px;margin:-6px 0 22px}
+.a2hs .go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--line);background:#f6f7f9;color:var(--ink);border-radius:12px;font:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:8px 14px}
+.a2hs .x{flex:0 0 44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:22px;line-height:1;color:var(--muted);cursor:pointer}
+.a2hs button:focus-visible,.howto button:focus-visible{outline:3px solid #7aa7ff;outline-offset:2px}
+.howto{border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;max-width:420px;width:calc(100% - 32px);color:var(--ink);background:#fff}
+.howto::backdrop{background:rgba(20,24,33,.35)}
+.howto h3{margin:0 0 10px;font-size:18px}
+.howto p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.howto .small{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -66,6 +81,7 @@ footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
 
  <h1 data-t="h1">Five calendars, one place</h1>
  <p class="sub" data-t="sub">Free phone tools: the Hijri calendar, plus Chinese, Indian, Javanese and Western calendars. Pick one to start.</p>
+ <div class="a2hs" id="a2hs" hidden><button type="button" class="go" id="a2hsGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span data-t="a2hs">Add to home screen</span></button><button type="button" class="x" id="a2hsX" aria-label="Not now">×</button></div>
 
  <div class="cards">
   <section class="card hj">
@@ -126,10 +142,11 @@ footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
  </div>
  <footer data-t="foot">Free tools shared by Azman Taufik</footer>
 </div>
+<dialog class="howto" id="a2hsDlg"><h3 data-t="a2hsH">Add to your home screen</h3><p data-t="a2hsIos"></p><p data-t="a2hsAnd"></p><p class="small" data-t="a2hsApp"></p><button type="button" class="share" id="a2hsClose" data-t="close">Close</button></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const T={
-en:{hj_t:"Takwim Hijri · Islamic calendar",hj_d:"Hijri dates for Malaysia, Indonesia, Singapore and Brunei, Islamic observances and the next new crescent. Also a daily dua and sadaqah, wirid after solat, and Tahlil with Rumi.",group2:"Culture and horoscope calendars",brand:"Almanac",share:"Share",h1:"Five calendars, one place",sub:"Free phone tools: the Hijri calendar, plus Chinese, Indian, Javanese and Western calendars. Pick one to start.",
+en:{a2hs:"Add to home screen",a2hsLater:"Not now",a2hsH:"Add to your home screen",a2hsIos:"iPhone or iPad: in Safari, tap the Share button, then “Add to Home Screen”.",a2hsAnd:"Android: in Chrome, tap the menu (⋮), then “Add to Home screen” or “Install app”.",a2hsApp:"Opened from WhatsApp, Facebook or a QR scan? Open this page in Chrome or Safari first.",close:"Close",hj_t:"Takwim Hijri · Islamic calendar",hj_d:"Hijri dates for Malaysia, Indonesia, Singapore and Brunei, Islamic observances and the next new crescent. Also a daily dua and sadaqah, wirid after solat, and Tahlil with Rumi.",group2:"Culture and horoscope calendars",brand:"Almanac",share:"Share",h1:"Five calendars, one place",sub:"Free phone tools: the Hijri calendar, plus Chinese, Indian, Javanese and Western calendars. Pick one to start.",
  cn_t:"2027 Year Guide · 丁未",cn_d:"Pick your birth year to see your 2027 in plain words: your zodiac outlook, what to do and what to watch out for, and a rating for every day.",cn_how:"How to read your result",
  jv_t:"Pananggalan Jawa",jv_d:"Javanese calendar: your weton and neptu, pasaran, wuku, good days for big plans, couple matching and slametan dates.",
  in_t:"LifePath · Indian calendar",wt_t:"Western Horoscope & Almanac",wt_d:"Your daily horoscope with a star rating, love match, a Moon calendar with rise and set times, your birth chart, garden days by the Moon, tarot and numerology.",in_d:"Hindu Panchang and horoscope, plus good dates for marriage, moving house, travel, a new business and more. Vastu and numerology are in there too.",
@@ -137,7 +154,7 @@ en:{hj_t:"Takwim Hijri · Islamic calendar",hj_d:"Hijri dates for Malaysia, Indo
  note1:"The Hijri calendar shows calculated dates. For fasting and Raya, follow your religious authority. The other calendars are for culture and reflection only, and a date may differ slightly from your local temple, kraton or almanac. None of the readings are religious, medical, financial or legal advice.",
  note2:"Everything runs on your phone. What you type is not sent to any server, in line with Malaysia’s PDPA 2010 and Indonesia’s UU PDP (Law No. 27 of 2022).",
  foot:"Free tools shared by Azman Taufik",copied:"Link copied",shareText:"Free Hijri, Chinese, Indian, Javanese and Western calendars on your phone.",title:"Almanac · Hijri, Chinese, Indian, Javanese and Western calendars"},
-ms:{hj_t:"Takwim Hijri · Kalendar Islam",hj_d:"Tarikh Hijri untuk Malaysia, Indonesia, Singapura dan Brunei, hari kebesaran Islam dan anak bulan seterusnya. Ada juga doa dan sedekah harian, wirid selepas solat, serta tahlil berserta rumi.",group2:"Kalendar budaya dan horoskop",brand:"Almanak",share:"Kongsi",h1:"Lima kalendar, satu tempat",sub:"Alat percuma di telefon: Takwim Hijri, serta kalendar Cina, India, Jawa dan Barat. Pilih satu untuk mula.",
+ms:{a2hs:"Tambah ke skrin utama",a2hsLater:"Nanti",a2hsH:"Tambah ke skrin utama",a2hsIos:"iPhone atau iPad: dalam Safari, tekan butang Kongsi, kemudian “Add to Home Screen”.",a2hsAnd:"Android: dalam Chrome, tekan menu (⋮), kemudian “Tambah ke skrin utama” atau “Pasang apl”.",a2hsApp:"Dibuka dari WhatsApp, Facebook atau imbasan QR? Buka dulu halaman ini dalam Chrome atau Safari.",close:"Tutup",hj_t:"Takwim Hijri · Kalendar Islam",hj_d:"Tarikh Hijri untuk Malaysia, Indonesia, Singapura dan Brunei, hari kebesaran Islam dan anak bulan seterusnya. Ada juga doa dan sedekah harian, wirid selepas solat, serta tahlil berserta rumi.",group2:"Kalendar budaya dan horoskop",brand:"Almanak",share:"Kongsi",h1:"Lima kalendar, satu tempat",sub:"Alat percuma di telefon: Takwim Hijri, serta kalendar Cina, India, Jawa dan Barat. Pilih satu untuk mula.",
  cn_t:"Panduan Tahun 2027 · 丁未",cn_d:"Pilih tahun lahir anda dan lihat 2027 anda dalam bahasa mudah: ramalan shio, apa yang patut dibuat, apa yang perlu dijaga, dan nilai untuk setiap hari.",cn_how:"Cara membaca keputusan anda",
  jv_t:"Pananggalan Jawa",jv_d:"Kalendar Jawa: weton dan neptu anda, pasaran, wuku, hari baik untuk urusan besar, padanan pasangan dan tarikh slametan.",
  in_t:"LifePath · Kalendar India",wt_t:"Horoskop & Almanak Barat",wt_d:"Horoskop harian dengan bintang penilaian, padanan cinta, kalendar bulan berserta waktu terbit dan terbenam, carta kelahiran anda, hari baik berkebun ikut bulan, tarot dan numerologi.",in_d:"Panchang Hindu dan horoskop, serta tarikh baik untuk kahwin, pindah rumah, melancong, buka bisnes dan banyak lagi. Ada juga Vastu dan numerologi.",
@@ -145,7 +162,7 @@ ms:{hj_t:"Takwim Hijri · Kalendar Islam",hj_d:"Tarikh Hijri untuk Malaysia, Ind
  note1:"Takwim Hijri memaparkan tarikh kiraan. Untuk puasa dan raya, ikut pengumuman pihak berkuasa agama. Kalendar lain untuk budaya dan renungan sahaja, dan tarikhnya mungkin berbeza sedikit dengan kalendar tokong, kraton atau almanak di tempat anda. Bacaan di dalamnya bukan nasihat agama, perubatan, kewangan atau undang-undang.",
  note2:"Semuanya berjalan di telefon anda. Apa yang anda taip tidak dihantar ke mana-mana pelayan, selaras dengan PDPA 2010 Malaysia dan UU PDP Indonesia (UU No. 27 Tahun 2022).",
  foot:"Alat percuma daripada Azman Taufik",copied:"Pautan disalin",shareText:"Takwim Hijri serta kalendar Cina, India, Jawa dan Barat, percuma di telefon anda.",title:"Almanak · Takwim Hijri, kalendar Cina, India, Jawa dan Barat"},
-id:{hj_t:"Takwim Hijri · Kalender Islam",hj_d:"Tanggal Hijriah untuk Indonesia, Malaysia, Singapura, dan Brunei, hari besar Islam, dan hilal berikutnya. Ada juga doa dan sedekah harian, wirid setelah shalat, serta tahlil dengan teks Latin.",group2:"Kalender budaya dan horoskop",brand:"Almanak",share:"Bagikan",h1:"Lima kalender, satu tempat",sub:"Aplikasi gratis di HP: kalender Hijriah, plus kalender Tionghoa, India, Jawa, dan Barat. Pilih salah satu untuk mulai.",
+id:{a2hs:"Tambahkan ke layar utama",a2hsLater:"Nanti saja",a2hsH:"Tambahkan ke layar utama",a2hsIos:"iPhone atau iPad: di Safari, ketuk tombol Bagikan, lalu “Add to Home Screen”.",a2hsAnd:"Android: di Chrome, ketuk menu (⋮), lalu “Tambahkan ke layar utama” atau “Instal aplikasi”.",a2hsApp:"Dibuka dari WhatsApp, Facebook, atau pindai QR? Buka dulu halaman ini di Chrome atau Safari.",close:"Tutup",hj_t:"Takwim Hijri · Kalender Islam",hj_d:"Tanggal Hijriah untuk Indonesia, Malaysia, Singapura, dan Brunei, hari besar Islam, dan hilal berikutnya. Ada juga doa dan sedekah harian, wirid setelah shalat, serta tahlil dengan teks Latin.",group2:"Kalender budaya dan horoskop",brand:"Almanak",share:"Bagikan",h1:"Lima kalender, satu tempat",sub:"Aplikasi gratis di HP: kalender Hijriah, plus kalender Tionghoa, India, Jawa, dan Barat. Pilih salah satu untuk mulai.",
  cn_t:"Panduan Tahun 2027 · 丁未",cn_d:"Pilih tahun lahirmu dan lihat 2027-mu dengan bahasa sederhana: ramalan shio, apa yang sebaiknya dilakukan, apa yang perlu diwaspadai, dan nilai untuk setiap hari.",cn_how:"Cara membaca hasilnya",
  jv_t:"Pananggalan Jawa",jv_d:"Kalender Jawa: weton dan neptu kamu, pasaran, wuku, hari baik untuk acara besar, kecocokan pasangan, dan tanggal selamatan.",
  in_t:"LifePath · Kalender India",wt_t:"Horoskop & Almanak Barat",wt_d:"Horoskop harian lengkap dengan nilai bintang, kecocokan cinta, kalender bulan plus jam terbit dan terbenam, peta kelahiranmu, hari baik berkebun menurut bulan, tarot, dan numerologi.",in_d:"Panchang Hindu dan horoskop, plus hari baik untuk menikah, pindahan rumah, bepergian, buka usaha, dan lainnya. Ada juga Vastu dan numerologi.",
@@ -153,7 +170,7 @@ id:{hj_t:"Takwim Hijri · Kalender Islam",hj_d:"Tanggal Hijriah untuk Indonesia,
  note1:"Kalender Hijriah menampilkan tanggal hasil hisab. Untuk puasa dan Lebaran, ikuti ketetapan otoritas agama. Kalender lainnya hanya untuk budaya dan renungan, dan tanggalnya bisa sedikit berbeda dengan kalender klenteng, keraton, atau primbon di tempatmu. Isinya bukan nasihat agama, medis, keuangan, atau hukum.",
  note2:"Semuanya berjalan di HP kamu. Apa yang kamu ketik tidak dikirim ke server mana pun, sesuai PDPA 2010 Malaysia dan UU PDP Indonesia (UU No. 27 Tahun 2022).",
  foot:"Aplikasi gratis dari Azman Taufik",copied:"Tautan disalin",shareText:"Kalender Hijriah, Tionghoa, India, Jawa, dan Barat gratis di HP kamu.",title:"Almanak · kalender Hijriah, Tionghoa, India, Jawa, dan Barat"},
-zh:{hj_t:"Takwim Hijri · 伊斯兰历",hj_d:"适用于马来西亚、印尼、新加坡和文莱的回历日期、伊斯兰节日和下一次新月。另有每日祈祷文与施舍提示、礼拜后赞念，以及附拉丁拼音的 Tahlil 诵读。",group2:"文化与星相历法",brand:"历书",share:"分享",h1:"五种历法，一处查看",sub:"免费手机工具：回历（伊斯兰历），以及中国、印度、爪哇和西洋历法。选一个开始吧。",
+zh:{a2hs:"添加到主屏幕",a2hsLater:"以后再说",a2hsH:"添加到主屏幕",a2hsIos:"iPhone 或 iPad：在 Safari 中点“分享”按钮，再点“添加到主屏幕”。",a2hsAnd:"Android：在 Chrome 中点菜单（⋮），再点“添加到主屏幕”或“安装应用”。",a2hsApp:"如果是从 WhatsApp、Facebook 或扫码打开的，请先用 Chrome 或 Safari 打开本页。",close:"关闭",hj_t:"Takwim Hijri · 伊斯兰历",hj_d:"适用于马来西亚、印尼、新加坡和文莱的回历日期、伊斯兰节日和下一次新月。另有每日祈祷文与施舍提示、礼拜后赞念，以及附拉丁拼音的 Tahlil 诵读。",group2:"文化与星相历法",brand:"历书",share:"分享",h1:"五种历法，一处查看",sub:"免费手机工具：回历（伊斯兰历），以及中国、印度、爪哇和西洋历法。选一个开始吧。",
  cn_t:"2027 年运指南 · 丁未",cn_d:"选择你的出生年份，用浅白的话看懂你的 2027：生肖运势、宜做什么、要注意什么，以及每一天的评分。",cn_how:"如何解读你的结果",
  jv_t:"爪哇历 Pananggalan Jawa",jv_d:"爪哇历法：你的 weton 与 neptu、五日周（pasaran）、wuku、办大事的吉日、伴侣合婚，以及 slametan 祭祀日期。",
  in_t:"LifePath · 印度历",wt_t:"西洋星座与天文历",wt_d:"每日星座运势与星级评分、爱情配对、附月出月落时间的月相历、你的出生星盘、依月相种植的好日子、塔罗牌与数字命理。",in_d:"印度教历书（Panchang）与星盘，以及结婚、搬家、出行、开业等择吉日期，另有 Vastu 风水与数字命理。",
@@ -166,12 +183,23 @@ let L="en";
 try{const s=localStorage.getItem("almanac.lang");if(s&&T[s])L=s;else{const n=(navigator.language||"").toLowerCase();if(n.startsWith("ms"))L="ms";else if(n.startsWith("id"))L="id";else if(n.startsWith("zh"))L="zh"}}catch(e){}
 function apply(){const d=T[L];document.documentElement.lang=HTML_LANG[L];document.title=d.title;
  document.querySelectorAll("[data-t]").forEach(el=>{const k=el.dataset.t;if(d[k]!=null)el.textContent=d[k]});
- document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===L)))}
+ document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===L)));const ax=document.getElementById("a2hsX");if(ax)ax.setAttribute("aria-label",d.a2hsLater)}
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{L=b.dataset.l;try{localStorage.setItem("almanac.lang",L)}catch(e){}apply()}));
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._);toast._=setTimeout(()=>t.classList.remove("on"),1800)}
 document.getElementById("share").addEventListener("click",async()=>{const url="https://dewatagiri.github.io/field-notes/almanac/";const d=T[L];
  try{if(navigator.share){await navigator.share({title:d.title,text:d.shareText,url});return}}catch(e){if(e&&e.name==="AbortError")return}
  try{await navigator.clipboard.writeText(url);toast(d.copied)}catch(e){prompt(d.share,url)}});
+const A2K="almanac.a2hs.off";
+const isApp=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+let a2Evt=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();a2Evt=e});
+function a2Hide(){try{localStorage.setItem(A2K,"1")}catch(e){}document.getElementById("a2hs").hidden=true}
+window.addEventListener("appinstalled",a2Hide);
+(function(){let off=false;try{off=localStorage.getItem(A2K)==="1"}catch(e){}document.getElementById("a2hs").hidden=isApp()||off})();
+document.getElementById("a2hsGo").addEventListener("click",async()=>{if(a2Evt){const ev=a2Evt;a2Evt=null;ev.prompt();try{await ev.userChoice}catch(e){}return}
+ const g=document.getElementById("a2hsDlg");if(g.showModal)g.showModal();else alert(T[L].a2hsIos+"\n\n"+T[L].a2hsAnd)});
+document.getElementById("a2hsX").addEventListener("click",a2Hide);
+document.getElementById("a2hsClose").addEventListener("click",()=>document.getElementById("a2hsDlg").close());
 apply();
 </script>
 </body>

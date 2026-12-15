@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pananggalan Jawa"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
 <title>Pananggalan Jawa — Javanese Calendar</title>
 <style>
 :root{--soga:#5b3a29;--soga2:#7a523b;--gold:#b08a3e;--gold-soft:#f3ead3;--lontar:#faf6ee;--line:#eadfce;--ink:#2b2018;--mute:#8a7a6a;--ok:#4f8a5b;--okbg:#e8f3ea;--warn:#b5543f;--warnbg:#fbeceb}
@@ -82,6 +86,9 @@ input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);b
 .empty{color:var(--mute);text-align:center;padding:14px}
 .big{font:700 22px Georgia,serif;color:var(--soga)}
 .kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line)}.kv:last-child{border:0}
+.a2hs{display:flex;gap:8px;margin:0 0 12px}
+.a2hs .go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid var(--soga);background:var(--lontar);color:var(--soga);border-radius:12px;font:inherit;font-weight:600;cursor:pointer;padding:8px 14px}
+.a2hs .x{flex:0 0 44px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:22px;line-height:1;color:var(--mute);cursor:pointer}
 </style>
 <script>/* KeepSafe settings: what this app saves and where it lives */
 window.KEEPSAFE_CONFIG={id:"pananggalan-jawa",name:"Pananggalan Jawa",url:"https://dewatagiri.github.io/field-notes/almanac/javanese/",prefixes:["pj_"],file:"pananggalan-jawa",accent:"#8a5a3b",tipBottom:80,
@@ -1061,6 +1068,7 @@ function viewToday(){const n=now();const i=JV.info(n.y,n.m,n.d,opts({hour:n.h}))
     <div class="chip" data-gl="pasaran"><i>${t('direction')}</i><b>${esc(t('pasaranDir')[i.pasaran])}</b></div>
     ${j?`<div class="chip" data-gl="windu"><i>${t('year')}</i><b>${j.yearName}${j.isLeap?' ·':''}</b></div>`:''}
    </div></div>`;
+  h+=a2hsBar();
   if(!j)h+=`<div class="alert">${esc(t('outRange'))}</div>`;
   h+=`<div class="note"><b>${t('mangsa')} ${esc(i.mangsa)}</b><br>${esc(rd(WK.mangsa)[i.mangsaIdx])}</div>`;
   const ns=notesFor(i);h+=ns.length?noteHtml(ns):`<div class="note">${esc(t('none'))}</div>`;
@@ -1264,6 +1272,11 @@ function render(){
   $('#app').innerHTML=`<header><div><small>${t('sub')}</small><h1>${t('app')}</h1></div><div><button class="hbtn" data-share aria-label="${t('share')}" title="${t('share')}">⤴</button> <button class="hbtn" data-tab="support" aria-label="${t('about')}" title="${t('about')}">ⓘ</button> <button class="hbtn" data-settings>⚙ ${S.lang.toUpperCase()}</button></div></header><div class="batik"></div>${V()}${S.tab!=='support'?`<div class="foot" style="text-align:center"><span class="lnk" data-tab="support">${t('footLink')}</span></div>`:''}
   <nav><div class="in">${tabs.map(k=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${ICON[k]}${t(k)}</button>`).join('')}</div></nav>`}
 let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+function a2hsOff(){try{return localStorage.getItem('jawa.a2hs.off')==='1'}catch(e){return false}}
+function a2hsBar(){if(a2hsOff()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)return'';return`<div class="a2hs"><button type="button" class="go" data-a2hs="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>${esc(t('install'))}</button><button type="button" class="x" data-a2hs="x" aria-label="${({en:'Not now',ms:'Nanti',id:'Nanti saja',jv:'Mengko wae'})[S.lang]||'Not now'}">×</button></div><div id="a2hsHow" class="alert" hidden></div>`}
+function a2hsHide(){try{localStorage.setItem('jawa.a2hs.off','1')}catch(e){}render()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a2hs]');if(!b)return;if(b.dataset.a2hs==='go'){if(deferred){deferred.prompt();deferred=null;return}const el=$('#a2hsHow');if(el){el.textContent=(window.self!==window.top?t('installFrame'):'')+t('installHow');el.hidden=false}}else a2hsHide()});
+window.addEventListener('appinstalled',a2hsHide);
 document.addEventListener('change',e=>{const dp=e.target.dataset&&e.target.dataset.dfp;if(dp){const box=e.target.closest('.df'),g=k=>+box.querySelector('[data-dfp="'+k+'"]').value,hid=box.querySelector('input[type=hidden]');let D=g('d'),M=g('m'),Y=g('y');
   if(D&&M&&Y){const mx=new Date(Y,M,0).getDate();if(D>mx){D=mx;box.querySelector('[data-dfp="d"]').value=String(mx)}hid.value=Y+'-'+String(M).padStart(2,'0')+'-'+String(D).padStart(2,'0');hid.dispatchEvent(new Event('change',{bubbles:true}))}else hid.value='';return}
   const id=e.target.id;if(/^wf[0-2]$/.test(id)){WA.f[+id[2]]=e.target.value;return}if(id==='wdate'||id==='wafter'||id==='wjm'||id==='wjd'||id==='wlead'){waSync();if(id==='wdate')WA.date=e.target.value;if(id==='wjm')WA.jm=+e.target.value;if(id==='wjd')WA.jd=+e.target.value;render();return}if(id==='wn'){WA.name=e.target.value;return}if(id==='exd'){EX.d=e.target.value;render();return}if(id==='exs'){EX.s=e.target.checked;render();return}if(id==='exdina'||id==='expas'||id==='exwuku'){EX[{exdina:'dina',expas:'pas',exwuku:'wuku'}[id]]=+e.target.value;render();return}if(/^p[abc][ds]?$/.test(e.target.id)||e.target.id==='hr')syncPS()});
