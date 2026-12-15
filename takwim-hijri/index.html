@@ -248,15 +248,17 @@ label.f input{font-weight:400}
 .grid button.sel.hol .n{color:#fff}
 .grid button.sch::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:3px;border-radius:2px;background:var(--sch)}
 .grid button.sel.sch::after{background:#d6e4f8}
-i.hl{font-style:normal;font-weight:700;color:var(--hol);font-size:.82rem}
+i.hl{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--hol)}
 i.sb{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--sch)}
 .hols{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
 .hols h3{font-size:.95rem;margin:0}
 .hols .list{max-height:none;margin-top:4px}
 .dt.phol b{color:var(--hol)}
 .dt.psch{background:var(--sch-soft)}
+.dt.pev{background:#fcefe9}
 .tg.h{background:#fbecea;color:var(--hol)}
 .tg.s{background:var(--sch-soft);color:var(--sch-ink)}
+.tg.e{background:#fcefe9;color:#a9472a}
 .hols .list li.none{padding:10px 2px;color:var(--muted);font-size:.9rem}
 /* prayer page */
 .pbar{margin:2px 0 6px}
@@ -755,7 +757,7 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
     <label class="jump"><span class="sr" data-t="jump"></span><input type="date" id="jump" min="1900-01-01" max="2099-12-31"></label>
    </div>
    <div class="grid" id="grid"></div>
-   <p class="legend"><span><i class="dot"></i><span data-t="legendEv"></span></span><span><i class="ring"></i><span data-t="legendFast"></span></span><span><i class="fr"></i><span data-t="legendFri"></span></span><span><i class="hl">12</i><span data-t="legendHol"></span></span><span><i class="sb"></i><span data-t="legendSch"></span></span></p>
+   <p class="legend"><span><i class="dot"></i><span data-t="legendEv"></span></span><span><i class="ring"></i><span data-t="legendFast"></span></span><span><i class="fr"></i><span data-t="legendFri"></span></span><span><i class="hl"></i><span data-t="legendHol"></span></span><span><i class="sb"></i><span data-t="legendSch"></span></span></p>
    <div class="hols"><h3 id="holh"></h3><ul class="list" id="hols"></ul><p class="note" id="holnote"></p></div>
   </section>
 
@@ -1938,13 +1940,31 @@ function holList(from, to) {
   const g = gp(r.from), one = r.from === r.to;
   out.push([r.from - 0.5, `<li><button type="button" data-go="${Math.max(r.from, from)}"><span class="dt psch"><b>${g.d}</b>${SHORT[S.lang].g[g.m]}</span><span class="tx"><b>${esc(schName(r))}</b><em class="tg s">${esc(t.tagSch)}</em><small>${esc(one ? t.days[g.w] : fill(t.range, { a: shortDay(r.from, gp(r.from).y !== gp(r.to).y), b: shortDay(r.to, true) }))}</small></span></button></li>`]);
  }
+ const EVH = { '1-1': 'muharram', '3-12': 'maulid', '7-27': 'israk', '9-1': 'ramadan1', '9-17': 'nuzul', '10-1': 'raya1', '12-9': 'arafah', '12-10': 'haji' };
+ const days = ds => { const gs = ds.map(gp), one = gs.every(g => g.m === gs[0].m);
+  return one ? `${gs.map(g => g.d).join(', ')} ${SHORT[S.lang].g[gs[0].m]}` : gs.map(g => `${g.d} ${SHORT[S.lang].g[g.m]}`).join(', '); };
+ const evLi = (d, title, tag, sub) => { const g = gp(d);
+  return `<li><button type="button" data-go="${d}"><span class="dt pev"><b>${g.d}</b>${SHORT[S.lang].g[g.m]}</span><span class="tx"><b>${esc(title)}</b><em class="tg e">${esc(tag)}</em><small>${esc(sub)}</small></span></button></li>`; };
+ const nights = [], fasts = {};
+ for (let d = from; d <= to; d++) {
+  const hk = (H.day[d] || []).filter(x => x.kind !== 'o' && x.kind !== 'eo').map(x => x.name);
+  for (const e of eventsOf(hij(d))) {
+   if (e.kind === 'night') { nights.push(d); continue; }
+   if (e.kind === 'fast') { (fasts[e.text] = fasts[e.text] || []).push(d); continue; }
+   if (EVH[e.key] && hk.includes(EVH[e.key])) continue; // already in the list as a holiday
+   out.push([d - 0.25, evLi(d, e.text, e.kind === 'fastev' ? t.fastTag : e.kind === 'nofast' ? t.noFast : t.tagEv, t.days[gp(d).w])]);
+  }
+ }
+ if (nights.length) out.push([nights[0] - 0.25, evLi(nights[0], t.qadrH, t.tagEv, fill(nights.length > 1 ? t.qadrSub : t.qadrSub1, { n: nights.map(d => hij(d).d).join(', '), d: days(nights) }))]);
+ for (const [text, ds] of Object.entries(fasts)) out.push([ds[0] - 0.25, evLi(ds[0], text, t.fastTag, days(ds))]);
  out.sort((a, b) => a[0] - b[0]);
  const outside = to < HOL_FROM || from > HOL_TO;
- $('hols').innerHTML = out.length ? out.map(x => x[1]).join('') : `<li class="none">${esc(outside ? t.holRange : t.noHol)}</li>`;
+ $('hols').innerHTML = out.length ? out.map(x => x[1]).join('') : `<li class="none">${esc(outside ? t.holOut : t.noHol)}</li>`;
  const notes = [];
+ if (outside && out.length) notes.push(t.holOut);
  if (!H.hasSch) notes.push(fill(t.noSch, { p: placeName() }));
  notes.push(t.holNote[S.ctry]);
- if (!outside) notes.push(t.holRange);
+ notes.push(t.holRange);
  $('holnote').textContent = notes.join(' ');
 }
 
@@ -1964,10 +1984,10 @@ Object.assign(I18N.ms, {
   bn: 'Waktu dikira dengan Subuh 20° dan Isyak 18°. Ia boleh berbeza beberapa minit daripada jadual rasmi Brunei.' },
  official: { my: ['e-Solat JAKIM', 'https://www.e-solat.gov.my/'], id: ['Jadwal Salat Kemenag', 'https://bimasislam.kemenag.go.id/jadwalshalat'], sg: ['MUIS', 'https://www.muis.gov.sg/'], bn: ['KHEU Brunei', 'https://www.kheu.gov.bn/'] },
  checkAt: 'Semak waktu rasmi di ',
- holFor: 'Cuti untuk', holH: 'Cuti bulan ini', legendHol: 'Cuti umum', legendSch: 'Cuti sekolah',
+ holFor: 'Cuti untuk', holH: 'Tarikh penting bulan ini', legendHol: 'Tarikh merah: hari cuti', tagEv: 'hari kebesaran Islam', qadrH: 'Malam ganjil 10 akhir Ramadan · cari Lailatulqadar', qadrSub: 'Malam {n} Ramadan (ditanda pada {d}). Setiap malam bermula selepas Maghrib, sehari sebelum tarikh yang ditanda.', qadrSub1: 'Malam {n} Ramadan (ditanda pada {d}). Malamnya bermula selepas Maghrib, sehari sebelum tarikh itu.', holOut: 'Cuti umum dan cuti sekolah bulan ini belum dimasukkan.', legendSch: 'Cuti sekolah',
  tagN: 'cuti umum', tagS: 'cuti negeri', tagO: 'cuti ganti', tagC: 'cuti bersama', tagE: 'anggaran', tagSch: 'cuti sekolah',
  inLieu: 'Cuti ganti {x}', cbName: 'Cuti bersama {x}', schoolOf: 'Cuti sekolah: {x}', range: '{a} hingga {b}',
- noHol: 'Tiada cuti umum atau cuti sekolah bulan ini.',
+ noHol: 'Tiada cuti atau hari kebesaran Islam bulan ini.',
  holRange: 'Senarai cuti ada untuk Disember 2026 hingga Disember 2027 sahaja.',
  noSch: 'Cuti sekolah untuk {p} belum dimasukkan. Yang ditunjuk ialah cuti umum sahaja.',
  holNote: { my: 'Sumber: Jabatan Perdana Menteri dan Kalendar Akademik KPM 2027. Tarikh Hari Raya, Awal Ramadan dan Deepavali tertakluk kepada pengumuman rasmi. Cuti ganti dikira ikut peraturan biasa, jadi semak dengan majikan atau sekolah.',
@@ -1995,10 +2015,10 @@ Object.assign(I18N.id, {
   bn: 'Dihitung dengan Subuh 20° dan Isya 18°. Bisa berbeda beberapa menit dari jadwal resmi Brunei.' },
  official: { my: ['e-Solat JAKIM', 'https://www.e-solat.gov.my/'], id: ['Jadwal Salat Kemenag', 'https://bimasislam.kemenag.go.id/jadwalshalat'], sg: ['MUIS', 'https://www.muis.gov.sg/'], bn: ['KHEU Brunei', 'https://www.kheu.gov.bn/'] },
  checkAt: 'Cek jadwal resmi di ',
- holFor: 'Libur untuk', holH: 'Libur bulan ini', legendHol: 'Tanggal merah', legendSch: 'Libur sekolah',
+ holFor: 'Libur untuk', holH: 'Tanggal penting bulan ini', legendHol: 'Tanggal merah: hari libur', tagEv: 'hari besar Islam', qadrH: 'Malam ganjil 10 hari terakhir Ramadan · mencari Lailatulqadar', qadrSub: 'Malam ke-{n} Ramadan (ditandai pada {d}). Setiap malam dimulai setelah Magrib, sehari sebelum tanggal yang ditandai.', qadrSub1: 'Malam ke-{n} Ramadan (ditandai pada {d}). Malamnya dimulai setelah Magrib, sehari sebelum tanggal itu.', holOut: 'Hari libur dan libur sekolah bulan ini belum dimasukkan.', legendSch: 'Libur sekolah',
  tagN: 'libur nasional', tagS: 'libur daerah', tagO: 'pengganti', tagC: 'cuti bersama', tagE: 'perkiraan', tagSch: 'libur sekolah',
  inLieu: 'Libur pengganti {x}', cbName: 'Cuti bersama {x}', schoolOf: 'Libur sekolah: {x}', range: '{a} sampai {b}',
- noHol: 'Tidak ada tanggal merah atau libur sekolah bulan ini.',
+ noHol: 'Tidak ada hari libur atau hari besar Islam bulan ini.',
  holRange: 'Daftar libur tersedia untuk Desember 2026 sampai Desember 2027.',
  noSch: 'Libur sekolah untuk {p} belum dimasukkan. Yang tampil hanya libur nasional dan cuti bersama.',
  holNote: { my: 'Sumber: Jabatan Perdana Menteri Malaysia dan Kalender Akademik KPM 2027. Tanggal hari raya dan Deepavali bisa berubah. Libur pengganti dihitung dengan aturan umum.',
@@ -2026,10 +2046,10 @@ Object.assign(I18N.en, {
   bn: 'Worked out with Fajr at 20° and Isha at 18°. It can differ by a few minutes from the official Brunei timetable.' },
  official: { my: ['JAKIM e-Solat', 'https://www.e-solat.gov.my/'], id: ['Kemenag prayer timetable', 'https://bimasislam.kemenag.go.id/jadwalshalat'], sg: ['MUIS', 'https://www.muis.gov.sg/'], bn: ['KHEU Brunei', 'https://www.kheu.gov.bn/'] },
  checkAt: 'Official times: ',
- holFor: 'Holidays for', holH: 'Holidays this month', legendHol: 'Public holiday', legendSch: 'School holiday',
+ holFor: 'Holidays for', holH: 'Key dates this month', legendHol: 'Red date: holiday', tagEv: 'Islamic day', qadrH: 'Odd nights of the last ten of Ramadan · seek Laylat al-Qadr', qadrSub: 'Nights {n} of Ramadan (marked on {d}). Each night starts after Maghrib on the evening before the marked date.', qadrSub1: 'Night {n} of Ramadan (marked on {d}). The night starts after Maghrib on the evening before.', holOut: 'Public and school holidays for this month are not in the calendar yet.', legendSch: 'School holiday',
  tagN: 'public holiday', tagS: 'state holiday', tagO: 'in lieu', tagC: 'collective leave', tagE: 'estimate', tagSch: 'school holiday',
  inLieu: '{x} (in lieu)', cbName: 'Collective leave: {x}', schoolOf: 'School holiday: {x}', range: '{a} to {b}',
- noHol: 'No public or school holidays this month.',
+ noHol: 'No holidays or Islamic days this month.',
  holRange: 'Holidays are listed from December 2026 to December 2027.',
  noSch: 'School holidays for {p} are not in yet. Only public holidays are shown.',
  holNote: { my: "Sources: Prime Minister's Department and the 2027 KPM academic calendar. Hari Raya, Awal Ramadan and Deepavali dates can change. In-lieu days follow the usual rule, so check with your employer or school.",
