@@ -320,6 +320,30 @@ table.snt{width:100%;border-collapse:collapse;font-size:.86rem}
 .btns[hidden]{display:none}
 .snp{margin:6px 0 0;padding-left:18px}
 .snp li{margin:3px 0}
+
+/* Qibla compass */
+.qwrap{display:grid;justify-items:center;margin:6px 0 2px}
+.qsvg{width:min(80vw,300px);height:auto;display:block}
+.qsvg .qring{fill:#fff;stroke:var(--line);stroke-width:2}
+.qsvg #qticks line{stroke:#c3cfca;stroke-width:1.2}
+.qsvg #qticks line.tl{stroke:#86998f;stroke-width:2}
+.qsvg text{font:700 16px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--muted);text-anchor:middle;dominant-baseline:central}
+.qsvg text.qn{fill:var(--warn)}
+.qsvg .qline{stroke:var(--acc);stroke-width:3;stroke-linecap:round;opacity:.5}
+.qsvg .qfwd{stroke:var(--acc);stroke-width:1.5;stroke-dasharray:3 6;opacity:.45}
+.qsvg .qptr{fill:var(--acc)}
+.qsvg .qhub{fill:var(--acc)}
+.qwrap.ok .qring{stroke:var(--ok);stroke-width:6;fill:#eef9f2}
+.qwrap.ok .qptr,.qwrap.ok .qhub{fill:var(--ok)}
+.qread{font-size:1.15rem;font-weight:700;text-align:center;margin:8px 0 0;font-variant-numeric:tabular-nums}
+.qturn{text-align:center;font-weight:600;color:var(--acc2);min-height:1.4em;margin:6px 0 0}
+.qwrap.ok ~ .qturn{color:var(--ok)}
+.qdist{text-align:center;color:var(--muted);font-size:.88rem;margin:2px 0 0}
+.qtips{margin:12px 0 0;padding-left:20px;color:var(--muted);font-size:.9rem;display:grid;gap:4px}
+.qtab{display:flex;align-items:center;gap:6px;border:1px solid #cfdad5;background:#fff;border-radius:12px;padding:6px 9px;min-height:40px;text-decoration:none;color:var(--acc2);font-size:.8rem;font-weight:700}
+.qtab svg{flex:none;width:18px;height:18px}
+.qtab b{margin-left:auto;color:var(--ink);font-variant-numeric:tabular-nums}
+#qstart[hidden]{display:none}
 </style>
 <script>window.KEEPSAFE_CONFIG={id:"takwim-hijri",name:"Takwim Hijri",url:"https://dewatagiri.github.io/field-notes/takwim-hijri/",keys:["takwim.v1"],file:"takwim-hijri",accent:"#0e6b56",tipBottom:84,
 what:{en:"your settings, saved names and dates for tahlil, your sadaqah log and your sunnah prayer diary",ms:"tetapan, nama arwah dan tarikh yang disimpan, rekod sedekah serta diari solat sunat anda",id:"pengaturan, nama almarhum dan tanggal yang disimpan, catatan sedekah, serta buku harian salat sunahmu"},
@@ -806,7 +830,41 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
    <div class="tw"><table class="sky pw"><thead><tr><th scope="col" data-t="dayCol"></th><th scope="col" data-pn="fajr"></th><th scope="col" data-pn="rise"></th><th scope="col" data-pn="dhuhr"></th><th scope="col" data-pn="asr"></th><th scope="col" data-pn="maghrib"></th><th scope="col" data-pn="isha"></th></tr></thead><tbody id="pweek"></tbody></table></div>
    <p class="note" id="pmethod"></p>
   </section>
-  <div class="btns c"><a class="btn" href="#sunat" data-t="toSunat"></a></div>
+  <div class="btns c"><a class="btn" href="#kiblat" data-t="qToQibla"></a><a class="btn" href="#sunat" data-t="toSunat"></a></div>
+ </section>
+
+ <section class="page" id="p-kiblat" hidden>
+  <div class="pbar"><a class="btn sm" href="#takwim" data-t="backCal"></a></div>
+  <section class="card" aria-labelledby="kqh">
+   <h2 id="kqh" data-t="qiblaH"></h2>
+   <div class="locbox" data-locbox="k"></div>
+   <p class="note" id="kloc"></p>
+   <div class="qwrap" id="qwrap">
+    <svg class="qsvg" viewBox="-130 -132 260 262" role="img" aria-labelledby="qread">
+     <g id="qrose">
+      <circle class="qring" r="118"/>
+      <g id="qticks"></g>
+      <text id="qn" class="qn" y="-92"></text><text id="qe" x="92"></text><text id="qs" y="92"></text><text id="qw" x="-92"></text>
+      <g id="qk">
+       <line class="qline" y1="-12" y2="-86"/>
+       <rect x="-10" y="-110" width="20" height="20" rx="2.5" fill="#26302e"/>
+       <rect x="-10" y="-105" width="20" height="3.5" fill="#d9c9a3"/>
+      </g>
+     </g>
+     <line class="qfwd" y1="-10" y2="-114"/>
+     <path class="qptr" d="M0,-118 L8,-131 L-8,-131 Z"/>
+     <circle class="qhub" r="5"/>
+    </svg>
+   </div>
+   <p class="qread" id="qread"></p>
+   <p class="qturn" id="qturn" aria-live="off"></p>
+   <p class="sr" id="qsr" role="status"></p>
+   <p class="qdist" id="qdist"></p>
+   <div class="btns c"><button type="button" class="btn primary" id="qstart" data-t="qStart" hidden></button></div>
+   <p class="note" data-t="qHow"></p>
+   <ul class="qtips" id="qtips"></ul>
+   <p class="note" data-t="qNote"></p>
+  </section>
  </section>
 
  <section class="page" id="p-sunat" hidden>
@@ -1842,7 +1900,7 @@ function locHtml(full) {
  if (full) h += `<button type="button" class="btn sm${S.useGps ? ' on' : ''}" id="gps">${esc(S.useGps ? t.gpsOff : t.gpsOn)}</button>`;
  return h;
 }
-function renderLoc() { document.querySelectorAll('[data-locbox]').forEach(b => { b.innerHTML = locHtml(b.dataset.locbox === 'p'); }); }
+function renderLoc() { document.querySelectorAll('[data-locbox]').forEach(b => { b.innerHTML = locHtml(b.dataset.locbox !== 'c'); }); }
 
 /* prayer page */
 let pday = null, pw = null;
@@ -2212,7 +2270,7 @@ function hero() {
   ${evs.length ? `<p class="ev">${evs.map(esc).join('<br>')}</p>` : ''}
   ${hs.length ? `<p class="hol">${hs.map(esc).join('<br>')}</p>` : ''}${ss.length ? `<p class="schl">${esc(fill(t.schoolOf, { x: ss[0] }))}</p>` : ''}
   <p class="mg">${esc(fill(t.afterMaghrib, { h: `${next.d} ${t.months[next.m - 1]}` }))}</p></div>
-  <div class="hr" aria-live="off"><div class="mo">${disc(ang, 38)}<small>${esc(t.phases[phaseIdx(ang)])}<br>${fill(t.lit, { n: lit })}</small></div>${ptabHtml()}</div>`;
+  <div class="hr" aria-live="off"><div class="mo">${disc(ang, 38)}<small>${esc(t.phases[phaseIdx(ang)])}<br>${fill(t.lit, { n: lit })}</small></div>${ptabHtml()}${window.qibla ? qibla.tab() : ''}</div>`;
  $('back').hidden = sel === todayDn();
  // the next big days from today
  const td = todayDn(), th = hij(td), big = [];
@@ -2344,7 +2402,7 @@ function convH() {
 function render() {
  staticText();
  $('regionhelp').textContent = T().regionHelp[S.region] + (S.region === 'sa' && !HJ.supportsUq() ? ' ' + T().unsupported : '');
- hero(); grid(); crescent(); list(); convG(); convH(); prayerPage(); sunatPage();
+ hero(); grid(); crescent(); list(); convG(); convH(); prayerPage(); sunatPage(); if (window.qibla) qibla.render();
  $('clear').textContent = clearArm ? T().clearArm : T().clear;
  $('install').hidden = standalone();
  if (window.renderPages) renderPages();
@@ -2547,12 +2605,13 @@ Object.assign(I18N.en, {
 });
 
 /* ---------- pages ---------- */
-const ROUTES = { takwim: 'p-cal', solat: 'p-solat', sunat: 'p-sunat', doa: 'p-doa', wirid: 'p-wirid', tahlil: 'p-tahlil', lagi: 'p-more' };
+const ROUTES = { takwim: 'p-cal', solat: 'p-solat', kiblat: 'p-kiblat', sunat: 'p-sunat', doa: 'p-doa', wirid: 'p-wirid', tahlil: 'p-tahlil', lagi: 'p-more' };
 function showPage(id, keepScroll) {
  document.querySelectorAll('.page').forEach(p => { p.hidden = p.id !== id; });
- const tab = id === 'p-solat' ? 'p-cal' : id;
+ const tab = id === 'p-solat' || id === 'p-kiblat' ? 'p-cal' : id;
  document.querySelectorAll('[data-tab]').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
  if (!keepScroll) window.scrollTo(0, 0);
+ if (window.qibla) qibla.page(id === 'p-kiblat');
 }
 window.showPageFor = el => { const p = el && el.closest('.page'); if (p && p.hidden) { showPage(p.id, true); history.replaceState(null, '', '#' + Object.keys(ROUTES).find(k => ROUTES[k] === p.id)); } };
 window.route = function () { const id = ROUTES[location.hash.slice(1)] || 'p-cal'; showPage(id); };
@@ -2764,6 +2823,145 @@ document.addEventListener('input', e => {
  if (id === 'iplace' || id === 'ihost') invite();
 });
 
+</script>
+<script>
+/* Qibla compass: bearing to the Kaaba from the chosen zone or GPS, and the phone compass when there is one. */
+Object.assign(I18N.ms, {
+ qiblaTab: 'Kiblat', qiblaH: 'Arah kiblat', qToQibla: 'Arah kiblat ›', qFrom: 'Dikira dari {p}.',
+ qDeg: '{d}° dari utara · {c}', qCard: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'], qLetters: ['U', 'T', 'S', 'B'],
+ qDist: 'Jarak ke Kaabah lebih kurang {km} km.', qStart: 'Mula kompas',
+ qIdle: 'Tekan "Mula kompas" untuk guna kompas telefon.', qWait: 'Menunggu bacaan kompas…',
+ qTurnL: 'Pusing ke kiri {d}°', qTurnR: 'Pusing ke kanan {d}°', qOk: 'Anda sedang menghadap kiblat',
+ qNoL: 'Kompas tidak dapat dibaca pada peranti ini. Hadap ke utara, kemudian pusing ke kiri {d}°.',
+ qNoR: 'Kompas tidak dapat dibaca pada peranti ini. Hadap ke utara, kemudian pusing ke kanan {d}°.',
+ qDenied: 'Kompas tidak dibenarkan. Tutup dan buka semula halaman ini, kemudian tekan "Benarkan" apabila ditanya.',
+ qHow: 'Letak telefon mendatar. Pusing badan sampai ikon Kaabah berada betul-betul di bawah penanda hijau di atas.',
+ qTips: ['Jauhkan telefon daripada besi, magnet, speaker dan sarung bermagnet.', 'Jika arah melompat-lompat, gerakkan telefon membentuk angka 8 beberapa kali.', 'Semak dengan arah kiblat masjid atau surau berdekatan.'],
+ qNote: 'Arah dikira dalam telefon anda, dari lokasi di atas ke Kaabah ikut laluan terpendek di permukaan bumi. Kompas telefon boleh tersasar beberapa darjah, jadi anggap ini sebagai panduan. Lokasi anda tidak dihantar ke mana-mana.'
+});
+Object.assign(I18N.id, {
+ qiblaTab: 'Kiblat', qiblaH: 'Arah kiblat', qToQibla: 'Arah kiblat ›', qFrom: 'Dihitung dari {p}.',
+ qDeg: '{d}° dari utara · {c}', qCard: ['utara', 'timur laut', 'timur', 'tenggara', 'selatan', 'barat daya', 'barat', 'barat laut'], qLetters: ['U', 'T', 'S', 'B'],
+ qDist: 'Jarak ke Kakbah sekitar {km} km.', qStart: 'Mulai kompas',
+ qIdle: 'Ketuk "Mulai kompas" untuk memakai kompas ponsel.', qWait: 'Menunggu bacaan kompas…',
+ qTurnL: 'Putar ke kiri {d}°', qTurnR: 'Putar ke kanan {d}°', qOk: 'Anda sudah menghadap kiblat',
+ qNoL: 'Kompas tidak bisa dibaca di perangkat ini. Hadap ke utara, lalu putar ke kiri {d}°.',
+ qNoR: 'Kompas tidak bisa dibaca di perangkat ini. Hadap ke utara, lalu putar ke kanan {d}°.',
+ qDenied: 'Akses kompas ditolak. Tutup dan buka lagi halaman ini, lalu ketuk "Izinkan" saat diminta.',
+ qHow: 'Letakkan ponsel mendatar. Putar badan sampai ikon Kakbah tepat di bawah penanda hijau di atas.',
+ qTips: ['Jauhkan ponsel dari besi, magnet, speaker, dan casing bermagnet.', 'Kalau arahnya meloncat-loncat, gerakkan ponsel membentuk angka 8 beberapa kali.', 'Cocokkan dengan arah kiblat masjid atau musala terdekat.'],
+ qNote: 'Arah dihitung di ponsel Anda, dari lokasi di atas ke Kakbah lewat jalur terpendek di permukaan bumi. Kompas ponsel bisa meleset beberapa derajat, jadi anggap ini sebagai panduan. Lokasi Anda tidak dikirim ke mana pun.'
+});
+Object.assign(I18N.en, {
+ qiblaTab: 'Qibla', qiblaH: 'Qibla direction', qToQibla: 'Qibla direction ›', qFrom: 'Worked out from {p}.',
+ qDeg: '{d}° from north · {c}', qCard: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'], qLetters: ['N', 'E', 'S', 'W'],
+ qDist: 'About {km} km to the Kaaba.', qStart: 'Start compass',
+ qIdle: 'Tap "Start compass" to use the phone compass.', qWait: 'Waiting for the compass…',
+ qTurnL: 'Turn left {d}°', qTurnR: 'Turn right {d}°', qOk: 'You are facing the Qibla',
+ qNoL: 'This device has no compass the page can read. Face north, then turn left {d}°.',
+ qNoR: 'This device has no compass the page can read. Face north, then turn right {d}°.',
+ qDenied: 'Compass access was refused. Close and reopen this page, then tap "Allow" when asked.',
+ qHow: 'Hold the phone flat. Turn until the Kaaba icon sits right under the green marker at the top.',
+ qTips: ['Keep the phone away from metal, magnets, speakers and magnetic cases.', 'If the direction jumps around, move the phone in a figure 8 a few times.', 'Check against the qibla of a nearby mosque or surau.'],
+ qNote: 'The direction is worked out on your phone, from the place above to the Kaaba along the shortest path over the earth. Phone compasses can be off by a few degrees, so treat this as a guide. Your location is not sent anywhere.'
+});
+window.qibla = (function () {
+ const KAABA = { lat: 21.422487, lon: 39.826206 }, R = Math.PI / 180;
+ const Q = { on: false, h: null, b: 0, got: false, ok: false, raf: 0, timer: 0, state: '' };
+ const diff = (a, b) => ((a - b + 540) % 360) - 180;
+ function bearing(lat, lon) {
+  const f1 = lat * R, f2 = KAABA.lat * R, dl = (KAABA.lon - lon) * R;
+  return (Math.atan2(Math.sin(dl), Math.cos(f1) * Math.tan(f2) - Math.sin(f1) * Math.cos(dl)) / R + 360) % 360;
+ }
+ function dist(lat, lon) {
+  const f1 = lat * R, f2 = KAABA.lat * R, a = Math.sin((f2 - f1) / 2) ** 2 + Math.cos(f1) * Math.cos(f2) * Math.sin((KAABA.lon - lon) * R / 2) ** 2;
+  return 2 * 6371.0088 * Math.asin(Math.sqrt(a));
+ }
+ const num = (n, d) => n.toLocaleString(T().locale, { minimumFractionDigits: d, maximumFractionDigits: d });
+ function now() { const p = place(); return { p, b: bearing(p.lat, p.lon) }; }
+ function tab() {
+  const t = T(), b = now().b;
+  return `<a class="qtab" href="#kiblat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>${esc(t.qiblaTab)}</span><b>${Math.round(b)}°</b></a>`;
+ }
+ function build() {
+  if ($('qticks').childNodes.length) return;
+  let h = '';
+  for (let a = 0; a < 360; a += 5) { const big = a % 30 === 0; h += `<line y1="-117" y2="${big ? -105 : -111}" transform="rotate(${a})"${big ? ' class="tl"' : ''}/>`; }
+  $('qticks').innerHTML = h;
+ }
+ function render() {
+  if (!$('qwrap')) return;
+  build();
+  const t = T(), { p, b } = now();
+  Q.b = b;
+  $('kloc').textContent = p.gps ? fill(t.gpsHere, { lat: p.lat.toFixed(2), lon: p.lon.toFixed(2) }) : fill(t.qFrom, { p: p.label || placeName() });
+  $('qread').textContent = fill(t.qDeg, { d: num(b, 1), c: t.qCard[Math.round(b / 45) % 8] });
+  $('qdist').textContent = fill(t.qDist, { km: Math.round(dist(p.lat, p.lon)).toLocaleString(t.locale) });
+  $('qk').setAttribute('transform', `rotate(${b.toFixed(2)})`);
+  ['qn', 'qe', 'qs', 'qw'].forEach((id, i) => { $(id).textContent = t.qLetters[i]; });
+  $('qtips').innerHTML = t.qTips.map(x => `<li>${esc(x)}</li>`).join('');
+  draw(); status();
+ }
+ const LXY = { qn: [0, -92], qe: [92, 0], qs: [0, 92], qw: [-92, 0] };
+ function draw() {
+  Q.raf = 0; const h = (Q.h || 0).toFixed(1);
+  $('qrose').setAttribute('transform', `rotate(${-h})`);
+  for (const [id, [x, y]] of Object.entries(LXY)) $(id).setAttribute('transform', `rotate(${h} ${x} ${y})`); // keep letters upright
+ }
+ function status() {
+  const t = T(); let turn, ok = false;
+  if (Q.h == null) {
+   turn = Q.state === 'none' ? (Q.b > 180 ? fill(t.qNoL, { d: num(360 - Q.b, 1) }) : fill(t.qNoR, { d: num(Q.b, 1) }))
+    : Q.state === 'denied' ? t.qDenied : Q.state === 'idle' ? t.qIdle : Q.state === 'wait' ? t.qWait : '';
+  } else {
+   const d = diff(Q.b, Q.h); ok = Math.abs(d) <= 3;
+   turn = ok ? '✓ ' + t.qOk : fill(d > 0 ? t.qTurnR : t.qTurnL, { d: Math.round(Math.abs(d)) });
+  }
+  if (ok && !Q.ok && navigator.vibrate) { try { navigator.vibrate(60); } catch (e) {} }
+  if (ok !== Q.ok) $('qsr').textContent = ok ? t.qOk : '';
+  Q.ok = ok;
+  $('qwrap').classList.toggle('ok', ok);
+  if ($('qturn').textContent !== turn) $('qturn').textContent = turn;
+  $('qstart').hidden = !(Q.state === 'idle' || Q.state === 'denied');
+ }
+ function onOri(e) {
+  let h = null;
+  if (typeof e.webkitCompassHeading === 'number' && e.webkitCompassHeading >= 0) h = e.webkitCompassHeading;
+  else if ((e.absolute || e.type === 'deviceorientationabsolute') && typeof e.alpha === 'number') h = 360 - e.alpha;
+  if (h == null || isNaN(h)) return;
+  const so = screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (+window.orientation || 0);
+  h = (h + so + 360) % 360;
+  Q.h = Q.h == null ? h : (Q.h + diff(h, Q.h) * 0.3 + 360) % 360;
+  if (!Q.got) { Q.got = true; clearTimeout(Q.timer); }
+  Q.state = 'live';
+  if (!Q.raf) Q.raf = requestAnimationFrame(() => { draw(); status(); });
+ }
+ const EVS = ['deviceorientationabsolute', 'deviceorientation'];
+ function stop() { EVS.forEach(ev => window.removeEventListener(ev, onOri)); Q.on = false; clearTimeout(Q.timer); }
+ function start(tap) {
+  if (Q.on) return;
+  const D = window.DeviceOrientationEvent;
+  if (!D) { Q.state = 'none'; status(); return; }
+  const go = () => {
+   stop(); EVS.forEach(ev => window.addEventListener(ev, onOri)); Q.on = true; Q.got = false; Q.state = 'wait'; status();
+   Q.timer = setTimeout(() => { if (!Q.got) { stop(); Q.state = 'none'; status(); } }, 4000);
+  };
+  if (typeof D.requestPermission === 'function') {
+   // Android Chrome grants this at once; iPhone needs a tap first, so without one it falls back to the button.
+   const no = () => { Q.state = tap ? 'denied' : 'idle'; status(); };
+   Q.state = 'wait'; status();
+   let r; try { r = D.requestPermission(); } catch (e) { no(); return; }
+   Promise.resolve(r).then(v => { if (v === 'granted') go(); else no(); }, no);
+  } else go();
+ }
+ function page(show) {
+  if (show) { Q.state = ''; Q.h = null; render(); start(false); }
+  else { stop(); Q.h = null; Q.ok = false; }
+ }
+ document.addEventListener('click', e => { if (e.target.closest && e.target.closest('#qstart')) start(true); });
+ document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else if (!$('p-kiblat').hidden && Q.state !== 'idle' && Q.state !== 'denied') { Q.h = null; start(false); } });
+ return { render, page, tab, bearing, dist };
+})();
 </script>
 </body>
 </html>
