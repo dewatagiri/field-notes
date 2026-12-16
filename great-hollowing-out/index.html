@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Great Hollowing Out | Field Notes</title>
+<meta name="description" content="From batik in Java to steel bars in Malaysia: what a country loses when it stops making what it buys. Seven economies, checked against the original documents.">
+<meta name="author" content="Azman Taufik">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Great Hollowing Out">
+<meta property="og:description" content="From batik in Java to steel bars in Malaysia: what a country loses when it stops making what it buys. Seven economies, checked against the original documents.">
+<meta property="og:url" content="https://dewatagiri.github.io/field-notes/great-hollowing-out/">
+<meta property="og:image" content="https://dewatagiri.github.io/field-notes/great-hollowing-out/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#13263a;--blue:#0b5cad;--red:#b42318;--green:#16794a;--amber:#b54708;--grey:#9aa7b4;--muted:#56677a;--line:#e2e7ee;--bluebg:#eef4fb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:'Source Serif 4',Georgia,serif;font-size:18px;line-height:1.65}
+body.bm .en,body.en .bm{display:none!important}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+a{color:var(--blue)}
+p{margin:0 0 16px}
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.wordmark{font-family:Inter,sans-serif;font-weight:800;font-size:13px;letter-spacing:.16em}
+.wordmark span{color:var(--blue)}
+.toggle{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.toggle button{font-family:Inter,sans-serif;font-size:13px;font-weight:700;border:0;background:#fff;color:var(--muted);padding:6px 12px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kicker{font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin:40px 0 12px}
+h1{font-family:Inter,sans-serif;font-weight:800;font-size:46px;line-height:1.08;letter-spacing:-.02em;margin:0 0 16px}
+.standfirst{font-size:20px;line-height:1.5;color:var(--muted);margin:0 0 18px}
+.byline{font-family:Inter,sans-serif;font-size:14px;color:var(--muted);padding-bottom:14px;border-bottom:4px solid var(--ink);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+.byline strong{color:var(--ink)}
+.credit{font-family:Inter,sans-serif;font-size:13px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+.li-btn{display:inline-block;font-family:Inter,sans-serif;font-size:13px;font-weight:700;color:#fff;background:var(--blue);padding:8px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0}
+.tile{border:1px solid var(--line);border-top:3px solid var(--grey);padding:12px 12px 10px;font-family:Inter,sans-serif}
+.tile.accent{border-top-color:var(--blue)}.tile.red{border-top-color:var(--red)}
+.tile b{display:block;font-size:25px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.tile.accent b{color:var(--blue)}.tile.red b{color:var(--red)}
+.tile span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted)}
+.box{border-left:6px solid var(--ink);background:#f6f8fa;padding:16px 18px 6px;margin:28px 0}
+.box .label{font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin-bottom:8px}
+.box ul,.box ol{margin:0 0 12px;padding-left:20px}
+.box li{margin-bottom:8px}
+.box.data{border-color:var(--blue);background:#f1f6fc}.box.data .label{color:var(--blue)}
+.box.trap{border-color:var(--red);background:#fcf3f2}.box.trap .label{color:var(--red)}
+.box.lesson{border-color:var(--green);background:#f0f7f2}.box.lesson .label{color:var(--green)}
+.box.watch{border-color:var(--amber);background:#fdf6ee}.box.watch .label{color:var(--amber)}
+.box.call{border:3px solid var(--blue);background:#fff;padding:18px 20px 8px}.box.call .label{color:var(--blue)}
+.box.mytake{border-color:var(--blue);background:var(--ink);color:#fff}.box.mytake .label{color:#9cc3ee}
+.box.over{border:2px dashed var(--blue);background:#fff}.box.over .label{color:var(--blue)}
+.box.method{border-color:var(--grey);background:#fff;border:1px solid var(--line);border-left:6px solid var(--grey);font-family:Inter,sans-serif;font-size:15px;line-height:1.55}
+.box.method .label{color:var(--muted)}
+h2{font-family:Inter,sans-serif;font-size:26px;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:52px 0 14px;display:flex;gap:12px;align-items:flex-start}
+h2 .num{flex:none;background:var(--blue);color:#fff;font-size:14px;font-weight:800;border-radius:6px;padding:5px 8px;margin-top:3px;line-height:1}
+h3{font-family:Inter,sans-serif;font-size:18px;font-weight:800;margin:30px 0 10px}
+.lead{font-weight:600}
+.exhibit{margin:30px 0;padding:16px 0 12px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);font-family:Inter,sans-serif}
+.ex-label{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ex-title{font-size:18px;font-weight:800;line-height:1.3;margin:4px 0 14px}
+.src{font-size:12px;line-height:1.5;color:var(--muted);margin-top:12px}
+/* bars */
+.bars{display:grid;gap:14px}
+.bar-row .bl{font-size:14px;font-weight:600;margin-bottom:4px}
+.bar-row .bl small{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.bar-line{display:flex;align-items:center;gap:10px}
+.bar{height:24px;background:#c9d1da;min-width:2px;flex:none}
+.bar.accent{background:var(--blue)}.bar.red{background:var(--red)}
+.bar-val{font-size:14px;font-weight:800;white-space:nowrap}
+.bar-val.accent{color:var(--blue)}.bar-val.red{color:var(--red)}
+.bar-val span{font-weight:600;color:var(--muted)}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:8px}
+.tl li{position:relative;padding:0 0 16px 22px;font-size:14.5px;line-height:1.5}
+.tl li:before{content:"";position:absolute;left:-9px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--grey)}
+.tl li.r:before{border-color:var(--red)}.tl li.b:before{border-color:var(--blue);background:var(--blue)}.tl li.g:before{border-color:var(--green)}.tl li.a:before{border-color:var(--amber)}
+.tl .when{display:block;font-weight:800;font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.tl .who{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+/* checklist table */
+table.chk{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+table.chk th{text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 8px 8px 0}
+table.chk td{border-bottom:1px solid var(--line);padding:9px 8px 9px 0;vertical-align:top}
+table.chk td:first-child{font-weight:600;width:34%}
+.no{color:var(--red);font-weight:700}.yes{color:var(--green);font-weight:700}
+.ck{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin:6px 0 0}
+.ck div{font-size:14px;line-height:1.45;padding:8px 10px;border:1px solid var(--line);border-left:4px solid var(--red);background:#fff}
+.ck div b{display:block;font-size:13px}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:22px 0}
+.card{border:1px solid var(--line);border-top:4px solid var(--grey);padding:12px 14px;font-size:16px;line-height:1.55}
+.card h4{font-family:Inter,sans-serif;font-size:15.5px;font-weight:800;margin:8px 0 6px}
+.card p{margin:0 0 8px}
+.card.r{border-top-color:var(--red)}.card.a{border-top-color:var(--amber)}.card.g{border-top-color:var(--green)}.card.b{border-top-color:var(--blue)}
+.tag{display:inline-block;font-family:Inter,sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;color:#fff}
+.tag.r{background:var(--red)}.tag.a{background:var(--amber)}.tag.g{background:var(--green)}.tag.b{background:var(--blue)}
+.q{background:var(--bluebg);border-left:4px solid var(--blue);padding:12px 16px;margin:10px 0;font-size:17px;line-height:1.55}
+.q .who{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.prop{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.prop .c{flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-family:Inter,sans-serif;font-weight:800;display:flex;align-items:center;justify-content:center}
+.prop h4{font-family:Inter,sans-serif;font-size:16.5px;font-weight:800;margin:4px 0 6px}
+.prop p{font-size:16.5px;margin:0 0 6px}
+.measure{font-family:Inter,sans-serif;font-size:13.5px;font-weight:700;color:var(--green)}
+table.asks{width:100%;border-collapse:collapse;font-family:Inter,sans-serif;font-size:14.5px;line-height:1.45;margin:18px 0}
+table.asks th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 8px 8px 0}
+table.asks td{border-bottom:1px solid var(--line);padding:10px 8px 10px 0;vertical-align:top}
+table.asks td:first-child{font-weight:700;width:32%}
+details{margin:40px 0 0;border-top:2px solid var(--ink);padding-top:12px;font-family:Inter,sans-serif}
+summary{cursor:pointer;font-weight:800;font-size:16px}
+details .credits{font-size:14px;line-height:1.55;margin:14px 0}
+details ul{font-size:13.5px;line-height:1.5;padding-left:18px}
+details li{margin-bottom:6px}
+details h5{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.bio{display:flex;gap:14px;align-items:center;margin:36px 0 18px;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-family:Inter,sans-serif}
+.avatar{flex:none;width:56px;height:56px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.bio p{margin:0;font-size:14.5px;line-height:1.5}
+.bottom-cta{text-align:center;margin:26px 0}
+footer{font-family:Inter,sans-serif;font-size:12.5px;line-height:1.6;color:var(--muted);padding:6px 0 48px}
+footer p{margin:0 0 10px}
+@media (max-width:640px){
+ h1{font-size:33px}.standfirst{font-size:18px}h2{font-size:22px}
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .ck{grid-template-columns:1fr}
+ table.chk td:first-child{width:38%}
+ table.asks td:first-child{width:38%}
+}
+
+.bar.green{background:var(--green)}.bar-val.green{color:var(--green)}
+.chain{display:grid;gap:0;margin:4px 0 0}
+.step{border:1px solid var(--line);border-left:5px solid var(--blue);padding:10px 14px;background:#fff}
+.step b{display:block;font-size:15px;line-height:1.35}
+.step span{display:block;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.step .pt{color:var(--red);font-weight:600;margin-top:3px}
+.step.vendor{border-left-color:var(--amber)}
+.step.hit{border-left-color:var(--ink);background:#f6f8fa}
+.step.court{border:2px solid var(--red);background:#fcf3f2;margin-top:10px}
+.step.court b{color:var(--red)}
+.arrow{text-align:center;color:var(--grey);font-size:17px;line-height:1;padding:3px 0}
+.axis{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin:6px 0 0;padding-right:22%}
+
+.box.principle{border-color:var(--green);background:#f0f7f2}.box.principle .label{color:var(--green)}
+.box.self{border-color:var(--amber);background:#fdf6ee}.box.self .label{color:var(--amber)}
+.box.self ol{margin:0 0 12px;padding-left:20px}.box.self li{margin-bottom:8px}
+.vis{display:grid;grid-template-columns:1fr 120px 1fr;gap:12px;align-items:center}
+.vis-h{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.vis-app,.vis-bank{border:1px solid var(--line);border-left:4px solid var(--grey);padding:7px 10px;margin-bottom:6px;background:#fff}
+.vis-bank{border-left-color:var(--blue)}
+.vis-app b,.vis-bank b{display:block;font-size:14px}.vis-app span,.vis-bank span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.vis-person{border:2px solid var(--ink);border-radius:50%;width:110px;height:110px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:14px;margin:auto}
+.vis-total{margin-top:10px;border:2px solid var(--red);background:#fcf3f2;padding:10px 12px;font-size:14px;line-height:1.5}
+.vis-total b{color:var(--red)}
+@media (max-width:640px){.vis{grid-template-columns:1fr}.vis-person{width:auto;height:auto;border-radius:8px;padding:8px}}
+body{overflow-wrap:anywhere}sup{font:11px Arial}sup a{text-decoration:none}.flow div{background:#eef4fb;margin:6px 0;padding:12px 16px;border-left:3px solid var(--blue);font:600 15px/1.45 Arial}.tile b{font-size:clamp(17px,4vw,23px)}.tile{min-width:0}.card p{margin-top:8px}details{font:15px/1.6 Arial}footer{margin-top:25px}@media print{.topbar,.li-btn{display:none}.exhibit,.box,.card{break-inside:avoid}}
+sup a{font-family:Inter,sans-serif;font-size:11px;font-weight:700;text-decoration:none;margin-left:1px}
+.box.related{border-color:var(--blue);background:#fff;border:1px solid var(--line);border-left:6px solid var(--blue);font-family:Inter,sans-serif;font-size:15px}
+.box.related .label{color:var(--blue)}
+.box.mytake a,.box.mytake sup a{color:#9cc3ee}
+.box.watch ul{padding-left:20px}
+details ol{font-size:13.5px;line-height:1.5;padding-left:22px}
+details ol li{margin-bottom:6px}
+.card .tag+h4,.card .tag+p{margin-top:8px}
+.ex-title{text-wrap:balance}
+h1,h2{text-wrap:balance}
+.pic{margin:26px 0}.pic img{width:100%;height:auto;display:block;border-radius:4px;border:1px solid #e3e8ee}.pic figcaption{font:14px/1.5 Inter,system-ui,sans-serif;color:#5b6b7b;padding-top:8px}.pic figcaption b{color:#13263a;font-weight:600}</style>
+</head>
+<body class=en>
+<nav class=topbar><div class=wrap><div class=wordmark>FIELD <span>NOTES</span></div><div class=toggle><button onclick="location.hash='en'" aria-pressed="true">EN</button><button onclick="location.hash='bm'" aria-pressed="false">BM</button></div></div></nav>
+<main class=wrap>
+<article class=en lang=en>
+<div class=kicker>Field Notes &nbsp;·&nbsp; Trade policy &nbsp;·&nbsp; Part II</div>
+<h1>The Great Hollowing Out</h1>
+<p class=standfirst>From batik in Java to steel bars in Malaysia: when a country stops making what it buys, what does it lose, and can it get it back? Seven economies, checked against the original documents.</p>
+<div class=byline><span><strong>Azman Taufik</strong> · 16 December 2026 · 19 min read</span><a class="li-btn" href="#share">Share on LinkedIn</a></div>
+<p class=credit>Part II of <a href="https://dewatagiri.github.io/field-notes/what-if-trump-is-right/">What if Trump is right and the economists are wrong?</a> Built on reports by the ILO, the Malaysia Competition Commission and India's Ministry of Finance, two South African studies, an IGC working paper, and reporting from Indonesia and Thailand. Full credits under Sources.</p>
+
+<div class=tiles>
+<div class="tile red"><b>1.2m tonnes</b><span>Bars and deformed bars Malaysia imported in 2015, up from 160,000 in 2012<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></span></div>
+<div class="tile red"><b>89 of 328</b><span>Lampang ceramic factories still running at end-2023, association count<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup></span></div>
+<div class="tile red"><b>About 8%</b><span>Lower South African factory employment in 2010 because of trade with China, by one estimate<sup><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">[3]</a></sup></span></div>
+<div class="tile accent"><b>15.2%</b><span>More jobs in an Ethiopian industry for each 1-point rise in Chinese import share<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup></span></div>
+</div>
+
+<div class="box method"><div class=label>How I checked</div>I went back to each original document: the ILO report, the MyCC review, India's Economic Survey, the journal abstracts and working papers, and the news reports. Where a document could not be opened, I used the authors' own summary and say so. The batik maker in section 01 is a composite and is labelled as one. Sums marked "my calculation" are mine.</div>
+
+<div class="box data"><div class=label>The short version</div><ul>
+<li>Cheap imports do the most damage when they are a <b>finished copy</b> of what local firms make. When they are an <b>input</b>, they can add jobs. In Ethiopia, a 1-point rise in Chinese import share went with <b>15.2%</b> more employment in the industry, and the gain came from inputs.<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup></li>
+<li>Malaysia has been through this. Imports of bars and deformed bars rose from <b>160,000 tonnes</b> in 2012 to <b>1.2 million</b> in 2015. Capacity use for long steel products fell to <b>37%</b>, and several local mills temporarily stopped.<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></li>
+<li>Higher up the value chain the pressure takes another shape. Chinese brands went from <b>0.08%</b> of Malaysian car registrations in 2022 to <b>7.61%</b> in 2025, and Petronas Chemicals lost <b>RM2.1 billion</b> in 2025 as global oversupply cut prices.<sup><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">[5]</a></sup><sup><a target=_blank rel=noopener href="https://focusmalaysia.my/?p=235960">[6]</a></sup></li>
+<li>In South Africa, trade with China left factory employment about <b>8% lower</b> in 2010 than it would have been. A later study found that the firms which invested in skills and technology were the ones that survived.<sup><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">[3]</a></sup><sup><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">[7]</a></sup></li>
+<li>Indonesia's imports of batik products rose from <b>US$88 million</b> in 2020 to <b>US$112 million</b> in 2021, mostly from China, selling wholesale at about <b>half</b> the local price.<sup><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">[8]</a></sup></li>
+<li>Recovery is possible. India turned a <b>US$238 million</b> toy deficit into a small surplus in eleven years, with higher duty, quality rules and testing of every import consignment.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></li>
+</ul></div>
+
+<p>What does a country lose when it stops making the things it buys?</p>
+<p>It can still buy the product. What goes is the workshop, the people who know the craft, and the suppliers around them. Those take years to rebuild, and sometimes they never come back.</p>
+<p>Ahmad Failasuf has made batik in Pekalongan, Central Java, for more than ten years. In June 2025 he told The Jakarta Post that buyers were choosing cheaper batik-like fabric as their spending weakened. At one point his sales fell by as much as half. Ayu Dyah Pasha, who chairs an association of batik lovers, said few young people want to learn the craft.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/06/17/indonesian-batik-makers-feel-pain-as-imitations-flood-the-market">[10]</a></sup></p>
+<p>Last week I argued that Trump has been closer to right than his critics on one question: what a country loses when it stops making things. This piece tests that claim outside America, in seven economies. Some of the evidence supports it. One case cuts hard against it, and I give it its own section.</p>
+
+<h2><span class=num>01</span> The arithmetic of a small workshop</h2>
+<p class=lead>A 20% price cut can wipe out 80% of what a small maker earns on each piece.</p>
+<p>Take a composite batik maker, not a real person. Each piece costs her Rp75,000 in cloth, wax, dye and labour. She sells at Rp100,000, so Rp25,000 a piece goes towards rent, equipment, loan repayments and her own income. A printed copy arrives at Rp80,000. If she matches it, she keeps Rp5,000 a piece.</p>
+<p>Now say she also sells 30% fewer pieces. On 1,000 pieces a month, her contribution falls from Rp25 million to Rp3.5 million. By my calculation that is 86% gone, before she pays a sen of rent.</p>
+<div class=exhibit><div class=ex-label>Exhibit 1 · Illustration, not data</div><div class=ex-title>Match the cheaper price and sell less, and 86% of her contribution goes</div>
+<div class=bars>
+<div class=bar-row><div class=bl>Before: Rp100,000 a piece, 1,000 pieces</div><div class=bar-line><div class=bar style="width:76%"></div><span class=bar-val>Rp25.0m</span></div></div>
+<div class=bar-row><div class=bl>After: Rp80,000 a piece, 700 pieces</div><div class=bar-line><div class="bar red" style="width:11%"></div><span class="bar-val red">Rp3.5m</span></div></div>
+</div>
+<div class=src>Monthly contribution before fixed costs. Assumed prices and costs, my calculation. Tempo reports that imported batik clothing sells wholesale at about half the price of comparable local products, a wider gap than in this example.<sup><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">[8]</a></sup></div></div>
+<p>This is the arithmetic of fixed costs, not a survey of batik makers. It shows why the end comes fast. A maker with a thin margin cannot cut her way out, and she cannot borrow for new equipment once the cash has gone.</p>
+<p>A cheaper producer deserves to win customers. The question for policy is whether the people who lose have somewhere better to go. A batik maker does not become a software engineer because a textbook assumes workers move freely between jobs.</p>
+
+<h2><span class=num>02</span> Indonesia: the statistics cannot see the copy</h2>
+<p class=lead>Indonesia's official batik import figure is small because most of the copies are not counted as batik.</p>
+<figure class=pic><img src="img/batik.jpg" alt="Hands drawing wax lines on cotton with a canting, with rolls of printed batik-pattern cloth behind" width=1200 height=675 loading=lazy><figcaption><b>AI-generated image, not a photograph.</b> Hand-drawn batik means days of wax work with a canting. Cloth printed with a batik pattern comes off a roll and wholesales at about half the price.</figcaption></figure>
+<p>Tempo, citing the Ministry of Industry and Statistics Indonesia, reported that imports of batik products rose from US$88.04 million in 2020 to US$112.14 million in 2021. Most came from China. Imported batik clothing sold wholesale at Rp40,000 to Rp50,000 a piece, about half the price of comparable local goods. Tempo also reported criticism of Trade Minister Regulation 36/2023, which eased the rules on importing batik fabric.<sup><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">[8]</a></sup></p>
+<p>In September 2024 the Ministry of Industry gave a much smaller number. Reni Yanita, its director general for small and medium industries, put batik imports from January to July 2024 at US$350,000, against exports of US$9.45 million. The sector employs nearly 200,000 people. She also drew the line that matters here: "This is not batik, but textile with a batik pattern," she said of the printed fabric that circulates widely.<sup><a target=_blank rel=noopener href="https://www.fortuneidn.com/business/bayu/kemenperin-batik-printing-impor-jadi-tantangan-bagi-ikm-batik-lokal">[11]</a></sup></p>
+<p>The two figures cover different years and, I think, different product definitions. I could not reconcile them. My reading is this: if printed imitations are recorded as ordinary textiles, the batik import line will stay small while the damage to hand-made batik grows. The statistics would show a healthy surplus over a shrinking craft.</p>
+<p>The pressure goes wider than batik. A union confederation counted at least 12 textile factories closed in Indonesia between January and July 2024, with more than 12,000 jobs lost. I covered that case in Part I.<sup><a target=_blank rel=noopener href="https://abcnews.go.com/Business/wireStory/indonesia-searches-ways-balance-domestic-industries-surging-chinese-113007976">[12]</a></sup> Weaker household spending, which Ahmad Failasuf described, is another cause. Imports are one pressure among several.</p>
+
+<h2><span class=num>03</span> Ghana: the same cloth, two different value chains</h2>
+<p class=lead>Cheap imported cloth helps Ghana's tailors and hurts Ghana's mills. Both are true at once.</p>
+<figure class=pic><img src="img/ghana.jpg" alt="A market stall stacked with wax-print cloth, with a treadle sewing machine in front" width=1200 height=675 loading=lazy><figcaption><b>AI-generated image, not a photograph.</b> In a Ghanaian market the same wax-print cloth is stock for traders and raw material for tailors.</figcaption></figure>
+<p>The ILO's December 2023 study of Ghana's textile and clothing sector estimates that at least 60 million yards of cheaper Chinese-made African wax print are sold across the country, retailing about 40% below the leading local brands. The report says these imitations are smuggled in across the border with Togo.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></p>
+<p>The same report estimates 500,000 to 600,000 small businesses that tailor garments to order. For them, cheaper cloth is cheaper material. Ghana's own mills also depend on China: the grey baft they print on is mostly imported from China, 75% to 90% depending on the weave.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></p>
+<div class=exhibit><div class=ex-label>Exhibit 2 · Illustration, not data</div><div class=ex-title>Two routes to the same customer</div>
+<div class=chain>
+<div class=step><b>Imported unfinished cloth (grey baft)</b><span>Mostly from China</span></div><div class=arrow>↓</div>
+<div class="step hit"><b>Ghanaian printing mills</b><span>Local value added, local mill jobs</span></div><div class=arrow>↓</div>
+<div class=step><b>Tailors and customers</b><span>500,000 to 600,000 tailoring businesses</span></div>
+</div>
+<div class=chain style="margin-top:18px">
+<div class="step court"><b>Imported finished wax print, often smuggled</b><span>Around 40% cheaper at retail</span></div><div class=arrow>↓</div>
+<div class=step><b>Tailors and customers</b><span>The mill is skipped</span></div>
+</div>
+<div class=src>Based on ILO (2023), pp. 8, 25, 27.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></div></div>
+<p>So a ban on Chinese textiles would hurt the mills it was meant to save, because they need Chinese cloth to work. Ghana's fight is between positions in one value chain: the raw input, the finished copy, and the smuggled copy that pays no duty. The ILO report also names other costs. Fuel oil for the mills' boilers rose by more than 300%.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></p>
+
+<h2><span class=num>04</span> South Africa: counting what was lost</h2>
+<p class=lead>This is the strongest evidence in the piece: two research teams, two periods, two methods, and the same direction.</p>
+<p>Lawrence Edwards and Rhys Jenkins studied 44 South African manufacturing industries from 1992 to 2010. They estimate that import competition from China left manufacturing output about 5% lower in 2010 than it would otherwise have been, and manufacturing employment about 8% lower. The job loss was bigger than the output loss because the damage fell on labour-intensive industries.<sup><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">[3]</a></sup></p>
+<p>In a policy brief on 2001 to 2010, the same authors put the jobs lost to displaced output at just under 78,000, and up to 33,000 more through productivity gains that Chinese competition forced on local firms.<sup><a target=_blank rel=noopener href="https://commerce.uct.ac.za/media/207082">[14]</a></sup> These are modelled estimates. They are not a list of workers laid off by named factories.</p>
+<div class=exhibit><div class=ex-label>Exhibit 3</div><div class=ex-title>Most of the estimated loss came from output that Chinese imports replaced</div>
+<div class=bars>
+<div class=bar-row><div class=bl>Jobs lost to displaced output</div><div class=bar-line><div class="bar red" style="width:70%"></div><span class="bar-val red">~78,000</span></div></div>
+<div class=bar-row><div class=bl>Jobs lost through forced productivity gains <small>upper estimate</small></div><div class=bar-line><div class=bar style="width:30%"></div><span class=bar-val>up to 33,000</span></div></div>
+</div>
+<div class=src>South African manufacturing, 2001 to 2010. Source: Edwards &amp; Jenkins, DPRU Policy Brief 14/40, December 2014, pp. 6-7.<sup><a target=_blank rel=noopener href="https://commerce.uct.ac.za/media/207082">[14]</a></sup></div></div>
+<p>Sofia Torreggiani and Antonio Andreoni then used firm-level tax data for 2010 to 2017. More exposure to Chinese imports, including through a firm's local suppliers and customers, slowed sales and job growth and raised the chance of closure. The firms that survived and grew were the ones that invested in skills, production technology and better processes.<sup><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">[7]</a></sup></p>
+<p>The same research also shows the gain. Edwards and Jenkins found that Chinese imports helped hold down producer price inflation in South Africa.<sup><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">[15]</a></sup> Cheaper goods and lost jobs land on different households. A national average can improve while a factory town declines.</p>
+
+<h2><span class=num>05</span> Thailand: the rooster bowls of Lampang</h2>
+<p class=lead>Lampang's pottery association reports that most of its factories have stopped. The cause is harder to pin down.</p>
+<figure class=pic><img src="img/lampang.jpg" alt="Racks of hand-painted rooster bowls in a quiet ceramics workshop with an idle wheel and kiln" width=1200 height=675 loading=lazy><figcaption><b>AI-generated image, not a photograph.</b> A Lampang rooster bowl costs about 20 baht to make. Similar bowls sell online for 5 baht with free delivery.</figcaption></figure>
+<p>The rooster bowl is a registered geographical indication of Lampang, made from local clay. In August 2024, Preecha Srimala, president of the Lampang Pottery Association, told Khaosod English: "Before COVID, we had 328 ceramic factories." A survey at the end of 2023 found only 89 association members still operating. A bowl costs about 20 baht to make. Similar Chinese bowls were being sold online for 5 baht with free delivery.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup></p>
+<div class=exhibit><div class=ex-label>Exhibit 4</div><div class=ex-title>Seven in ten of Lampang's ceramic factories had stopped by end-2023</div>
+<div class=bars>
+<div class=bar-row><div class=bl>Before COVID-19</div><div class=bar-line><div class=bar style="width:78%"></div><span class=bar-val>328</span></div></div>
+<div class=bar-row><div class=bl>Operating at end-2023 <small>association members</small></div><div class=bar-line><div class="bar red" style="width:21%"></div><span class="bar-val red">89</span></div></div>
+</div>
+<div class=src>Lampang Pottery Association, as reported by Khaosod English, 13 August 2024. A 73% fall, my calculation. The two counts may not cover the same firms, and the pandemic hit in between.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup></div></div>
+<p>The timing needs care. The closures span the pandemic, and the survey came before the latest wave of cheap online imports. The figures show serious distress. They cannot show that Chinese imports caused all of it. What they do show is a craft losing the firms where apprentices learn. A skill that survives only in a museum has left the economy.</p>
+
+<h2><span class=num>06</span> Malaysia: when the steel mills went quiet</h2>
+<p class=lead>Malaysia's own competition regulator recorded the episode, and it happened ten years ago.</p>
+<figure class=pic><img src="img/steel.jpg" alt="Bundles of steel reinforcing bar on a port quay, with a cargo ship, a crane and a distant mill" width=1200 height=675 loading=lazy><figcaption><b>AI-generated image, not a photograph.</b> Imported steel bar lands at the port while a local mill stands idle, the pattern MyCC recorded for 2012 to 2015.</figcaption></figure>
+<p>In its 2017 market review, the Malaysia Competition Commission (MyCC) found that imports of bars and deformed bars, the steel used in reinforced concrete, rose from 160,000 tonnes in 2012 to 1.2 million tonnes in 2015. "When China started exporting aggressively in 2012," the review says, "several local steel manufacturers were forced to temporarily cease their operations." Capacity use for long products fell to 37% in 2015. MyCC also notes that some of these imports were "claimed to be sold" below market prices, which is a claim, not a finding of dumping.<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></p>
+<div class=exhibit><div class=ex-label>Exhibit 5</div><div class=ex-title>Imports of reinforcing bar rose 7.5 times in three years</div>
+<div class=bars>
+<div class=bar-row><div class=bl>2012</div><div class=bar-line><div class=bar style="width:10%"></div><span class=bar-val>160,000 tonnes</span></div></div>
+<div class=bar-row><div class=bl>2015</div><div class=bar-line><div class="bar red" style="width:74%"></div><span class="bar-val red">1.2m tonnes</span></div></div>
+</div>
+<div class=src>Malaysia, bars and deformed bars, imports from all countries, not China alone. Source: MyCC (2017), pp. 64-65.<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></div></div>
+<p>Steel is not batik. A mill carries heavy fixed costs, engineers, maintenance contracts and large power bills, and these do not stop when orders do. The damage spreads to transport firms and contractors. Cheaper steel also helped Malaysian builders and fabricators. A fair account weighs both.</p>
+<p>The evidence supports serious harm to part of the industry, not its destruction. Malaysia is now testing the same question on coated flat steel. Since 7 November 2026, imports from China, Taiwan and Vietnam carry provisional anti-dumping duties of 4.41% to 35.06%. MITI's final decision is due by 6 March 2027.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></p>
+
+<h2><span class=num>07</span> Malaysia's higher-value industries: the same pressure, a different shape</h2>
+<p class=lead>Further up the value chain, Chinese capacity rarely arrives as a cheap copy on a shop shelf. It arrives as a world price, a rival brand, or a factory that moves when a tariff moves.</p>
+<figure class=pic><img src="img/gloves.jpg" alt="A nitrile glove dipping line, half running and half idle" width=1200 height=675 loading=lazy><figcaption><b>AI-generated image, not a photograph.</b> A nitrile glove line. Chinese makers are now building lines like this inside ASEAN, aimed at the US market.</figcaption></figure>
+<p><b>Rubber gloves.</b> Malaysia led this industry for decades. TA Research puts its global share at 63% in 2019 and about 35% in 2025, while China's rose from about 11% to 34%. CGS International counts differently and puts Malaysia at 50% in FY25, so the size of the loss depends on the method.<sup><a target=_blank rel=noopener href="https://www.theborneopost.com/2026/01/20/threats-still-linger-for-rubber-glovemakers/">[17]</a></sup><sup><a target=_blank rel=noopener href="https://www.businesstoday.com.my/2026/08/16/malaysia-regains-top-spot-in-rubber-glove-as-chinese-exports-fall/">[18]</a></sup> What held Malaysia's place in America was a US decision, not a Malaysian one. Washington's tariff on Chinese medical gloves went to 50% in January 2025, with 100% scheduled for January 2026, and China's share of US imports fell from 32% in 2024 to 6% in the first half of 2025.<sup><a target=_blank rel=noopener href="https://www.theborneopost.com/2026/01/20/threats-still-linger-for-rubber-glovemakers/">[17]</a></sup> Outside the US, Malaysian exports shrank. Chinese makers are now building inside ASEAN. One plant in Indonesia is designed for up to 40 billion gloves a year, aimed at the US market.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/01/22/glovemakers-shift-focus-as-china-floods-markets">[19]</a></sup></p>
+<p><b>Solar panels.</b> Here the value added in Malaysia was largely Chinese-owned factories that came to export to America. In April 2025 the US Commerce Department set duties on Malaysian solar cells and modules ranging from under 15% to 250%, depending on the company, and the US International Trade Commission confirmed injury on 20 May 2025.<sup><a target=_blank rel=noopener href="https://www.eco-business.com/ms/news/new-record-high-us-solar-tariffs-leave-uneven-impact-across-southeast-asias-solar-industry/">[20]</a></sup><sup><a target=_blank rel=noopener href="https://www.usitc.gov/press_room/news_release/2025/er0520_66998.htm">[21]</a></sup> The president of the Malaysian Photovoltaic Industry Association said earlier rounds of tariffs had "already killed off solar manufacturing in Malaysia", with more than 5,000 jobs at risk.<sup><a target=_blank rel=noopener href="https://www.eco-business.com/ms/news/new-record-high-us-solar-tariffs-leave-uneven-impact-across-southeast-asias-solar-industry/">[20]</a></sup> The factories followed the tariff. The skills stayed with the workers, and the ownership went home.</p>
+<p><b>Petrochemicals.</b> Nothing floods the market here. Chinese capacity sets the world price instead. Petronas Chemicals reported a loss of RM2.1 billion for 2025, after a profit of RM1.1 billion in 2024, and gave global oversupply as one reason.<sup><a target=_blank rel=noopener href="https://focusmalaysia.my/?p=235960">[6]</a></sup> BIMB Research noted in December 2025 that its naphtha-based units had been mothballed while its gas-based plants stayed profitable.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/12/18/petrochemical-industry-faces-historic-downturn">[22]</a></sup> HSBC expects five more Chinese crackers in the second half of 2026 and said in November that overcapacity "will get worse in 2027".<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/30/after-the-war-a-slump">[23]</a></sup> Cheap gas is the advantage that is still holding.</p>
+<p><b>Cars.</b> Chinese brands made up 0.08% of Malaysian registrations in 2022 and 7.61% in 2025, or 66,198 vehicles. BYD alone sold 14,407 and ranked sixth.<sup><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">[5]</a></sup> National makers still sell most of the cars on Malaysian roads. The trend is clear, though, and it is moving fast.</p>
+<div class=exhibit><div class=ex-label>Exhibit 6</div><div class=ex-title>Chinese car brands went from almost nothing to 9% of the market in four years</div>
+<div class=bars>
+<div class=bar-row><div class=bl>2022</div><div class=bar-line><div class=bar style="width:1%"></div><span class=bar-val>0.08%</span></div></div>
+<div class=bar-row><div class=bl>2023</div><div class=bar-line><div class=bar style="width:11%"></div><span class=bar-val>1.27%</span></div></div>
+<div class=bar-row><div class=bl>2024</div><div class=bar-line><div class=bar style="width:33%"></div><span class=bar-val>4.01%</span></div></div>
+<div class=bar-row><div class=bl>2025</div><div class=bar-line><div class=bar style="width:63%"></div><span class=bar-val>7.61%</span></div></div>
+<div class=bar-row><div class=bl>Jan-May 2026</div><div class=bar-line><div class="bar red" style="width:74%"></div><span class="bar-val red">8.92%</span></div></div>
+</div>
+<div class=src>Share of new vehicle registrations in Malaysia held by Chinese brands. Source: JPJ data compiled by paultan.org (13 Jun 2026).<sup><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">[5]</a></sup></div></div>
+<p>Two lessons carry over from the workshop. The firms that hold have an advantage a newcomer cannot buy quickly: cheap gas, scale, or a brand people trust. And a foreign tariff can protect a market for a while, but it can also take one away. Malaysia decided neither the glove tariff nor the solar duties. I have left out electronics and chips. Chinese capacity in older chip types is a real question for Penang, but it needs its own piece and its own data.</p>
+
+<h2><span class=num>08</span> India: protection does not have to mean a permanent crutch</h2>
+<p class=lead>India's toy trade went from a deficit to a surplus in eleven years. The government credits several measures, not one tariff.</p>
+<p>India's Economic Survey 2023-24 shows toy exports rising from US$62 million in FY2013 to US$314 million in FY2024, while imports fell from US$300 million to US$209 million.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></p>
+<div class=exhibit><div class=ex-label>Exhibit 7</div><div class=ex-title>India's toy deficit turned into a surplus</div>
+<table class=asks><thead><tr><th>US$ million</th><th>FY2013</th><th>FY2024</th></tr></thead><tbody>
+<tr><td>Exports</td><td>62</td><td>314</td></tr>
+<tr><td>Imports</td><td>300</td><td>209</td></tr>
+<tr><td>Balance</td><td>-238</td><td>+106</td></tr>
+</tbody></table>
+<div class=src>Toys, HS 9503 to 9505. Source: Economic Survey 2023-24, Chart IV.7. Subtracting the rounded figures gives +105; the Survey shows +106.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></div></div>
+<p>The Survey lists what the government did: a national action plan for toys, a higher basic customs duty, sample testing of every import consignment, a quality control order, support for toy clusters, and duty-free access to the UAE and Australia.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup> Any one of these could have mattered. Nobody has separated the tariff's share from the rest.</p>
+<p>This takes me back to Proton, which I discussed in Part I. The test of protection is whether it buys a path to competing without it. An industry that exports after support has a stronger case than one that survives only behind a wall.</p>
+
+<h2><span class=num>09</span> Ethiopia: the evidence that cuts the other way</h2>
+<p class=lead>In Ethiopia, Chinese imports went with more factory jobs, not fewer.</p>
+<p>Marina Mavungu Ngoma, now an economist at the World Bank, studied 22 Ethiopian manufacturing industries from 2002 to 2017. She found that a 1 percentage point rise in Chinese import penetration went with a 15.2% rise in industry employment. The gains came from imported inputs. Imports of finished goods showed no detectable effect on jobs. Larger firms and labour-intensive industries gained most.<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup><sup><a target=_blank rel=noopener href="https://www.theigc.org/publications/chinese-imports-and-industrialisation-africa-evidence-ethiopia">[24]</a></sup></p>
+<div class=exhibit><div class=ex-label>Exhibit 8 · Illustration, not data</div><div class=ex-title>What the import is decides which way the jobs go</div>
+<div class=chain>
+<div class="step court"><b>Finished substitute</b><span>Competes with what local firms make. Risk: displacement</span></div>
+</div>
+<div class=chain style="margin-top:10px">
+<div class="step" style="border-left-color:var(--green)"><b>Productive input</b><span>Cuts local firms' costs. Chance: expansion</span></div>
+</div>
+<div class=src>My framing of the evidence in sections 03, 04 and 09. Outcomes in each case are an empirical question.</div></div>
+<p>Leaving this case out would be dishonest. A country that imports cheap machinery and components can become more productive. A country that imports the finished goods may lose the chance to make them. The same exporter can be a partner in one supply chain and a fierce competitor in the next.</p>
+
+<h2><span class=num>10</span> Each side's best case</h2>
+<p>Before I give my view, here is the strongest case from each side, in their own terms.</p>
+<div class=cards>
+<div class="card b"><span class="tag b">Beijing</span><p>China's surplus reflects comparative advantage and world demand. In Paris on 6 May 2024, Xi Jinping said that from the perspective of comparative advantage or global demand, "there is no such thing as 'China's overcapacity problem.'"<sup><a target=_blank rel=noopener href="https://www.chinadaily.com.cn/a/202405/07/WS66392bc6a31082fc043c586d.html">[25]</a></sup></p></div>
+<div class="card g"><span class="tag g">Buyers and downstream firms</span><p>Cheaper cloth and steel are cheaper inputs. Ghana has 500,000 to 600,000 tailoring businesses, and South Africa's producer prices rose more slowly because of Chinese imports.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup><sup><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">[15]</a></sup></p></div>
+<div class="card r"><span class="tag r">Local makers</span><p>The copies undercut a craft that cannot be rebuilt quickly. Indonesia's Ministry of Industry calls printed imports textile with a batik pattern, not batik. Lampang's association counts 89 factories left of 328.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup><sup><a target=_blank rel=noopener href="https://www.fortuneidn.com/business/bayu/kemenperin-batik-printing-impor-jadi-tantangan-bagi-ikm-batik-lokal">[11]</a></sup></p></div>
+<div class="card a"><span class="tag a">Researchers on adjustment</span><p>Shielding weak firms is the wrong lesson. In South Africa the firms that invested in skills and technology survived Chinese competition.<sup><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">[7]</a></sup></p></div>
+</div>
+
+<h2><span class=num>11</span> What a country loses: my hypothesis</h2>
+<p class=lead>Lasting import competition can destroy productive capability that would be worth having later, under three conditions.</p>
+<p>The conditions are: local firms face a large and lasting cost gap, workers cannot move into jobs that are as productive, and rebuilding the supplier network would cost more than anyone would invest. Overcapacity abroad can speed this up. It is not the same thing as efficiency or low prices.</p>
+<div class=exhibit><div class=ex-label>Exhibit 9 · Illustration, not data</div><div class=ex-title>How a lost capability feeds on itself</div>
+<div class=chain>
+<div class=step><b>Margins shrink</b></div><div class=arrow>↓</div>
+<div class=step><b>Investment is put off</b></div><div class=arrow>↓</div>
+<div class="step hit"><b>Firms close</b></div><div class=arrow>↓</div>
+<div class=step><b>Skilled workers and suppliers scatter</b></div><div class=arrow>↓</div>
+<div class="step court"><b>Starting again costs more than it is worth</b></div>
+</div>
+<div class=src>My hypothesis. Whether this loop lasts has to be tested, not assumed.</div></div>
+<p>The missing measure is how hard a capability is to get back. Losing a shop is different from losing a specialist toolmaker, and losing one toolmaker is different from losing a whole cluster of toolmakers, engineers and their customers. Any economy can buy a product cheaply for years and find, in a supply shock, that the capacity it gave up had a value nobody had priced.</p>
+<p>The gains and losses also fall on different people. Consumers save. Importers and online platforms earn on each sale. Workers and owners of the displaced firms carry the cost of adjusting. The savings are real. The question is whether they are large and lasting enough, and shared widely enough, to make the change bearable.</p>
+
+<h2><span class=num>12</span> What Malaysia should do</h2>
+<p class=lead>Malaysia already has the tools. It needs to use them product by product, with a sunset on each one.</p>
+<div class=cards>
+<div class="card b"><span class="tag b">Decides</span><p>MITI, through anti-dumping and safeguard investigations. Its final decision on coated flat steel is due by 6 March 2027.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></p></div>
+<div class="card g"><span class="tag g">Gains</span><p>Buyers of cheap inputs and goods, importers and the online platforms that carry them.</p></div>
+<div class="card r"><span class="tag r">Pays</span><p>Workers and owners in exposed clusters: mills, workshops and craft makers.</p></div>
+<div class="card a"><span class="tag a">Watches</span><p>Washington. USTR proposes an 18% rate on Malaysia; comments close on 5 January 2027.<sup><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">[26]</a></sup></p></div>
+</div>
+<h3>Where it stands</h3>
+<ul class=tl>
+<li class=b><span class=when>7 November 2026</span>Provisional anti-dumping duties of 4.41% to 35.06% on coated flat steel from China, Taiwan and Vietnam.<span class=who>MITI<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></span></li>
+<li class=a><span class=when>5 January 2027</span>Last day for comments on the US excess-capacity tariffs.<span class=who>USTR<sup><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">[26]</a></sup></span></li>
+<li><span class=when>25 January 2027</span>US public hearings begin.<span class=who>USTR<sup><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">[26]</a></sup></span></li>
+<li><span class=when>By 6 March 2027</span>Final anti-dumping determination on coated flat steel.<span class=who>MITI<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></span></li>
+</ul>
+<h3>Five steps, in my proposal</h3>
+<div class=prop><div class=c>1</div><div><h4>Measure exposure product by product</h4><p>Track imports next to local output, jobs, firm closures and input costs for each product line, not by broad sector.</p><span class=measure>Measure: a yearly public list of the product lines where imports rose and local output fell together.</span></div></div>
+<div class=prop><div class=c>2</div><div><h4>Separate unfair pricing from real efficiency</h4><p>Dumping has a legal meaning. A low price alone does not prove it. Subsidised overcapacity and a genuinely cheaper factory call for different answers.</p><span class=measure>Measure: every decision published with its reasoning and evidence.</span></div></div>
+<div class=prop><div class=c>3</div><div><h4>Use time-limited remedies</h4><p>Where the legal tests for injury and cause are met, apply duties with an end date and a review.</p><span class=measure>Measure: no duty without a sunset date.</span></div></div>
+<div class=prop><div class=c>4</div><div><h4>Tie help to upgrading</h4><p>Link support to productivity, training, investment and export targets, the pattern that separated survivors in South Africa.</p><span class=measure>Measure: the share of assisted firms that export or raise output per worker within three years.</span></div></div>
+<div class=prop><div class=c>5</div><div><h4>Enforce the same rules online</h4><p>Origin, intellectual property and safety rules should apply equally to goods sold through platforms and through shops.</p><span class=measure>Measure: platform takedowns and seizures reported each quarter.</span></div></div>
+
+<h3>Questions that need answers</h3>
+<div class=q><span class=who>To MITI</span>Which product lines, beyond steel, show imports rising while local output falls? <br><small>Follow-up: will the list be public, so small firms know they can petition?</small></div>
+<div class=q><span class=who>To DOSM</span>Can import data separate printed imitations from hand-made craft goods? <br><small>Follow-up: if not, how would we know a craft is shrinking?</small></div>
+<div class=q><span class=who>To MyIPO</span>Which Malaysian crafts carry geographical indication protection, and does it stop printed copies sold online? <br><small>Follow-up: who enforces it on platforms?</small></div>
+<div class=q><span class=who>To SME Corp</span>How many PMKS compete directly with imported finished goods? <br><small>Follow-up: will the next PMKS survey ask?</small></div>
+<div class=q><span class=who>To MIDA</span>Which capabilities would be hardest to rebuild if they closed? <br><small>Follow-up: is that list used when incentives are approved?</small></div>
+<div class=q><span class=who>To KPDN</span>Do imported goods sold online meet the same safety and labelling rules as goods in shops? <br><small>Follow-up: how many listings were removed this year?</small></div>
+
+<div class="box call"><div class=label>My request to MITI</div><p>With the final steel decision due by 6 March 2027, publish the cost to downstream users alongside the duty. By 30 June 2027, publish the first product-level exposure list. These dates are my proposal.</p></div>
+<table class=asks><thead><tr><th>Who</th><th>What I'm asking</th></tr></thead><tbody>
+<tr><td>Industry associations</td><td>Pool data so small members can join a petition.</td></tr>
+<tr><td>Banks and development lenders</td><td>Fund upgrading in exposed firms, not only working capital.</td></tr>
+<tr><td>Online platforms</td><td>Show country of origin on every craft and textile listing.</td></tr>
+<tr><td>Buyers</td><td>Ask whether "batik" or "songket" is hand-made or printed before you pay.</td></tr>
+</tbody></table>
+
+<div class="box watch"><div class=label>The case against my view</div><ul>
+<li><b>Buyers gain.</b> Cheaper cloth and steel lower costs for tailors, builders and households. South Africa's producer prices rose more slowly because of Chinese imports.<sup><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">[15]</a></sup></li>
+<li><b>Inputs create jobs.</b> In Ethiopia the import effect on jobs was positive, driven by inputs.<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup></li>
+<li><b>Other causes.</b> Lampang's closures span the pandemic. Ghana's mills face fuel costs up more than 300%. Indonesian buyers have less to spend.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup><sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/06/17/indonesian-batik-makers-feel-pain-as-imitations-flood-the-market">[10]</a></sup><sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></li>
+<li><b>Causation is thin.</b> Only the South African studies estimate cause and effect. The Thai, Ghanaian and Indonesian cases are documented distress, not proof.</li>
+<li><b>Protection can trap.</b> Duties can keep weak firms alive at buyers' expense, and India's turnaround came from many measures at once.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></li>
+</ul></div>
+<p><b>My test.</b> I will count it against my view if MITI's final decision on 6 March 2027 finds no injury to local producers, or if Malaysian output and jobs in the product lines most exposed to imports hold up while imports rise, as Ethiopia's did. Either result would mean the hollowing-out risk is smaller here than I think.</p>
+
+<div class="box self"><div class=label>Check yourself</div><ol>
+<li>Is the import you compete with a finished copy of your product, or an input you could use?</li>
+<li>If your price fell 20%, how much of your margin per piece would be left?</li>
+<li>Which of your skills would be hard for a newcomer to learn in two years?</li>
+<li>Who are your three most important suppliers, and are they also under pressure?</li>
+<li>Do you have evidence of injury: lost orders, prices, staff cuts, with dates?</li>
+</ol></div>
+
+<div class="box mytake"><div class=label>My take</div><p>The evidence does not show that China is destroying the world's industry. Ethiopia alone is enough to rule that out. It does show that a sustained flood of finished copies can close firms, scatter skills and leave a country unable to restart, and that South Africa and Malaysia's own steel mills have been through it.</p><p>A country does not become poorer because it imports. It becomes exposed when it loses the ability to make things without finding a better way to earn. Malaysia should measure that risk product by product, protect only where the evidence and the law support it, and put an end date on every duty.</p></div>
+
+<div class="box over"><div class=label>Over to you</div><p>When a nation loses the ability to make what it buys, what exactly has it saved?</p></div>
+
+<details><summary>Sources and credits · 26</summary><p class=credits>Research by Lawrence Edwards, Rhys Jenkins, Sofia Torreggiani, Antonio Andreoni and Marina Mavungu Ngoma. Sector analysis by the ILO (Ghana). Market review by the Malaysia Competition Commission. Data from India's Economic Survey. Reporting by Tempo, Fortune Indonesia, The Jakarta Post, Khaosod English, the Associated Press, Xinhua and Bernama. All links are public.</p><ol><li><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">Malaysia Competition Commission · 27 Dec 2017 · Market Review of Building Materials in the Construction Industry, chapter 6, pp. 45, 64-65</a></li><li><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">Khaosod English · 13 Aug 2024 · Lampang ceramics crisis</a></li><li><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">Lawrence Edwards &amp; Rhys Jenkins · Journal of Development Studies 51(4), 2015 · The impact of Chinese import penetration on the South African manufacturing sector</a></li><li><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">Marina Mavungu Ngoma · working paper dated Jan 2023 · full text</a></li><li><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">paul tan&#x27;s automotive news · 13 Jun 2026 · How Chinese car brands went from 0.08% to 7.6% of the Malaysian market in 3 years (JPJ data)</a></li><li><a target=_blank rel=noopener href="https://focusmalaysia.my/?p=235960">Focus Malaysia · 24 Feb 2026 · Petronas Chemicals slips into RM2.1 bil loss as margins crumble</a></li><li><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">Sofia Torreggiani &amp; Antonio Andreoni · Structural Change and Economic Dynamics 64, 2023 · Rising to the challenge or perish?</a></li><li><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">Tempo English · Controversy around batik import (Trade Minister Regulation 36/2023)</a></li><li><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">Ministry of Finance, India · Economic Survey 2023-24, chapter 4, Box IV.1 and Chart IV.7, pp. 111-112</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/06/17/indonesian-batik-makers-feel-pain-as-imitations-flood-the-market">The Jakarta Post via The Star · 17 Jun 2025 · Indonesian batik makers feel pain as imitations flood the market</a></li><li><a target=_blank rel=noopener href="https://www.fortuneidn.com/business/bayu/kemenperin-batik-printing-impor-jadi-tantangan-bagi-ikm-batik-lokal">Fortune Indonesia · 27 Sep 2024 · Kemenperin: imported batik printing a challenge for local batik IKM</a></li><li><a target=_blank rel=noopener href="https://abcnews.go.com/Business/wireStory/indonesia-searches-ways-balance-domestic-industries-surging-chinese-113007976">Associated Press via ABC News · 2024 · Indonesia searches for ways to balance domestic industries with surging Chinese imports</a></li><li><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">ILO · Dec 2023 · Waddington &amp; Onumah, Sector systems analysis of textiles and clothing subsector in Ghana, pp. 8, 25, 27, 37</a></li><li><a target=_blank rel=noopener href="https://commerce.uct.ac.za/media/207082">Edwards &amp; Jenkins · DPRU Policy Brief 14/40, Dec 2014 · employment decomposition, 2001 to 2010, pp. 6-7</a></li><li><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">Edwards &amp; Jenkins · SALDRU Working Paper 102, 2013 · effect on producer prices</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">Bernama via The Star · 9 Nov 2026 · Provisional anti-dumping duties on coated flat steel; final determination by 6 Mar 2027</a></li><li><a target=_blank rel=noopener href="https://www.theborneopost.com/2026/01/20/threats-still-linger-for-rubber-glovemakers/">The Borneo Post · 20 Jan 2026 · Threats still linger for rubber glovemakers (TA Research sector review)</a></li><li><a target=_blank rel=noopener href="https://www.businesstoday.com.my/2026/08/16/malaysia-regains-top-spot-in-rubber-glove-as-chinese-exports-fall/">Business Today · 16 Aug 2026 · Malaysia regains top spot in rubber gloves as Chinese exports fall (CGS International)</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/01/22/glovemakers-shift-focus-as-china-floods-markets">The Star · 22 Jan 2026 · Glovemakers shift focus as China floods markets (RHB Research)</a></li><li><a target=_blank rel=noopener href="https://www.eco-business.com/ms/news/new-record-high-us-solar-tariffs-leave-uneven-impact-across-southeast-asias-solar-industry/">Eco-Business · 23 Apr 2025 · New record-high US solar tariffs leave uneven impact across Southeast Asia&#x27;s solar industry</a></li><li><a target=_blank rel=noopener href="https://www.usitc.gov/press_room/news_release/2025/er0520_66998.htm">US International Trade Commission · 20 May 2025 · Crystalline silicon photovoltaic cells from Cambodia, Malaysia, Thailand and Vietnam</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/12/18/petrochemical-industry-faces-historic-downturn">The Star · 18 Dec 2025 · Petrochemical industry faces historic downturn (BIMB Research)</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/30/after-the-war-a-slump">The Star · 30 Nov 2026 · After the war, a slump (HSBC, AmBank Research)</a></li><li><a target=_blank rel=noopener href="https://www.theigc.org/publications/chinese-imports-and-industrialisation-africa-evidence-ethiopia">International Growth Centre · 13 Feb 2025 · Ngoma, Chinese imports and industrialisation in Africa: Evidence from Ethiopia</a></li><li><a target=_blank rel=noopener href="https://www.chinadaily.com.cn/a/202405/07/WS66392bc6a31082fc043c586d.html">Xinhua via China Daily · 7 May 2024 · Xi says there is no such thing as China&#x27;s overcapacity</a></li><li><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">Covington · Dec 2026 · USTR findings on excess capacity; comments until 5 Jan 2027, hearings from 25 Jan 2027</a></li></ol></details><div class="box related"><div class=label>Related</div><p><a href="https://dewatagiri.github.io/field-notes/what-if-trump-is-right/" target=_blank rel=noopener>Part I: What if Trump is right and the economists are wrong?</a></p><p><a href="https://dewatagiri.github.io/field-notes/tarif-lebihan-kapasiti/" target=_blank rel=noopener>18% or 28%? What the US tariff really means for Malaysia</a></p></div><div class=bio><div class=avatar>AT</div><p><strong>Azman Taufik</strong> writes about MSME financing, AI automation for small businesses, and policy and long-term strategy for Malaysia.</p></div><div class=bottom-cta><a class="li-btn" href="#share">Share on LinkedIn</a></div><footer><p>The views in this article are my own. They do not represent the views of my employer or any organisation I am, or have been, associated with. This article is not affiliated with, endorsed by or written on behalf of any institution mentioned. All figures come from publicly available sources listed above, and any errors are mine. Nothing here is financial, investment or legal advice.</p><p>Research and drafting were assisted by AI tools. All facts were checked against the sources listed. The scene images were generated with Figma AI and are not photographs.</p></footer>
+</article>
+<article class=bm lang=ms>
+<div class=kicker>Field Notes &nbsp;·&nbsp; Dasar perdagangan &nbsp;·&nbsp; Bahagian II</div>
+<h1>Apabila Bengkel Menjadi Senyap</h1>
+<p class=standfirst>Daripada batik di Jawa hingga besi bar di Malaysia: apabila sesebuah negara berhenti membuat barang yang dibelinya, apa yang hilang, dan bolehkah ia dibina semula? Tujuh ekonomi, disemak dengan dokumen asal.</p>
+<div class=byline><span><strong>Azman Taufik</strong> · 16 Disember 2026 · 18 minit bacaan</span><a class="li-btn" href="#share">Kongsi di LinkedIn</a></div>
+<p class=credit>Bahagian II daripada <a href="https://dewatagiri.github.io/field-notes/what-if-trump-is-right/#bm">Bagaimana jika Trump betul dan ahli ekonomi yang tersilap?</a> Berdasarkan laporan ILO, Suruhanjaya Persaingan Malaysia dan Kementerian Kewangan India, dua kajian dari Afrika Selatan, satu kertas kerja IGC, serta laporan berita dari Indonesia dan Thailand. Senarai penuh di bahagian Sumber.</p>
+
+<div class=tiles>
+<div class="tile red"><b>1.2 juta tan</b><span>Besi bar dan bar berulir yang diimport Malaysia pada 2015, berbanding 160,000 pada 2012<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></span></div>
+<div class="tile red"><b>89 daripada 328</b><span>Kilang seramik Lampang yang masih beroperasi pada akhir 2023, kiraan persatuan<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup></span></div>
+<div class="tile red"><b>Kira-kira 8%</b><span>Pekerjaan kilang Afrika Selatan lebih rendah pada 2010 akibat perdagangan dengan China, menurut satu anggaran<sup><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">[3]</a></sup></span></div>
+<div class="tile accent"><b>15.2%</b><span>Tambahan pekerjaan dalam industri Ethiopia bagi setiap kenaikan 1 mata syer import China<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup></span></div>
+</div>
+
+<div class="box method"><div class=label>Cara saya menyemak</div>Saya kembali kepada setiap dokumen asal: laporan ILO, kajian MyCC, Tinjauan Ekonomi India, abstrak jurnal, kertas kerja dan laporan berita. Jika sesuatu dokumen tidak dapat dibuka, saya gunakan ringkasan penulisnya sendiri dan menyatakannya. Pembuat batik dalam bahagian 01 ialah watak gabungan, bukan orang sebenar. Kiraan bertanda "kiraan saya" ialah kiraan saya sendiri.</div>
+
+<div class="box data"><div class=label>Ringkasan pantas</div><ul>
+<li>Import murah paling merosakkan apabila ia <b>tiruan siap</b> kepada barang yang dibuat firma tempatan. Apabila ia <b>bahan input</b>, ia boleh menambah pekerjaan. Di Ethiopia, kenaikan 1 mata syer import China seiring dengan <b>15.2%</b> lebih banyak pekerjaan dalam industri, dan pertambahan itu datang daripada input.<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup></li>
+<li>Malaysia pernah melaluinya. Import bar dan bar berulir naik daripada <b>160,000 tan</b> pada 2012 kepada <b>1.2 juta tan</b> pada 2015. Penggunaan kapasiti bagi produk keluli panjang jatuh ke <b>37%</b>, dan beberapa kilang tempatan berhenti operasi buat sementara.<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></li>
+<li>Lebih tinggi dalam rantaian nilai, tekanannya berbentuk lain. Jenama China naik daripada <b>0.08%</b> pendaftaran kereta di Malaysia pada 2022 kepada <b>7.61%</b> pada 2025, dan Petronas Chemicals rugi <b>RM2.1 bilion</b> pada 2025 apabila lebihan bekalan global menekan harga.<sup><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">[5]</a></sup><sup><a target=_blank rel=noopener href="https://focusmalaysia.my/?p=235960">[6]</a></sup></li>
+<li>Di Afrika Selatan, perdagangan dengan China menyebabkan pekerjaan kilang kira-kira <b>8% lebih rendah</b> pada 2010 daripada sepatutnya. Kajian kemudian mendapati firma yang melabur dalam kemahiran dan teknologi ialah firma yang bertahan.<sup><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">[3]</a></sup><sup><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">[7]</a></sup></li>
+<li>Import produk batik Indonesia naik daripada <b>US$88 juta</b> pada 2020 kepada <b>US$112 juta</b> pada 2021, kebanyakannya dari China, dan dijual secara borong pada kira-kira <b>separuh</b> harga barangan tempatan.<sup><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">[8]</a></sup></li>
+<li>Pemulihan boleh berlaku. India mengubah defisit mainan <b>US$238 juta</b> kepada lebihan kecil dalam tempoh sebelas tahun, melalui duti lebih tinggi, peraturan kualiti dan ujian ke atas setiap konsainan import.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></li>
+</ul></div>
+
+<p>Apa yang hilang apabila sesebuah negara berhenti membuat barang yang dibelinya?</p>
+<p>Barang itu masih boleh dibeli. Yang hilang ialah bengkelnya, orang yang mahir dalam kerjanya, dan pembekal di sekelilingnya. Semua itu mengambil masa bertahun-tahun untuk dibina semula, dan ada yang tidak kembali langsung.</p>
+<p>Ahmad Failasuf sudah lebih sepuluh tahun membuat batik di Pekalongan, Jawa Tengah. Pada Jun 2025 beliau memberitahu The Jakarta Post bahawa pembeli kini memilih kain bercorak batik yang lebih murah kerana kuasa beli semakin lemah. Pada satu ketika, jualannya jatuh sehingga separuh. Ayu Dyah Pasha, pengerusi sebuah persatuan peminat batik, berkata generasi muda kurang berminat mempelajari kemahiran ini.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/06/17/indonesian-batik-makers-feel-pain-as-imitations-flood-the-market">[10]</a></sup></p>
+<p>Minggu lalu saya berhujah bahawa Trump lebih hampir kepada kebenaran berbanding pengkritiknya dalam satu soalan: apa yang hilang apabila sesebuah negara berhenti membuat barang. Tulisan ini menguji hujah itu di luar Amerika, dalam tujuh ekonomi. Sebahagian bukti menyokongnya. Satu kes menentangnya dengan kuat, dan saya beri kes itu bahagiannya sendiri.</p>
+
+<h2><span class=num>01</span> Kira-kira sebuah bengkel kecil</h2>
+<p class=lead>Potongan harga 20% boleh menghapuskan 80% pendapatan seorang pengusaha kecil bagi setiap helai.</p>
+<p>Ambil contoh seorang pembuat batik gabungan, bukan orang sebenar. Kos setiap helai, termasuk kain, lilin, pewarna dan upah, ialah Rp75,000. Dia menjual pada Rp100,000, jadi Rp25,000 sehelai digunakan untuk sewa, peralatan, bayaran pinjaman dan pendapatannya sendiri. Kemudian datang kain cetak tiruan pada harga Rp80,000. Jika dia turunkan harga untuk bersaing, dia hanya tinggal Rp5,000 sehelai.</p>
+<p>Katakan jualannya juga jatuh 30%. Daripada 1,000 helai sebulan, sumbangan bulanannya merosot daripada Rp25 juta kepada Rp3.5 juta. Menurut kiraan saya, 86% sudah lenyap sebelum dia membayar sesen pun sewa.</p>
+<div class=exhibit><div class=ex-label>Ekshibit 1 · Ilustrasi, bukan data</div><div class=ex-title>Ikut harga pesaing dan jual kurang, 86% sumbangannya hilang</div>
+<div class=bars>
+<div class=bar-row><div class=bl>Sebelum: Rp100,000 sehelai, 1,000 helai</div><div class=bar-line><div class=bar style="width:76%"></div><span class=bar-val>Rp25.0j</span></div></div>
+<div class=bar-row><div class=bl>Selepas: Rp80,000 sehelai, 700 helai</div><div class=bar-line><div class="bar red" style="width:11%"></div><span class="bar-val red">Rp3.5j</span></div></div>
+</div>
+<div class=src>Sumbangan bulanan sebelum kos tetap. Harga dan kos andaian, kiraan saya. Tempo melaporkan pakaian batik import dijual secara borong pada kira-kira separuh harga produk tempatan yang setara, jurang yang lebih besar daripada contoh ini.<sup><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">[8]</a></sup></div></div>
+<p>Ini kira-kira kos tetap, bukan tinjauan terhadap pembuat batik. Ia menunjukkan mengapa pengakhirannya datang dengan cepat. Pengusaha yang untungnya tipis tidak boleh terus memotong harga, dan dia tidak boleh meminjam untuk membeli peralatan baharu apabila aliran tunainya sudah kering.</p>
+<p>Pengeluar yang lebih murah berhak memenangi pelanggan. Persoalan dasarnya ialah sama ada mereka yang kalah mempunyai tempat yang lebih baik untuk pergi. Seorang pembuat batik tidak akan menjadi jurutera perisian hanya kerana buku teks menganggap pekerja boleh berpindah kerja dengan mudah.</p>
+
+<h2><span class=num>02</span> Indonesia: statistik tidak nampak tiruannya</h2>
+<p class=lead>Angka rasmi import batik Indonesia kecil kerana kebanyakan tiruan tidak dikira sebagai batik.</p>
+<figure class=pic><img src="img/batik.jpg" alt="Tangan melukis lilin pada kain kapas dengan canting, dengan gulungan kain bercetak motif batik di belakang" width=1200 height=675 loading=lazy><figcaption><b>Imej janaan AI, bukan gambar sebenar.</b> Batik tulis memerlukan berhari-hari kerja melukis lilin dengan canting. Kain bercetak motif batik pula keluar dari gulungan dan dijual borong pada kira-kira separuh harga.</figcaption></figure>
+<p>Tempo, memetik Kementerian Perindustrian dan Badan Pusat Statistik Indonesia, melaporkan import produk batik naik daripada US$88.04 juta pada 2020 kepada US$112.14 juta pada 2021. Kebanyakannya dari China. Pakaian batik import dijual secara borong pada Rp40,000 hingga Rp50,000 sehelai, kira-kira separuh harga barangan tempatan yang setara. Tempo juga melaporkan kritikan terhadap Peraturan Menteri Perdagangan 36/2023 yang melonggarkan syarat import kain batik.<sup><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">[8]</a></sup></p>
+<p>Pada September 2024, Kementerian Perindustrian memberikan angka yang jauh lebih kecil. Reni Yanita, ketua pengarah bagi industri kecil dan sederhana, menyebut import batik bagi Januari hingga Julai 2024 hanya US$350,000, berbanding eksport US$9.45 juta. Sektor ini menggaji hampir 200,000 orang. Beliau juga membuat satu pembezaan yang penting: kain cetak yang banyak beredar itu "bukan batik, tetapi tekstil bermotif batik".<sup><a target=_blank rel=noopener href="https://www.fortuneidn.com/business/bayu/kemenperin-batik-printing-impor-jadi-tantangan-bagi-ikm-batik-lokal">[11]</a></sup></p>
+<p>Kedua-dua angka ini meliputi tahun yang berbeza dan, pada pandangan saya, takrif produk yang berbeza. Saya tidak dapat menyelaraskannya. Bacaan saya begini: jika tiruan bercetak direkodkan sebagai tekstil biasa, angka import batik akan kekal kecil sedangkan kerosakan kepada batik tulis terus membesar. Statistik akan menunjukkan lebihan dagangan yang sihat di atas kraf yang semakin mengecil.</p>
+<p>Tekanan ini lebih luas daripada batik. Sebuah konfederasi kesatuan sekerja mengira sekurang-kurangnya 12 kilang tekstil di Indonesia ditutup antara Januari dan Julai 2024, dengan lebih 12,000 pekerja kehilangan kerja. Kes itu saya bincangkan dalam Bahagian I.<sup><a target=_blank rel=noopener href="https://abcnews.go.com/Business/wireStory/indonesia-searches-ways-balance-domestic-industries-surging-chinese-113007976">[12]</a></sup> Perbelanjaan isi rumah yang lemah, seperti yang diceritakan Ahmad Failasuf, juga satu punca. Import hanyalah satu daripada beberapa tekanan.</p>
+
+<h2><span class=num>03</span> Ghana: kain yang sama, dua rantaian nilai</h2>
+<p class=lead>Kain import murah membantu tukang jahit Ghana dan menjejaskan kilang Ghana. Kedua-duanya benar pada masa yang sama.</p>
+<figure class=pic><img src="img/ghana.jpg" alt="Gerai pasar penuh kain cetak lilin, dengan mesin jahit di hadapan" width=1200 height=675 loading=lazy><figcaption><b>Imej janaan AI, bukan gambar sebenar.</b> Di pasar Ghana, kain cetak lilin yang sama ialah stok bagi peniaga dan bahan mentah bagi tukang jahit.</figcaption></figure>
+<p>Kajian ILO pada Disember 2023 tentang sektor tekstil dan pakaian Ghana menganggarkan sekurang-kurangnya 60 juta ela kain cetak lilin Afrika buatan China yang lebih murah dijual di seluruh negara, pada harga runcit kira-kira 40% lebih rendah daripada jenama tempatan utama. Laporan itu menyebut tiruan ini diseludup melalui sempadan dengan Togo.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></p>
+<p>Laporan yang sama menganggarkan 500,000 hingga 600,000 perniagaan kecil yang menjahit pakaian mengikut tempahan. Bagi mereka, kain yang lebih murah bermakna bahan yang lebih murah. Kilang Ghana sendiri juga bergantung kepada China: kain mentah (grey baft) yang mereka cetak kebanyakannya diimport dari China, antara 75% dan 90% bergantung kepada jenis tenunan.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></p>
+<div class=exhibit><div class=ex-label>Ekshibit 2 · Ilustrasi, bukan data</div><div class=ex-title>Dua laluan kepada pelanggan yang sama</div>
+<div class=chain>
+<div class=step><b>Kain mentah import (grey baft)</b><span>Kebanyakannya dari China</span></div><div class=arrow>↓</div>
+<div class="step hit"><b>Kilang cetak Ghana</b><span>Nilai tambah dan pekerjaan tempatan</span></div><div class=arrow>↓</div>
+<div class=step><b>Tukang jahit dan pelanggan</b><span>500,000 hingga 600,000 perniagaan jahitan</span></div>
+</div>
+<div class=chain style="margin-top:18px">
+<div class="step court"><b>Kain cetak lilin siap import, sering diseludup</b><span>Kira-kira 40% lebih murah di peringkat runcit</span></div><div class=arrow>↓</div>
+<div class=step><b>Tukang jahit dan pelanggan</b><span>Kilang tempatan dilangkau</span></div>
+</div>
+<div class=src>Berdasarkan ILO (2023), hlm. 8, 25, 27.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></div></div>
+<p>Maka larangan ke atas tekstil China akan menjejaskan kilang yang hendak diselamatkan, kerana kilang itu memerlukan kain China untuk beroperasi. Pertarungan Ghana berlaku di antara kedudukan dalam satu rantaian nilai: bahan mentah, tiruan siap, dan tiruan seludup yang tidak membayar duti. Laporan ILO turut menyebut kos lain. Harga minyak bahan api untuk dandang kilang naik lebih 300%.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></p>
+
+<h2><span class=num>04</span> Afrika Selatan: mengira apa yang hilang</h2>
+<p class=lead>Inilah bukti paling kukuh dalam tulisan ini: dua pasukan penyelidik, dua tempoh, dua kaedah, dan arah yang sama.</p>
+<p>Lawrence Edwards dan Rhys Jenkins mengkaji 44 industri pembuatan Afrika Selatan dari 1992 hingga 2010. Mereka menganggarkan persaingan import dari China menyebabkan keluaran pembuatan kira-kira 5% lebih rendah pada 2010 daripada sepatutnya, dan pekerjaan pembuatan kira-kira 8% lebih rendah. Kehilangan pekerjaan lebih besar daripada kehilangan keluaran kerana kesannya tertumpu pada industri yang banyak menggunakan tenaga kerja.<sup><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">[3]</a></sup></p>
+<p>Dalam taklimat dasar bagi tempoh 2001 hingga 2010, penulis yang sama menganggarkan hampir 78,000 peluang pekerjaan hilang akibat keluaran yang digantikan import, dan sehingga 33,000 lagi melalui peningkatan produktiviti yang terpaksa dilakukan firma tempatan akibat persaingan China.<sup><a target=_blank rel=noopener href="https://commerce.uct.ac.za/media/207082">[14]</a></sup> Ini anggaran model, bukan senarai pekerja yang dibuang oleh kilang tertentu.</p>
+<div class=exhibit><div class=ex-label>Ekshibit 3</div><div class=ex-title>Sebahagian besar kehilangan datang daripada keluaran yang diganti import China</div>
+<div class=bars>
+<div class=bar-row><div class=bl>Pekerjaan hilang akibat keluaran diganti</div><div class=bar-line><div class="bar red" style="width:70%"></div><span class="bar-val red">~78,000</span></div></div>
+<div class=bar-row><div class=bl>Pekerjaan hilang melalui desakan produktiviti <small>anggaran tertinggi</small></div><div class=bar-line><div class=bar style="width:30%"></div><span class=bar-val>sehingga 33,000</span></div></div>
+</div>
+<div class=src>Sektor pembuatan Afrika Selatan, 2001 hingga 2010. Sumber: Edwards &amp; Jenkins, DPRU Policy Brief 14/40, Disember 2014, hlm. 6-7.<sup><a target=_blank rel=noopener href="https://commerce.uct.ac.za/media/207082">[14]</a></sup></div></div>
+<p>Sofia Torreggiani dan Antonio Andreoni kemudian menggunakan data cukai peringkat firma bagi 2010 hingga 2017. Pendedahan yang lebih tinggi kepada import China, termasuk melalui pembekal dan pelanggan tempatan sesebuah firma, memperlahankan pertumbuhan jualan dan pekerjaan serta menaikkan risiko penutupan. Firma yang bertahan dan berkembang ialah firma yang melabur dalam kemahiran, teknologi pengeluaran dan proses yang lebih baik.<sup><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">[7]</a></sup></p>
+<p>Kajian yang sama juga menunjukkan faedahnya. Edwards dan Jenkins mendapati import China membantu menahan inflasi harga pengeluar di Afrika Selatan.<sup><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">[15]</a></sup> Barang yang lebih murah dan pekerjaan yang hilang jatuh kepada isi rumah yang berbeza. Purata nasional boleh bertambah baik sedangkan sebuah pekan kilang semakin merosot.</p>
+
+<h2><span class=num>05</span> Thailand: mangkuk ayam jantan Lampang</h2>
+<p class=lead>Persatuan tembikar Lampang melaporkan kebanyakan kilangnya sudah berhenti. Puncanya lebih sukar dipastikan.</p>
+<figure class=pic><img src="img/lampang.jpg" alt="Rak mangkuk ayam jantan lukisan tangan di bengkel seramik yang sunyi, dengan roda tembikar dan tanur terbiar" width=1200 height=675 loading=lazy><figcaption><b>Imej janaan AI, bukan gambar sebenar.</b> Kos membuat sebiji mangkuk ayam jantan Lampang kira-kira 20 baht. Mangkuk serupa dijual dalam talian pada 5 baht dengan penghantaran percuma.</figcaption></figure>
+<p>Mangkuk ayam jantan ialah produk petunjuk geografi berdaftar Lampang, diperbuat daripada tanah liat tempatan. Pada Ogos 2024, Preecha Srimala, presiden Persatuan Tembikar Lampang, memberitahu Khaosod English bahawa sebelum COVID mereka mempunyai 328 kilang seramik. Tinjauan pada akhir 2023 mendapati hanya 89 ahli persatuan yang masih beroperasi. Kos membuat sebiji mangkuk kira-kira 20 baht. Mangkuk serupa dari China dijual dalam talian pada harga 5 baht dengan penghantaran percuma.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup></p>
+<div class=exhibit><div class=ex-label>Ekshibit 4</div><div class=ex-title>Tujuh daripada sepuluh kilang seramik Lampang berhenti menjelang akhir 2023</div>
+<div class=bars>
+<div class=bar-row><div class=bl>Sebelum COVID-19</div><div class=bar-line><div class=bar style="width:78%"></div><span class=bar-val>328</span></div></div>
+<div class=bar-row><div class=bl>Beroperasi pada akhir 2023 <small>ahli persatuan</small></div><div class=bar-line><div class="bar red" style="width:21%"></div><span class="bar-val red">89</span></div></div>
+</div>
+<div class=src>Persatuan Tembikar Lampang, seperti dilaporkan Khaosod English, 13 Ogos 2024. Penurunan 73%, kiraan saya. Kedua-dua kiraan mungkin tidak meliputi firma yang sama, dan pandemik berlaku di tengah-tengahnya.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup></div></div>
+<p>Masanya perlu dibaca dengan berhati-hati. Penutupan itu merentasi tempoh pandemik, dan tinjauan dibuat sebelum gelombang terkini import murah dalam talian. Angka ini menunjukkan tekanan yang serius. Ia tidak dapat membuktikan import China menjadi punca semuanya. Yang jelas, kraf ini kehilangan firma tempat perantis belajar. Kemahiran yang tinggal hanya di muzium sudah keluar daripada ekonomi.</p>
+
+<h2><span class=num>06</span> Malaysia: apabila kilang keluli senyap</h2>
+<p class=lead>Pengawal selia persaingan kita sendiri merekodkan peristiwa ini, dan ia berlaku sepuluh tahun lalu.</p>
+<figure class=pic><img src="img/steel.jpg" alt="Berkas besi bar di dermaga pelabuhan, dengan kapal kargo, kren dan kilang di kejauhan" width=1200 height=675 loading=lazy><figcaption><b>Imej janaan AI, bukan gambar sebenar.</b> Besi bar import tiba di pelabuhan ketika kilang tempatan terbiar, corak yang direkodkan MyCC bagi 2012 hingga 2015.</figcaption></figure>
+<p>Dalam kajian pasaran 2017, Suruhanjaya Persaingan Malaysia (MyCC) mendapati import bar dan bar berulir, iaitu keluli untuk konkrit bertetulang, naik daripada 160,000 tan pada 2012 kepada 1.2 juta tan pada 2015. Menurut kajian itu, apabila China mula mengeksport secara agresif pada 2012, beberapa pengeluar keluli tempatan terpaksa menghentikan operasi buat sementara. Penggunaan kapasiti bagi produk panjang jatuh ke 37% pada 2015. MyCC juga mencatat sebahagian import ini "didakwa" dijual di bawah harga pasaran. Itu dakwaan, bukan penemuan lambakan.<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></p>
+<div class=exhibit><div class=ex-label>Ekshibit 5</div><div class=ex-title>Import besi tetulang naik 7.5 kali ganda dalam tiga tahun</div>
+<div class=bars>
+<div class=bar-row><div class=bl>2012</div><div class=bar-line><div class=bar style="width:10%"></div><span class=bar-val>160,000 tan</span></div></div>
+<div class=bar-row><div class=bl>2015</div><div class=bar-line><div class="bar red" style="width:74%"></div><span class="bar-val red">1.2 juta tan</span></div></div>
+</div>
+<div class=src>Malaysia, bar dan bar berulir, import dari semua negara, bukan China sahaja. Sumber: MyCC (2017), hlm. 64-65.<sup><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">[1]</a></sup></div></div>
+<p>Keluli bukan batik. Sebuah kilang keluli menanggung kos tetap yang besar, jurutera, kontrak penyelenggaraan dan bil elektrik yang tinggi, dan semua itu tidak berhenti apabila tempahan berhenti. Kesannya merebak kepada syarikat pengangkutan dan kontraktor. Keluli yang lebih murah juga membantu pemaju dan pembuat struktur di Malaysia. Penilaian yang adil menimbang kedua-duanya.</p>
+<p>Bukti ini menyokong kerosakan serius kepada sebahagian industri, bukan kemusnahannya. Malaysia kini sedang menguji persoalan yang sama untuk keluli rata bersalut. Sejak 7 November 2026, import dari China, Taiwan dan Vietnam dikenakan duti antilambakan sementara antara 4.41% dan 35.06%. Keputusan muktamad MITI dijangka selewat-lewatnya 6 Mac 2027.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></p>
+
+<h2><span class=num>07</span> Industri bernilai tinggi Malaysia: tekanan yang sama, bentuk yang berbeza</h2>
+<p class=lead>Semakin tinggi dalam rantaian nilai, kapasiti China jarang muncul sebagai barang tiruan murah di rak kedai. Ia muncul sebagai harga dunia, jenama pesaing, atau kilang yang berpindah apabila tarif berubah.</p>
+<figure class=pic><img src="img/gloves.jpg" alt="Barisan pencelupan sarung tangan nitril, separuh beroperasi dan separuh terbiar" width=1200 height=675 loading=lazy><figcaption><b>Imej janaan AI, bukan gambar sebenar.</b> Barisan pengeluaran sarung tangan nitril. Pengeluar China kini membina barisan seperti ini dalam ASEAN, dengan sasaran pasaran Amerika.</figcaption></figure>
+<p><b>Sarung tangan getah.</b> Malaysia mendahului industri ini selama berpuluh tahun. TA Research menganggarkan bahagian pasaran global Malaysia sebanyak 63% pada 2019 dan kira-kira 35% pada 2025, manakala bahagian China naik daripada kira-kira 11% kepada 34%. CGS International mengira dengan cara lain dan meletakkan Malaysia pada 50% bagi FY25. Jadi, besar kecilnya kehilangan bergantung pada kaedah.<sup><a target=_blank rel=noopener href="https://www.theborneopost.com/2026/01/20/threats-still-linger-for-rubber-glovemakers/">[17]</a></sup><sup><a target=_blank rel=noopener href="https://www.businesstoday.com.my/2026/08/16/malaysia-regains-top-spot-in-rubber-glove-as-chinese-exports-fall/">[18]</a></sup> Yang menyelamatkan kedudukan Malaysia di Amerika ialah keputusan Amerika, bukan keputusan Malaysia. Tarif Washington ke atas sarung tangan perubatan China naik kepada 50% pada Januari 2025 dan dijadualkan 100% pada Januari 2026. Bahagian China dalam import Amerika jatuh daripada 32% pada 2024 kepada 6% pada separuh pertama 2025.<sup><a target=_blank rel=noopener href="https://www.theborneopost.com/2026/01/20/threats-still-linger-for-rubber-glovemakers/">[17]</a></sup> Di luar Amerika, eksport Malaysia mengecil. Pengeluar China kini membina kilang dalam ASEAN. Sebuah kilang di Indonesia direka untuk sehingga 40 bilion sarung tangan setahun, dengan sasaran pasaran Amerika.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/01/22/glovemakers-shift-focus-as-china-floods-markets">[19]</a></sup></p>
+<p><b>Panel solar.</b> Nilai tambah di Malaysia dalam sektor ini kebanyakannya datang daripada kilang milik China yang datang untuk mengeksport ke Amerika. Pada April 2025, Jabatan Perdagangan Amerika mengenakan duti ke atas sel dan modul solar Malaysia antara bawah 15% hingga 250%, bergantung pada syarikat. Suruhanjaya Perdagangan Antarabangsa Amerika mengesahkan kemudaratan pada 20 Mei 2025.<sup><a target=_blank rel=noopener href="https://www.eco-business.com/ms/news/new-record-high-us-solar-tariffs-leave-uneven-impact-across-southeast-asias-solar-industry/">[20]</a></sup><sup><a target=_blank rel=noopener href="https://www.usitc.gov/press_room/news_release/2025/er0520_66998.htm">[21]</a></sup> Presiden Persatuan Industri Fotovoltan Malaysia berkata pusingan tarif terdahulu "sudah pun mematikan pembuatan solar di Malaysia", dan lebih 5,000 pekerjaan terancam.<sup><a target=_blank rel=noopener href="https://www.eco-business.com/ms/news/new-record-high-us-solar-tariffs-leave-uneven-impact-across-southeast-asias-solar-industry/">[20]</a></sup> Kilang mengikut tarif. Kemahiran kekal pada pekerja, tetapi pemilikan pulang ke negara asal.</p>
+<p><b>Petrokimia.</b> Di sini tiada lambakan barang. Sebaliknya, kapasiti China yang menentukan harga dunia. Petronas Chemicals melaporkan kerugian RM2.1 bilion bagi 2025, selepas untung RM1.1 bilion pada 2024, dan menyebut lebihan bekalan global sebagai salah satu sebab.<sup><a target=_blank rel=noopener href="https://focusmalaysia.my/?p=235960">[6]</a></sup> BIMB Research mencatatkan pada Disember 2025 bahawa unit berasaskan nafta telah dihentikan sementara, manakala loji berasaskan gas masih untung.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/12/18/petrochemical-industry-faces-historic-downturn">[22]</a></sup> HSBC menjangka lima lagi loji peretak di China mula beroperasi pada separuh kedua 2026, dan pada November berkata lebihan kapasiti "akan bertambah teruk pada 2027".<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/30/after-the-war-a-slump">[23]</a></sup> Gas yang murah ialah kelebihan yang masih bertahan.</p>
+<p><b>Kereta.</b> Jenama China hanya 0.08% daripada pendaftaran kenderaan baharu di Malaysia pada 2022, tetapi 7.61% pada 2025, iaitu 66,198 buah. BYD sahaja menjual 14,407 buah dan berada di tangga keenam.<sup><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">[5]</a></sup> Pengeluar nasional masih menguasai sebahagian besar pasaran. Namun arahnya jelas, dan ia bergerak pantas.</p>
+<div class=exhibit><div class=ex-label>Ekshibit 6</div><div class=ex-title>Jenama kereta China naik daripada hampir sifar kepada 9% pasaran dalam empat tahun</div>
+<div class=bars>
+<div class=bar-row><div class=bl>2022</div><div class=bar-line><div class=bar style="width:1%"></div><span class=bar-val>0.08%</span></div></div>
+<div class=bar-row><div class=bl>2023</div><div class=bar-line><div class=bar style="width:11%"></div><span class=bar-val>1.27%</span></div></div>
+<div class=bar-row><div class=bl>2024</div><div class=bar-line><div class=bar style="width:33%"></div><span class=bar-val>4.01%</span></div></div>
+<div class=bar-row><div class=bl>2025</div><div class=bar-line><div class=bar style="width:63%"></div><span class=bar-val>7.61%</span></div></div>
+<div class=bar-row><div class=bl>Jan-Mei 2026</div><div class=bar-line><div class="bar red" style="width:74%"></div><span class="bar-val red">8.92%</span></div></div>
+</div>
+<div class=src>Bahagian jenama China dalam pendaftaran kenderaan baharu di Malaysia. Sumber: data JPJ yang dihimpunkan oleh paultan.org (13 Jun 2026).<sup><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">[5]</a></sup></div></div>
+<p>Dua pengajaran daripada bengkel kecil tadi masih terpakai. Firma yang bertahan mempunyai kelebihan yang tidak boleh dibeli dengan cepat oleh pendatang baharu: gas murah, skala, atau jenama yang dipercayai. Tarif negara lain pula boleh melindungi pasaran untuk seketika, tetapi juga boleh merampasnya. Malaysia tidak menentukan tarif sarung tangan mahupun duti solar itu. Saya tidak menyentuh elektronik dan cip. Kapasiti China dalam cip generasi lama memang persoalan besar bagi Pulau Pinang, tetapi ia memerlukan rencana dan data tersendiri.</p>
+
+<h2><span class=num>08</span> India: perlindungan tidak semestinya tongkat selama-lamanya</h2>
+<p class=lead>Perdagangan mainan India berubah daripada defisit kepada lebihan dalam sebelas tahun. Kerajaannya memberi kredit kepada beberapa langkah, bukan satu tarif.</p>
+<p>Tinjauan Ekonomi India 2023-24 menunjukkan eksport mainan naik daripada US$62 juta pada FY2013 kepada US$314 juta pada FY2024, sementara import turun daripada US$300 juta kepada US$209 juta.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></p>
+<div class=exhibit><div class=ex-label>Ekshibit 7</div><div class=ex-title>Defisit mainan India bertukar menjadi lebihan</div>
+<table class=asks><thead><tr><th>US$ juta</th><th>FY2013</th><th>FY2024</th></tr></thead><tbody>
+<tr><td>Eksport</td><td>62</td><td>314</td></tr>
+<tr><td>Import</td><td>300</td><td>209</td></tr>
+<tr><td>Imbangan</td><td>-238</td><td>+106</td></tr>
+</tbody></table>
+<div class=src>Mainan, HS 9503 hingga 9505. Sumber: Tinjauan Ekonomi 2023-24, Carta IV.7. Penolakan angka yang dibundarkan memberi +105; Tinjauan menunjukkan +106.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></div></div>
+<p>Tinjauan itu menyenaraikan langkah kerajaan: pelan tindakan nasional untuk mainan, duti kastam asas yang lebih tinggi, ujian sampel ke atas setiap konsainan import, perintah kawalan kualiti, sokongan kepada kluster mainan, dan akses tanpa duti ke UAE dan Australia.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup> Mana-mana satu daripadanya mungkin memberi kesan. Belum ada yang mengasingkan sumbangan tarif daripada yang lain.</p>
+<p>Ini membawa saya kembali kepada Proton, yang saya bincangkan dalam Bahagian I. Ujian sebenar perlindungan ialah sama ada ia membuka jalan untuk bersaing tanpanya. Industri yang mampu mengeksport selepas dibantu mempunyai hujah yang lebih kuat daripada industri yang hanya hidup di sebalik tembok tarif.</p>
+
+<h2><span class=num>09</span> Ethiopia: bukti yang menentang arus</h2>
+<p class=lead>Di Ethiopia, import China seiring dengan lebih banyak pekerjaan kilang, bukan kurang.</p>
+<p>Marina Mavungu Ngoma, kini ahli ekonomi di Bank Dunia, mengkaji 22 industri pembuatan Ethiopia dari 2002 hingga 2017. Beliau mendapati kenaikan 1 mata peratusan penembusan import China seiring dengan kenaikan 15.2% pekerjaan dalam industri itu. Pertambahan itu datang daripada input yang diimport. Import barang siap tidak menunjukkan kesan yang dapat dikesan ke atas pekerjaan. Firma besar dan industri yang banyak menggunakan tenaga kerja paling banyak mendapat manfaat.<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup><sup><a target=_blank rel=noopener href="https://www.theigc.org/publications/chinese-imports-and-industrialisation-africa-evidence-ethiopia">[24]</a></sup></p>
+<div class=exhibit><div class=ex-label>Ekshibit 8 · Ilustrasi, bukan data</div><div class=ex-title>Jenis import menentukan arah pekerjaan</div>
+<div class=chain>
+<div class="step court"><b>Barang siap pengganti</b><span>Bersaing dengan keluaran firma tempatan. Risiko: tersingkir</span></div>
+</div>
+<div class=chain style="margin-top:10px">
+<div class="step" style="border-left-color:var(--green)"><b>Input pengeluaran</b><span>Mengurangkan kos firma tempatan. Peluang: berkembang</span></div>
+</div>
+<div class=src>Rangka saya berdasarkan bukti dalam bahagian 03, 04 dan 09. Hasil sebenar bagi setiap kes perlu diuji.</div></div>
+<p>Tidak jujur jika kes ini ditinggalkan. Negara yang mengimport mesin dan komponen murah boleh menjadi lebih produktif. Negara yang mengimport barang siap pula mungkin kehilangan peluang untuk membuatnya sendiri. Pengeksport yang sama boleh menjadi rakan dalam satu rantaian bekalan dan pesaing sengit dalam rantaian yang lain.</p>
+
+<h2><span class=num>10</span> Hujah terbaik setiap pihak</h2>
+<p>Sebelum pandangan saya, inilah hujah paling kuat setiap pihak, mengikut kata-kata mereka sendiri.</p>
+<div class=cards>
+<div class="card b"><span class="tag b">Beijing</span><p>Lebihan China mencerminkan kelebihan bandingan dan permintaan dunia. Di Paris pada 6 Mei 2024, Xi Jinping berkata, dari sudut kelebihan bandingan atau permintaan pasaran global, "masalah lebihan kapasiti China" tidak wujud (terjemahan saya).<sup><a target=_blank rel=noopener href="https://www.chinadaily.com.cn/a/202405/07/WS66392bc6a31082fc043c586d.html">[25]</a></sup></p></div>
+<div class="card g"><span class="tag g">Pembeli dan firma hiliran</span><p>Kain dan keluli murah ialah input murah. Ghana mempunyai 500,000 hingga 600,000 perniagaan jahitan, dan harga pengeluar Afrika Selatan naik lebih perlahan kerana import China.<sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup><sup><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">[15]</a></sup></p></div>
+<div class="card r"><span class="tag r">Pengeluar tempatan</span><p>Tiruan menjatuhkan kraf yang tidak boleh dibina semula dengan cepat. Kementerian Perindustrian Indonesia menyebut kain cetak import sebagai tekstil bermotif batik, bukan batik. Persatuan Lampang mengira hanya 89 kilang tinggal daripada 328.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup><sup><a target=_blank rel=noopener href="https://www.fortuneidn.com/business/bayu/kemenperin-batik-printing-impor-jadi-tantangan-bagi-ikm-batik-lokal">[11]</a></sup></p></div>
+<div class="card a"><span class="tag a">Penyelidik penyesuaian</span><p>Melindungi firma lemah ialah pengajaran yang salah. Di Afrika Selatan, firma yang melabur dalam kemahiran dan teknologi bertahan menghadapi persaingan China.<sup><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">[7]</a></sup></p></div>
+</div>
+
+<h2><span class=num>11</span> Apa yang hilang: hipotesis saya</h2>
+<p class=lead>Persaingan import yang berpanjangan boleh memusnahkan keupayaan pengeluaran yang berharga pada masa depan, jika tiga syarat wujud.</p>
+<p>Syaratnya: firma tempatan berdepan jurang kos yang besar dan berterusan, pekerja tidak dapat berpindah ke pekerjaan yang sama produktif, dan kos membina semula rangkaian pembekal melebihi apa yang sanggup dilaburkan sesiapa. Lebihan kapasiti di luar negara boleh mempercepatkan proses ini. Namun ia tidak sama dengan kecekapan atau harga murah.</p>
+<div class=exhibit><div class=ex-label>Ekshibit 9 · Ilustrasi, bukan data</div><div class=ex-title>Bagaimana keupayaan yang hilang terus merosot</div>
+<div class=chain>
+<div class=step><b>Margin mengecil</b></div><div class=arrow>↓</div>
+<div class=step><b>Pelaburan ditangguh</b></div><div class=arrow>↓</div>
+<div class="step hit"><b>Firma ditutup</b></div><div class=arrow>↓</div>
+<div class=step><b>Pekerja mahir dan pembekal bertebaran</b></div><div class=arrow>↓</div>
+<div class="step court"><b>Kos untuk bermula semula melebihi nilainya</b></div>
+</div>
+<div class=src>Hipotesis saya. Sama ada kitaran ini berterusan perlu diuji, bukan diandaikan.</div></div>
+<p>Ukuran yang tiada ialah betapa sukarnya sesuatu keupayaan diperoleh semula. Kehilangan sebuah kedai tidak sama dengan kehilangan seorang tukang acuan pakar, dan kehilangan seorang tukang acuan tidak sama dengan kehilangan seluruh kluster tukang acuan, jurutera dan pelanggan mereka. Sesebuah ekonomi boleh membeli barang dengan murah bertahun-tahun, lalu mendapati semasa gangguan bekalan bahawa kapasiti yang dilepaskannya mempunyai nilai yang tidak pernah diambil kira.</p>
+<p>Untung dan rugi juga jatuh kepada orang yang berbeza. Pengguna berjimat. Pengimport dan platform dalam talian mendapat hasil daripada setiap jualan. Pekerja dan pemilik firma yang tersingkir menanggung kos penyesuaian. Penjimatan itu benar. Persoalannya ialah sama ada ia cukup besar, cukup berpanjangan dan cukup meluas untuk menjadikan peralihan itu tertanggung.</p>
+
+<h2><span class=num>12</span> Apa yang patut Malaysia lakukan</h2>
+<p class=lead>Malaysia sudah memiliki alatnya. Yang perlu ialah menggunakannya produk demi produk, dengan tarikh tamat bagi setiap satu.</p>
+<div class=cards>
+<div class="card b"><span class="tag b">Membuat keputusan</span><p>MITI, melalui siasatan antilambakan dan perlindungan. Keputusan muktamad bagi keluli rata bersalut dijangka selewat-lewatnya 6 Mac 2027.<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></p></div>
+<div class="card g"><span class="tag g">Untung</span><p>Pembeli input dan barang murah, pengimport, dan platform dalam talian yang menjualnya.</p></div>
+<div class="card r"><span class="tag r">Menanggung</span><p>Pekerja dan pemilik dalam kluster yang terdedah: kilang, bengkel dan pembuat kraf.</p></div>
+<div class="card a"><span class="tag a">Memerhati</span><p>Washington. USTR mencadangkan kadar 18% ke atas Malaysia; ulasan ditutup pada 5 Januari 2027.<sup><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">[26]</a></sup></p></div>
+</div>
+<h3>Kedudukan semasa</h3>
+<ul class=tl>
+<li class=b><span class=when>7 November 2026</span>Duti antilambakan sementara 4.41% hingga 35.06% ke atas keluli rata bersalut dari China, Taiwan dan Vietnam.<span class=who>MITI<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></span></li>
+<li class=a><span class=when>5 Januari 2027</span>Hari terakhir ulasan bagi tarif lebihan kapasiti AS.<span class=who>USTR<sup><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">[26]</a></sup></span></li>
+<li><span class=when>25 Januari 2027</span>Pendengaran awam AS bermula.<span class=who>USTR<sup><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">[26]</a></sup></span></li>
+<li><span class=when>Selewat-lewatnya 6 Mac 2027</span>Keputusan muktamad antilambakan bagi keluli rata bersalut.<span class=who>MITI<sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">[16]</a></sup></span></li>
+</ul>
+<h3>Lima langkah, cadangan saya</h3>
+<div class=prop><div class=c>1</div><div><h4>Ukur pendedahan mengikut produk</h4><p>Jejak import bersama keluaran tempatan, pekerjaan, penutupan firma dan kos input bagi setiap barisan produk, bukan mengikut sektor yang luas.</p><span class=measure>Ukuran: senarai awam tahunan barisan produk yang importnya naik ketika keluaran tempatan jatuh.</span></div></div>
+<div class=prop><div class=c>2</div><div><h4>Bezakan harga tidak adil daripada kecekapan sebenar</h4><p>Lambakan mempunyai makna undang-undang. Harga rendah sahaja bukan buktinya. Lebihan kapasiti yang disubsidi dan kilang yang memang lebih murah memerlukan jawapan yang berbeza.</p><span class=measure>Ukuran: setiap keputusan diterbitkan bersama alasan dan buktinya.</span></div></div>
+<div class=prop><div class=c>3</div><div><h4>Guna remedi bertempoh</h4><p>Apabila ujian undang-undang bagi kecederaan dan punca dipenuhi, kenakan duti yang ada tarikh tamat dan semakan.</p><span class=measure>Ukuran: tiada duti tanpa tarikh tamat.</span></div></div>
+<div class=prop><div class=c>4</div><div><h4>Kaitkan bantuan dengan peningkatan</h4><p>Hubungkan sokongan dengan sasaran produktiviti, latihan, pelaburan dan eksport, iaitu corak yang membezakan firma yang bertahan di Afrika Selatan.</p><span class=measure>Ukuran: peratus firma yang dibantu yang mengeksport atau menaikkan keluaran bagi setiap pekerja dalam tiga tahun.</span></div></div>
+<div class=prop><div class=c>5</div><div><h4>Kuatkuasakan peraturan yang sama dalam talian</h4><p>Peraturan asal barangan, harta intelek dan keselamatan patut terpakai sama rata kepada barang yang dijual melalui platform dan di kedai.</p><span class=measure>Ukuran: jumlah penurunan senarai dan rampasan dilaporkan setiap suku tahun.</span></div></div>
+
+<h3>Soalan yang perlu dijawab</h3>
+<div class=q><span class=who>Kepada MITI</span>Selain keluli, barisan produk manakah yang importnya naik ketika keluaran tempatan jatuh? <br><small>Susulan: adakah senarai itu akan didedahkan supaya firma kecil tahu mereka boleh membuat petisyen?</small></div>
+<div class=q><span class=who>Kepada DOSM</span>Bolehkah data import mengasingkan tiruan bercetak daripada barangan kraf buatan tangan? <br><small>Susulan: jika tidak, bagaimana kita tahu sesuatu kraf sedang mengecil?</small></div>
+<div class=q><span class=who>Kepada MyIPO</span>Kraf Malaysia manakah yang dilindungi petunjuk geografi, dan adakah perlindungan itu menghalang tiruan bercetak yang dijual dalam talian? <br><small>Susulan: siapa yang menguatkuasakannya di platform?</small></div>
+<div class=q><span class=who>Kepada SME Corp</span>Berapa banyak PMKS yang bersaing secara langsung dengan barang siap import? <br><small>Susulan: adakah tinjauan PMKS akan datang akan bertanya?</small></div>
+<div class=q><span class=who>Kepada MIDA</span>Keupayaan manakah yang paling sukar dibina semula jika ia ditutup? <br><small>Susulan: adakah senarai itu digunakan semasa insentif diluluskan?</small></div>
+<div class=q><span class=who>Kepada KPDN</span>Adakah barang import yang dijual dalam talian mematuhi peraturan keselamatan dan pelabelan yang sama dengan barang di kedai? <br><small>Susulan: berapa banyak senarai yang diturunkan tahun ini?</small></div>
+
+<div class="box call"><div class=label>Permintaan saya kepada MITI</div><p>Bersama keputusan muktamad keluli yang dijangka selewat-lewatnya 6 Mac 2027, terbitkan anggaran kos kepada pengguna hiliran bersama duti itu. Menjelang 30 Jun 2027, terbitkan senarai pendedahan pertama mengikut produk. Tarikh ini ialah cadangan saya.</p></div>
+<table class=asks><thead><tr><th>Siapa</th><th>Permintaan saya</th></tr></thead><tbody>
+<tr><td>Persatuan industri</td><td>Kumpulkan data supaya ahli kecil boleh menyertai petisyen.</td></tr>
+<tr><td>Bank dan institusi kewangan pembangunan</td><td>Biayai peningkatan firma yang terdedah, bukan modal kerja sahaja.</td></tr>
+<tr><td>Platform dalam talian</td><td>Paparkan negara asal bagi setiap senarai kraf dan tekstil.</td></tr>
+<tr><td>Pembeli</td><td>Tanya sama ada "batik" atau "songket" itu buatan tangan atau cetakan sebelum membayar.</td></tr>
+</tbody></table>
+
+<div class="box watch"><div class=label>Hujah yang menentang pandangan saya</div><ul>
+<li><b>Pembeli untung.</b> Kain dan keluli yang lebih murah menurunkan kos tukang jahit, pemaju dan isi rumah. Harga pengeluar Afrika Selatan naik lebih perlahan kerana import China.<sup><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">[15]</a></sup></li>
+<li><b>Input mencipta pekerjaan.</b> Di Ethiopia, kesan import ke atas pekerjaan adalah positif, didorong oleh input.<sup><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">[4]</a></sup></li>
+<li><b>Ada punca lain.</b> Penutupan di Lampang merentasi pandemik. Kilang Ghana berdepan kos bahan api yang naik lebih 300%. Pembeli di Indonesia mempunyai kuasa beli yang lebih lemah.<sup><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">[2]</a></sup><sup><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/06/17/indonesian-batik-makers-feel-pain-as-imitations-flood-the-market">[10]</a></sup><sup><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">[13]</a></sup></li>
+<li><b>Bukti sebab-akibat masih nipis.</b> Hanya kajian Afrika Selatan menganggarkan sebab dan akibat. Kes Thailand, Ghana dan Indonesia ialah tekanan yang didokumenkan, bukan bukti.</li>
+<li><b>Perlindungan boleh memerangkap.</b> Duti boleh memanjangkan hayat firma lemah atas tanggungan pembeli, dan pemulihan India datang daripada banyak langkah serentak.<sup><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">[9]</a></sup></li>
+</ul></div>
+<p><b>Ujian saya.</b> Saya akan mengira ia menentang pandangan saya jika keputusan muktamad MITI pada 6 Mac 2027 tidak mendapati sebarang kecederaan kepada pengeluar tempatan, atau jika keluaran dan pekerjaan Malaysia dalam barisan produk yang paling terdedah kepada import kekal kukuh ketika import naik, seperti di Ethiopia. Mana-mana keputusan itu bermakna risiko pengosongan industri di sini lebih kecil daripada sangkaan saya.</p>
+
+<div class="box self"><div class=label>Semak diri</div><ol>
+<li>Adakah import yang anda saingi itu tiruan siap produk anda, atau input yang boleh anda gunakan?</li>
+<li>Jika harga anda jatuh 20%, berapa banyak margin bagi setiap unit yang masih tinggal?</li>
+<li>Kemahiran anda yang manakah sukar dipelajari orang baharu dalam dua tahun?</li>
+<li>Siapakah tiga pembekal terpenting anda, dan adakah mereka juga sedang tertekan?</li>
+<li>Adakah anda mempunyai bukti kecederaan: tempahan hilang, harga, pengurangan pekerja, berserta tarikhnya?</li>
+</ol></div>
+
+<div class="box mytake"><div class=label>Pandangan saya</div><p>Bukti yang ada tidak menunjukkan China sedang memusnahkan industri dunia. Kes Ethiopia sahaja sudah cukup untuk menolak dakwaan itu. Namun bukti menunjukkan lambakan tiruan siap yang berterusan boleh menutup firma, menyerakkan kemahiran, dan menyebabkan sesebuah negara tidak mampu bermula semula. Afrika Selatan dan kilang keluli kita sendiri sudah melaluinya.</p><p>Negara tidak menjadi miskin hanya kerana mengimport. Ia menjadi terdedah apabila hilang keupayaan untuk membuat barang tanpa menemui cara lain yang lebih baik untuk mencari pendapatan. Malaysia patut mengukur risiko itu produk demi produk, melindungi hanya apabila bukti dan undang-undang menyokongnya, dan meletakkan tarikh tamat pada setiap duti.</p></div>
+
+<div class="box over"><div class=label>Giliran anda</div><p>Apabila sesebuah negara hilang keupayaan membuat barang yang dibelinya, apakah sebenarnya yang telah dijimatkan?</p></div>
+
+<details><summary>Sumber dan kredit · 26</summary><p class=credits>Kajian oleh Lawrence Edwards, Rhys Jenkins, Sofia Torreggiani, Antonio Andreoni dan Marina Mavungu Ngoma. Analisis sektor oleh ILO (Ghana). Kajian pasaran oleh Suruhanjaya Persaingan Malaysia. Data daripada Tinjauan Ekonomi India. Laporan oleh Tempo, Fortune Indonesia, The Jakarta Post, Khaosod English, Associated Press, Xinhua dan Bernama. Semua pautan boleh dibuka umum. Judul sumber dikekalkan dalam bahasa asal.</p><ol><li><a target=_blank rel=noopener href="https://www.mycc.gov.my/sites/default/files/pdf/newsroom/Market-Review-of-Building-Materials-in-the-Construction-Industry_01.pdf">Malaysia Competition Commission · 27 Dec 2017 · Market Review of Building Materials in the Construction Industry, chapter 6, pp. 45, 64-65</a></li><li><a target=_blank rel=noopener href="https://www.khaosodenglish.com/news/business/2024/08/13/lampang-ceramics-crisis-chinese-online-dumping-threatens-local-makers/">Khaosod English · 13 Aug 2024 · Lampang ceramics crisis</a></li><li><a target=_blank rel=noopener href="https://doi.org/10.1080/00220388.2014.983912">Lawrence Edwards &amp; Rhys Jenkins · Journal of Development Studies 51(4), 2015 · The impact of Chinese import penetration on the South African manufacturing sector</a></li><li><a target=_blank rel=noopener href="https://www.theigc.org/sites/default/files/2025-02/Ngoma%20Working%20Paper%20January%202023.pdf">Marina Mavungu Ngoma · working paper dated Jan 2023 · full text</a></li><li><a target=_blank rel=noopener href="https://paultan.org/2026/06/13/china-takeover-how-chinese-car-brands-went-from-0-08-to-7-6-of-the-malaysian-market-in-3-years/">paul tan&#x27;s automotive news · 13 Jun 2026 · How Chinese car brands went from 0.08% to 7.6% of the Malaysian market in 3 years (JPJ data)</a></li><li><a target=_blank rel=noopener href="https://focusmalaysia.my/?p=235960">Focus Malaysia · 24 Feb 2026 · Petronas Chemicals slips into RM2.1 bil loss as margins crumble</a></li><li><a target=_blank rel=noopener href="https://ideas.repec.org/a/eee/streco/v64y2023icp199-212.html">Sofia Torreggiani &amp; Antonio Andreoni · Structural Change and Economic Dynamics 64, 2023 · Rising to the challenge or perish?</a></li><li><a target=_blank rel=noopener href="https://en.tempo.co/read/1828789/controversy-around-batik-import">Tempo English · Controversy around batik import (Trade Minister Regulation 36/2023)</a></li><li><a target=_blank rel=noopener href="https://www.indiabudget.gov.in/budget2024-25/economicsurvey/doc/eschapter/echap04.pdf#page=9">Ministry of Finance, India · Economic Survey 2023-24, chapter 4, Box IV.1 and Chart IV.7, pp. 111-112</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/06/17/indonesian-batik-makers-feel-pain-as-imitations-flood-the-market">The Jakarta Post via The Star · 17 Jun 2025 · Indonesian batik makers feel pain as imitations flood the market</a></li><li><a target=_blank rel=noopener href="https://www.fortuneidn.com/business/bayu/kemenperin-batik-printing-impor-jadi-tantangan-bagi-ikm-batik-lokal">Fortune Indonesia · 27 Sep 2024 · Kemenperin: imported batik printing a challenge for local batik IKM</a></li><li><a target=_blank rel=noopener href="https://abcnews.go.com/Business/wireStory/indonesia-searches-ways-balance-domestic-industries-surging-chinese-113007976">Associated Press via ABC News · 2024 · Indonesia searches for ways to balance domestic industries with surging Chinese imports</a></li><li><a target=_blank rel=noopener href="https://www.ilo.org/media/481041/download">ILO · Dec 2023 · Waddington &amp; Onumah, Sector systems analysis of textiles and clothing subsector in Ghana, pp. 8, 25, 27, 37</a></li><li><a target=_blank rel=noopener href="https://commerce.uct.ac.za/media/207082">Edwards &amp; Jenkins · DPRU Policy Brief 14/40, Dec 2014 · employment decomposition, 2001 to 2010, pp. 6-7</a></li><li><a target=_blank rel=noopener href="https://econpapers.repec.org/RePEc:ldr:wpaper:102">Edwards &amp; Jenkins · SALDRU Working Paper 102, 2013 · effect on producer prices</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/09/anti-dumping-duties-on-flat-rolled-imports-from-taiwan-china-vietnam">Bernama via The Star · 9 Nov 2026 · Provisional anti-dumping duties on coated flat steel; final determination by 6 Mar 2027</a></li><li><a target=_blank rel=noopener href="https://www.theborneopost.com/2026/01/20/threats-still-linger-for-rubber-glovemakers/">The Borneo Post · 20 Jan 2026 · Threats still linger for rubber glovemakers (TA Research sector review)</a></li><li><a target=_blank rel=noopener href="https://www.businesstoday.com.my/2026/08/16/malaysia-regains-top-spot-in-rubber-glove-as-chinese-exports-fall/">Business Today · 16 Aug 2026 · Malaysia regains top spot in rubber gloves as Chinese exports fall (CGS International)</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/01/22/glovemakers-shift-focus-as-china-floods-markets">The Star · 22 Jan 2026 · Glovemakers shift focus as China floods markets (RHB Research)</a></li><li><a target=_blank rel=noopener href="https://www.eco-business.com/ms/news/new-record-high-us-solar-tariffs-leave-uneven-impact-across-southeast-asias-solar-industry/">Eco-Business · 23 Apr 2025 · New record-high US solar tariffs leave uneven impact across Southeast Asia&#x27;s solar industry</a></li><li><a target=_blank rel=noopener href="https://www.usitc.gov/press_room/news_release/2025/er0520_66998.htm">US International Trade Commission · 20 May 2025 · Crystalline silicon photovoltaic cells from Cambodia, Malaysia, Thailand and Vietnam</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2025/12/18/petrochemical-industry-faces-historic-downturn">The Star · 18 Dec 2025 · Petrochemical industry faces historic downturn (BIMB Research)</a></li><li><a target=_blank rel=noopener href="https://www.thestar.com.my/business/business-news/2026/11/30/after-the-war-a-slump">The Star · 30 Nov 2026 · After the war, a slump (HSBC, AmBank Research)</a></li><li><a target=_blank rel=noopener href="https://www.theigc.org/publications/chinese-imports-and-industrialisation-africa-evidence-ethiopia">International Growth Centre · 13 Feb 2025 · Ngoma, Chinese imports and industrialisation in Africa: Evidence from Ethiopia</a></li><li><a target=_blank rel=noopener href="https://www.chinadaily.com.cn/a/202405/07/WS66392bc6a31082fc043c586d.html">Xinhua via China Daily · 7 May 2024 · Xi says there is no such thing as China&#x27;s overcapacity</a></li><li><a target=_blank rel=noopener href="https://www.cov.com/news-and-insights/insights/2026/12/ustr-announces-findings-and-calls-for-comments-on-new-tariffs-in-section-301-investigation-on-excess-capacity">Covington · Dec 2026 · USTR findings on excess capacity; comments until 5 Jan 2027, hearings from 25 Jan 2027</a></li></ol></details><div class="box related"><div class=label>Bacaan berkaitan</div><p><a href="https://dewatagiri.github.io/field-notes/what-if-trump-is-right/#bm" target=_blank rel=noopener>Bahagian I: Bagaimana jika Trump betul dan ahli ekonomi yang tersilap?</a></p><p><a href="https://dewatagiri.github.io/field-notes/tarif-lebihan-kapasiti/#bm" target=_blank rel=noopener>18% atau 28%? Apa sebenarnya tarif AS untuk Malaysia</a></p></div><div class=bio><div class=avatar>AT</div><p><strong>Azman Taufik</strong> menulis tentang pembiayaan PMKS, automasi AI untuk perniagaan kecil, serta dasar dan strategi jangka panjang Malaysia.</p></div><div class=bottom-cta><a class="li-btn" href="#share">Kongsi di LinkedIn</a></div><footer><p>Pandangan dalam artikel ini ialah pandangan peribadi saya. Ia tidak mewakili majikan saya atau mana-mana organisasi yang pernah atau sedang saya sertai. Artikel ini tidak berkaitan dengan, tidak disokong oleh dan tidak ditulis bagi pihak mana-mana institusi yang disebut. Semua angka diambil daripada sumber awam yang disenaraikan, dan sebarang kesilapan adalah tanggungjawab saya sendiri. Artikel ini bukan nasihat kewangan, pelaburan atau undang-undang.</p><p>Kajian dan penulisan artikel ini dibantu oleh alat AI. Semua fakta telah disemak dengan sumber asal. Imej suasana dijana dengan Figma AI dan bukan gambar sebenar.</p></footer>
+</article>
+</main>
+<script>
+const LINKEDIN_POST_URL = "";
+function change(){
+ const bm = location.hash === "#bm";
+ document.body.className = bm ? "bm" : "en";
+ document.documentElement.lang = bm ? "ms" : "en";
+ document.querySelectorAll(".toggle button").forEach((b,j)=>b.setAttribute("aria-pressed", String(j === +bm)));
+ document.querySelectorAll(".li-btn").forEach(b=>{
+  const ms = b.closest("article").lang === "ms";
+  b.target = "_blank"; b.rel = "noopener";
+  const page = location.href.split("#")[0];
+  if (LINKEDIN_POST_URL) { b.href = LINKEDIN_POST_URL; b.textContent = ms ? "Komen di LinkedIn" : "Comment on LinkedIn"; }
+  else if (location.protocol.startsWith("http")) { b.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(page + (ms ? "#bm" : "")); }
+  else { b.href = "https://www.linkedin.com/feed/"; b.textContent = ms ? "Buka LinkedIn" : "Open LinkedIn"; }
+ });
+}
+addEventListener("hashchange", ()=>{ change(); scrollTo(0,0); });
+change();
+</script>
+</body>
+</html>
