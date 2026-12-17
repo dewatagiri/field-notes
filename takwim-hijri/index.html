@@ -758,7 +758,19 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
 })();
 </script>
-</head>
+<style>#ramadhanBtn,#rmd .rcta{width:100%;background:#12614f;color:white;border-radius:14px;padding:15px;margin:10px 0;border:0;font-weight:bold;cursor:pointer}
+#rmd{position:fixed;inset:0;margin:auto;max-height:92dvh;width:min(95vw,510px);border:none;padding:0;border-radius:22px;background:#faf7ef;color:#163e36;line-height:1.55;overscroll-behavior:contain;text-align:left;font:16px/1.55 system-ui}
+#rmd::backdrop{background:#042622aa;backdrop-filter:blur(4px)}
+#rmd .rhead{padding:22px;background:radial-gradient(circle at top right,#256956,transparent 65%),#092e32;color:#ffedc5}
+#rmd .rbody{padding:18px}#rmd h2,#rmd h3{font: bold 24px/1.2 Georgia;color:inherit;margin:16px 0}#rmd h3{font-size:20px}
+#rmd .rrow{display:flex;gap:5px;align-items:center;justify-content:space-between;text-align:center;margin:12px 0}
+#rmd .rrow>*{flex:1;min-width:0;font-size:14px}#rmd strong{display:block;font-size:19px}
+#rmd button,#rmd select,#rmd input,#rmd textarea{font:inherit;color:#124e43;background:white;border:1px solid #cedad2;padding:9px 5px;border-radius:10px;cursor:pointer}
+#rmd button[aria-pressed=true]{background:#104e43;color:white}#rmd button[data-close]{float:right;width:38px;padding:2px;font-size:23px}
+#rmd select{flex:3;text-align:center}#rmd input[type=number]{width:86px}#rmd textarea{width:100%;height:118px;cursor:text}
+#rmd label{display:block;margin:10px 0}#rmd a{color:inherit;text-decoration:underline}#rmd progress{width:100%;accent-color:#17765b}
+#rmd .rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}#rmd .read{background:#b6e4ca;box-shadow:inset 0 -4px #bd9034}
+#rtime{font-size:21px;font-weight:700}#rmd small{font-size:12px}</style></head>
 <body>
 <div class="wrap">
  <header class="top">
@@ -769,7 +781,7 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
  <main>
  <section class="page" id="p-cal" aria-label="Takwim">
   <section class="hero" id="hero" aria-live="polite"></section>
-  <div class="herobar"><button type="button" class="btn sm" id="back" hidden data-t="backToday"></button></div>
+  <button id="ramadhanBtn">☾　Ramadhan Special · 30-Day Quran Challenge　→</button><div class="herobar"><button type="button" class="btn sm" id="back" hidden data-t="backToday"></button></div>
   <div class="chips" id="chips"></div>
   <p class="note top-note"><span data-t="aboutH"></span>: <span id="short-caveat"></span> <a href="#" data-scroll="aboutbox" data-t="readMore"></a></p>
   <div class="a2hs" id="a2hs" hidden><button type="button" class="go" id="a2hsGo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg><span data-t="install"></span></button><button type="button" class="x" id="a2hsX" aria-label="Nanti">×</button></div>
@@ -2404,6 +2416,132 @@ function convH() {
 }
 
 /* ---------- render ---------- */
+(function ramadhan(){
+const pick=(ms,id,en)=>S.lang==='en'?en:S.lang==='id'?id:ms
+const box=document.createElement('dialog')
+box.id='rmd';box.setAttribute('aria-label','Ramadhan Special');document.body.append(box)
+let mode=0,day,year,actual,len,start,preview,db,key,tab=0,clock,saveOK=true
+const pages=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582,605]
+const verses='1:5 2:177 2:280 3:134 4:58 5:8 6:141 7:31 8:1 9:60 10:12 11:85 12:92 16:90 17:23 18:66 21:83 24:27 25:63 28:24 31:19 33:70 39:53 41:34 42:38 49:12 55:13 59:18 67:2 107:3'.split(' ')
+const prompts=`Siapa yang saya harapkan ketika susah?|Kepada siapa saya meminta pertolongan?|Who do I turn to when I need help?
+Beri sesuatu yang kita sendiri sayang.|Berikan sesuatu yang kita sayangi.|Give away something you love.
+Bolehkah saya memberi penghutang lebih masa?|Bisakah saya memberi orang yang berutang lebih banyak waktu?|Could I give someone more time to repay a debt?
+Ingat saat marah tadi. Apa yang boleh saya ubah?|Saat marah tadi, apa yang bisa saya ubah?|Recall a moment of anger. What could you change?
+Pulangkan satu amanah hari ini.|Kembalikan satu titipan hari ini.|Return something entrusted to you.
+Adakah saya adil kepada orang yang saya tidak suka?|Apakah saya adil kepada orang yang tidak saya sukai?|Am I fair to someone I dislike?
+Kongsi hasil usaha hari ini.|Bagikan sebagian hasil kerja hari ini.|Share the fruits of your work today.
+Berapa banyak makanan berbuka semalam dibuang?|Berapa banyak makanan berbuka kemarin terbuang?|How much food went to waste at iftar yesterday?
+Siapa boleh saya bantu berdamai?|Siapa yang bisa saya bantu berdamai?|Whom could I help reconcile?
+Kenali seorang yang layak dibantu.|Kenali seseorang yang membutuhkan bantuan.|Learn about someone who needs support.
+Apabila kesusahan berlalu, adakah saya masih berdoa?|Saat kesulitan berlalu, apakah saya masih berdoa?|Do I still pray when the trouble passes?
+Semak satu urusan jual beli. Adakah hak semua pihak terjaga?|Periksa satu transaksi. Apakah hak semua pihak terpenuhi?|Review a transaction. Did everyone receive their due?
+Bolehkah saya berhenti mengungkit kesilapan lama?|Bisakah saya berhenti mengungkit kesalahan lama?|Could I stop bringing up an old mistake?
+Apa khabar saudara yang lama tidak saya hubungi?|Bagaimana kabar kerabat yang lama tak saya hubungi?|Which relative have I lost touch with?
+Kenang satu kebaikan ibu bapa.|Ingat satu kebaikan orang tua.|Recall a kindness from a parent.
+Apa yang ingin saya pelajari daripada seorang guru?|Apa yang ingin saya pelajari dari seorang guru?|What would I like to learn from a teacher?
+Luahkan satu kesusahan dalam doa.|Sampaikan satu kesulitan dalam doa.|Name one hardship in your prayer.
+Minta izin sebelum memasuki ruang orang lain.|Minta izin sebelum memasuki ruang orang lain.|Ask permission before entering another person’s space.
+Bagaimana saya membalas kata-kata kasar?|Bagaimana saya menanggapi kata-kata kasar?|How do I respond to harsh words?
+Bantu seseorang tanpa menunggu balasan.|Bantu seseorang tanpa mengharap imbalan.|Offer help without expecting a return.
+Rendahkan suara dalam perbualan yang sukar.|Pelankan suara saat percakapan sulit.|Lower your voice in a difficult conversation.
+Baca semula mesej sebelum menghantarnya.|Baca ulang pesan sebelum mengirimnya.|Reread a message before sending it.
+Di mana saya perlukan harapan untuk bermula semula?|Di mana saya perlu harapan untuk memulai kembali?|Where do I need hope to start again?
+Balas satu kekasaran dengan kebaikan.|Balas satu kekasaran dengan kebaikan.|Answer an unkind act with kindness.
+Siapa yang belum diberi peluang bersuara?|Siapa yang belum diberi kesempatan bicara?|Whose voice is missing from a decision?
+Hentikan satu perbualan yang mengumpat.|Hentikan satu percakapan yang menggunjing.|Help end a conversation that turns to gossip.
+Namakan tiga nikmat yang jarang disedari.|Sebutkan tiga nikmat yang jarang disadari.|Name three blessings you rarely notice.
+Apa yang saya sediakan untuk hari esok?|Apa yang saya siapkan untuk hari esok?|What have I prepared for tomorrow?
+Amalan mana yang ingin saya perbaiki?|Amalan mana yang ingin saya perbaiki?|Which deed would I like to improve?
+Siapa boleh saya ajak berkongsi makanan?|Siapa yang bisa saya ajak berbagi makanan?|Who could join me in sharing a meal?`.split('\n')
+const link=(url,label)=>`<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{saveOK=false}box.querySelector('#rwarning').hidden=saveOK}
+function open(){
+const d=placeToday(place()),h=hij(d)
+year=h.y+(h.m>10?1:0);start=hStart((year-1)*12+8)
+len=hij(start).len;actual=d-start+1;preview=actual<1||actual>len
+day=preview?1:actual;key='ramadhan.v1.'+year+(preview?'.preview':'')
+try{db=JSON.parse(localStorage.getItem(key))}catch{saveOK=false}
+db=db||{targets:[604,604,604],logs:{},notes:{},letter:''}
+draw();box.showModal();box.scrollTop=0;clock=setInterval(tick,1000)
+}
+function tick(){
+let el=box.querySelector('#rtime');if(!el||preview||day!==actual)return
+const n=Date.now(),p=place(),d=placeToday(p)
+if(d!==start+actual-1){clearInterval(clock);box.close();return}
+const t=prayerTimes(d,p),night=n>=t.maghrib,goal=n<t.fajr?t.fajr:night?prayerTimes(d+1,p).fajr:t.maghrib
+const diff=Math.ceil((goal-n)/1000)
+el.textContent=goal&&diff>0?(goal===t.maghrib?pick('Berbuka','Berbuka','Iftar'):'Subuh')+' · '+[Math.floor(diff/3600),Math.floor(diff/60)%60,diff%60].map(v=>String(v).padStart(2,'0')).join(':'):''
+if(night)el.textContent=day===len?'Syawal · '+pick('Semak pengumuman','Cek pengumuman','Check announcement'):pick('Malam ','Malam ','Night ')+(day+1)+' · '+el.textContent
+}
+const names=()=>['Tilawah',"Istima’",'Tadabbur']
+function draw(){
+const L=pick,p=place(),d=start+day-1,t=prayerTimes(d,p),off=T().official[S.ctry],pr=['fajr','dhuhr','asr','maghrib','isha'],pg=L('hlm','hlm','pp'),log=db.logs[day]??={counts:[0,0,0],checks:[]}
+const total=(limit)=>Object.entries(db.logs).reduce((a,[i,x])=>a+(+i<=limit?x.counts[mode]:0),0)
+let target=db.targets[mode],done=total(len),prior=total(day-1),quota=Math.max(0,Math.ceil((target-prior)/(len-day+1))),first=prior%604+1,j=pages.findIndex(v=>v>first)
+let opts=(a,n)=>a.map((x,i)=>`<option value="${i}" ${i===n?'selected':''}>${x}</option>`).join('')
+const buttons=(a,n,k)=>`<div class="rrow">${a.map((x,i)=>`<button data-${k}="${i}" aria-pressed="${i===n}">${x}</button>`).join('')}</div>`
+let verse=verses[day-1],ref=prompts[day-1].split('|')
+let actions=['Dhuha',L('Sedekah','Sedekah','Charity'),'Tarawih','Witir','Tahajud']
+const keep=box.scrollTop
+box.innerHTML=`<div class="rhead"><button data-close aria-label="${L('Tutup','Tutup','Close')}">×</button><small>☾　 RAMADHAN SPECIAL　 /　 ${year} H</small>
+<h2>${L('Hari','Hari','Day')} ${day} · ${esc(gMid(d))}</h2>
+${preview?L('Pratonton','Pratinjau','Preview')+' · ':''}${esc(p.label||S.ctry)} · ${len} ${L('hari','hari','days')}
+<div id="rtime"></div>
+<div class="rrow">${['imsak','fajr','maghrib'].map(k=>`<span>${esc(pName(k,d))}<strong>${t[k]?fmtT(t[k],t.tz):'—'}</strong></span>`).join('')}</div>
+<small>${L('Anggaran. Sahkan tarikh dan waktu','Perkiraan. Cek tanggal dan waktu','Estimates. Confirm dates and times')} · ${off?link(off[1],off[0]):'—'}</small></div>
+<div class="rbody"><div class="rrow"><button data-step="-1" ${day===1?'disabled':''}>‹</button><select aria-label="Ramadhan" id="rday">${opts(Array.from({length:len},(_,i)=>(i+1)+' Ramadhan'),day-1)}</select><button data-step="1" ${day===len?'disabled':''}>›</button></div>
+${buttons(['Quran',L('Amalan','Amalan','Worship'),L('Renungan','Renungan','Reflect')],tab,'tabr')}
+<p id="rwarning" ${saveOK?'hidden':''}>${L('Gagal menyimpan','Gagal menyimpan','Storage unavailable')}</p>
+${tab===0?`<h2>30-Day Quran Challenge</h2>
+${buttons(names(),mode,'mode')}
+<label>${L('Sasaran','Target','Goal')} · ${pg} <input id="rgoal" type="number" min="1" max="1812" value="${target}"></label>
+${buttons(['½','1','2','3'].map(x=>x+'×'),[302,604,1208,1812].indexOf(target),'preset')}
+<progress max="${target}" value="${done}"></progress><b>${done} / ${target} ${pg} · ${Math.floor(100*done/target)}%</b>
+<h3>${prior>=target?'✓ '+L('Selesai','Selesai','Complete'):'Juz '+j+' · '+pg+' '+first+'–'+((first+Math.max(1,quota)-2)%604+1)}</h3>
+${link('https://quran.com/page/'+((prior+log.counts[mode])%604+1),L('Baca & dengar','Baca & dengarkan','Read & listen')+' · Quran.com')}
+<p>${L('Mushaf Madinah, 604 halaman. Sasaran hari ini','Mushaf Madinah, 604 halaman. Target hari ini','604-page Madinah edition. Daily target')} · ${quota} ${pg}</p>
+<div class="rrow">${pr.map((k,i)=>`<span>${esc(pName(k,d))}<strong>${Math.floor(quota/5)+(i<quota%5?1:0)}</strong></span>`).join('')}</div>
+<label>${names()[mode]} · ${L('Halaman selesai hari ini','Halaman selesai hari ini','Pages completed today')} <input id="rcount" type="number" min="0" max="1812" value="${log.counts[mode]}"></label>
+<button class="rcta" data-done>✓ ${L('Lengkapkan sasaran','Penuhi target','Complete daily target')}</button>
+<div class="rgrid">${Array.from({length:len},(_,i)=>`<button data-date="${i+1}" aria-pressed="${day===i+1}" class="${db.logs[i+1]?.counts[mode]?'read':''}">${i+1}</button>`).join('')}</div>`:tab===1?`<h2>${L('Amalan saya','Amalan saya','My worship')}</h2>
+${actions.map((x,i)=>`<label><input type="checkbox" data-check="${i}" ${log.checks[i]?'checked':''}> ${x}</label>`).join('')}
+<h3>${L('Selepas Maghrib','Setelah Magrib','After Maghrib')} · ${day===len?'Syawal':L('Malam ','Malam ','Night ')+(day+1)}</h3>
+${day>=20&&day<len?`<p>Lailatulqadar · ${link('https://sunnah.com/tirmidhi:3513','Doa')}</p>`:''}
+${['solat','sunat','doa','wirid'].map(x=>`<button data-go="${x}">${x.toUpperCase()} ↗</button>`).join(' ')}`:
+`<h2>${L('Renungan','Renungan','Reflection')} · ${day}</h2>
+${link('https://quran.com/'+verse.replace(':','/') ,'Quran '+verse)}
+<h3>${esc(L(...ref))}</h3>
+<textarea id="rnote" aria-label="Reflection">${esc(db.notes[day]||'')}</textarea>
+<h3>${L('Surat kepada diri sendiri','Surat untuk diri sendiri','Letter to myself')}</h3>
+<p>${L('Apa yang ingin saya ubah? Baca semula pada malam terakhir.','Apa yang ingin saya ubah? Baca kembali pada malam terakhir.','What do I hope to change? Read again on the final night.')}</p>
+<textarea id="rletter" aria-label="Letter">${esc(db.letter)}</textarea>`}
+<p><small>${L('Disimpan dalam pelayar ini sahaja.','Disimpan hanya di peramban ini.','Saved only in this browser.')} ${preview?L('Pratonton disimpan berasingan.','Pratinjau disimpan terpisah.','Preview data is separate.'):''}</small></p></div>`
+box.scrollTop=keep;tick()
+}
+box.onclick=e=>{
+let a=e.target.dataset
+if('close'in a)return box.close()
+if(a.go){box.close();location.hash=a.go;return}
+if(a.step)day+=+a.step
+else if(a.date)day=+a.date
+else if(a.tabr!=null)tab=+a.tabr
+else if(a.mode!=null)mode=+a.mode
+else if(a.preset!=null)db.targets[mode]=[302,604,1208,1812][a.preset]
+else if('done'in a){const x=db.logs[day].counts,n=Object.entries(db.logs).reduce((v,[i,r])=>v+(+i<day?r.counts[mode]:0),0);x[mode]=Math.max(x[mode],Math.ceil((db.targets[mode]-n)/(len-day+1)))}
+else return
+save();draw()
+}
+box.oninput=({target:x})=>{if(x.id==='rnote')db.notes[day]=x.value;else if(x.id==='rletter')db.letter=x.value;else return;save()}
+box.onchange=({target:x})=>{
+if(x.id==='rday')day=+x.value+1
+else if(x.dataset.check!=null)db.logs[day].checks[x.dataset.check]=x.checked
+else if(x.value&&x.validity.valid){if(x.id==='rcount')db.logs[day].counts[mode]=+x.value;else if(x.id==='rgoal')db.targets[mode]=+x.value;else return}
+save();draw()
+}
+box.onclose=()=>clearInterval(clock)
+$('ramadhanBtn').onclick=open
+if(new URLSearchParams(location.search).has('ramadhan'))setTimeout(open,100)
+})();
 function render() {
  staticText();
  $('regionhelp').textContent = T().regionHelp[S.region] + (S.region === 'sa' && !HJ.supportsUq() ? ' ' + T().unsupported : '');
