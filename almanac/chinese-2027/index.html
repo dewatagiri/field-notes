@@ -75,6 +75,8 @@ select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visi
 label.lbl,.lbl{display:block; font-weight:700; margin-bottom:6px}
 #year{width:100%; font-size:1.1rem; font-weight:600}
 .note{font-size:.84rem; color:var(--muted); margin:8px 0 0}
+.a2c[hidden]{display:none}
+.a2c h3{margin:0 0 6px}
 
 .tone-good{background:var(--good-bg); border-color:var(--good-bd); color:var(--good-tx)}
 .tone-steady{background:var(--steady-bg); border-color:var(--steady-bd); color:var(--steady-tx)}
@@ -741,6 +743,12 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
         <li data-i18n="c4"></li>
       </ul>
     </section>
+
+    <section class="card a2c" id="a2cCard">
+      <h3 data-i18n="a2c_title"></h3>
+      <p class="note" style="margin:0 0 12px" data-i18n="a2c_text"></p>
+      <button class="btn primary" id="a2cBtn" type="button" data-i18n="install"></button>
+    </section>
   </main>
 
   <footer>
@@ -797,6 +805,7 @@ en:{
   install:"Add to home screen", install_title:"Add to your home screen",
   install_ios:"iPhone or iPad: tap the Share button, then “Add to Home Screen”.",
   install_android:"Android: open the browser menu (⋮), then “Add to Home screen” or “Install app”.",
+  a2c_title:"Add the 2027 Year Guide to your home screen", a2c_text:"This adds the 2027 Year Guide only. The other calendars in the almanac are added on their own, from inside each app.",
   close:"Close",
   intro:"Choose your birth year to see your 2027 in plain words. Want a sharper reading? Add more details below. It’s optional.",
   year_label:"Your birth year", year_ph:"Choose year",
@@ -912,6 +921,7 @@ id:{
   install:"Tambahkan ke layar utama", install_title:"Tambahkan ke layar utama",
   install_ios:"iPhone atau iPad: ketuk tombol Bagikan, lalu pilih “Tambah ke Layar Utama”.",
   install_android:"Android: buka menu browser (⋮), lalu pilih “Tambahkan ke layar utama” atau “Instal aplikasi”.",
+  a2c_title:"Tambahkan Panduan Tahun 2027 ke layar utama", a2c_text:"Hanya Panduan Tahun 2027 yang ditambahkan. Kalender lain di almanak ditambahkan sendiri-sendiri, dari dalam aplikasinya masing-masing.",
   close:"Tutup",
   intro:"Pilih tahun lahir Anda untuk melihat peruntungan 2027 dengan bahasa sederhana. Mau hasil yang lebih tajam? Isi data tambahan di bawah. Tidak wajib kok.",
   year_label:"Tahun lahir Anda", year_ph:"Pilih tahun",
@@ -1027,6 +1037,7 @@ zh:{
   install:"添加到主屏幕", install_title:"添加到主屏幕",
   install_ios:"iPhone 或 iPad：点按“分享”按钮，再选“添加到主屏幕”。",
   install_android:"安卓：打开浏览器菜单（⋮），选择“添加到主屏幕”或“安装应用”。",
+  a2c_title:"把 2027 年运指南添加到主屏幕", a2c_text:"这里只添加 2027 年运指南。历书里的其他历法要分别在各自的应用里添加。",
   close:"关闭",
   intro:"选择你的出生年份，用最简单的话看你的2027年。想要更精准？可在下方补充更多资料，完全自愿。",
   year_label:"你的出生年份", year_ph:"选择年份",
@@ -1143,6 +1154,7 @@ ja:{
   install:"ホーム画面に追加", install_title:"ホーム画面に追加",
   install_ios:"iPhone・iPad：共有ボタンをタップして「ホーム画面に追加」を選びます。",
   install_android:"Android：ブラウザのメニュー（⋮）から「ホーム画面に追加」または「アプリをインストール」を選びます。",
+  a2c_title:"2027年 運勢ガイドをホーム画面に追加", a2c_text:"追加されるのはこの2027年 運勢ガイドだけです。ほかの暦は、それぞれのアプリの中から個別に追加できます。",
   close:"閉じる",
   intro:"生まれ年を選ぶと、あなたの2027年がやさしい言葉で分かります。もっと詳しく知りたい方は、下の詳細を入力してください（任意です）。",
   year_label:"生まれ年", year_ph:"年を選択",
@@ -1609,6 +1621,8 @@ function init(){
     if (dlg.showModal) dlg.showModal(); else alert(t("install_ios") + "\n\n" + t("install_android"));
   });
   $("installClose").addEventListener("click", () => $("installDlg").close());
+  if (standalone) $("a2cCard").hidden = true;
+  $("a2cBtn").addEventListener("click", () => $("installBtn").click());
 
   $("themeBtn").addEventListener("click", toggleTheme);
   window.addEventListener("hashchange", route);

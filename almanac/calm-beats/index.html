@@ -622,6 +622,8 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
       <h2 data-i="privT"></h2>
       <p data-i="priv"></p>
       <div data-show="info">
+        <div class="row" style="margin-top:18px"><button class="btn ghost" type="button" id="a2hsInfo" data-i="a2hs"></button></div>
+        <p class="small" id="a2hsMsg2" style="margin-top:8px"></p>
         <div id="donInfo" style="margin-top:18px"></div>
         <h2 style="margin-top:22px" data-i="srcT"></h2>
         <div class="small" id="srcList"></div>
@@ -1477,6 +1479,10 @@ $("theme").addEventListener("click", () => { theme = theme === "dark" ? "light" 
 $("hcBtn").addEventListener("click", headphoneCheck);
 $("shareBtn").addEventListener("click", shareApp);
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+$("a2hsInfo").addEventListener("click", () => {
+  if (deferredPrompt){ deferredPrompt.prompt(); deferredPrompt = null; }
+  else { $("a2hsMsg2").textContent = UI[lang].a2hsHelp; }
+});
 $("a2hs").addEventListener("click", () => {
   if (deferredPrompt){ deferredPrompt.prompt(); deferredPrompt = null; }
   else { $("a2hsMsg").textContent = UI[lang].a2hsHelp; }

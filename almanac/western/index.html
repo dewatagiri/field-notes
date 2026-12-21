@@ -1780,7 +1780,7 @@ function signSheet(i){
 function vMore(){
  const rows=[...toolOrder().map(id=>TOOLS[id]),['My details and settings','Your birthday, place, text size and saved data','⚙'+VS,'#settings'],['Support this almanac','It’s free. A small thank-you helps keep it going.','♥'+VS,'#support'],['About and privacy','How it works and what stays on your phone','i','#about']];
  return `<h1 tabindex="-1">More</h1><ul class="list">${rows.map(([t,d,ic,href])=>`<li><a class="li" href="${href}"><span class="ico gl" aria-hidden="true">${ic}</span><span class="tx"><b>${t}</b><small>${d}</small></span><span class="chev" aria-hidden="true">›</span></a></li>`).join('')}</ul>
- <div class="btns"><button type="button" class="btn" id="shareApp2">Share this app</button><button type="button" class="btn" data-install>Add to home screen</button><button type="button" class="btn" data-keepsafe></button></div>`+caveats();
+ <div class="btns"><button type="button" class="btn" id="shareApp2">Share this app</button><button type="button" class="btn" data-install>Add to home screen</button><button type="button" class="btn" data-keepsafe></button></div><p class="small">Add to home screen adds the Western Almanac only. The other calendars in the almanac are added on their own, from inside each app.</p>`+caveats();
 }
 function vSettings(){
  const me=store.me||{}, order=toolOrder();
