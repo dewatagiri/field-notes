@@ -229,6 +229,11 @@ label.f input{font-weight:400}
 .btns.c{justify-content:center}
 .btns [aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc2)}
 /* panduan solat 5 waktu */
+.pgsw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px;margin:0 0 12px}
+.pgsw a{display:grid;place-items:center;min-height:44px;border-radius:11px;text-decoration:none;font-weight:700;font-size:.95rem;color:var(--muted);text-align:center;padding:4px 6px}
+.pgsw a[aria-current="page"]{background:var(--acc);color:#fff}
+.pgpick.jz{grid-template-columns:repeat(3,1fr);margin:0 0 4px}
+.pgpick.jz button{min-height:48px;align-content:center}
 .pgpick{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
 .pgpick button{display:grid;gap:1px;justify-items:center;align-content:start;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:8px 2px;min-height:64px;cursor:pointer;min-width:0}
 .pgpick b{font-size:.86rem}
@@ -910,6 +915,7 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
  </section>
 
  <section class="page" id="p-panduan" hidden>
+  <nav class="pgsw" aria-label="Solat"><a href="#panduan" aria-current="page" data-t="sw5"></a><a href="#jenazah" data-t="swJ"></a></nav>
   <section class="card" aria-labelledby="pgh1">
    <h2 id="pgh1" data-t="pgH"></h2>
    <p class="note" data-t="pgIntro"></p>
@@ -930,6 +936,27 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
   <p class="note" id="pgnote"></p>
   <p class="note" id="pgsrc"></p>
   <div class="btns c"><a class="btn" href="#sunat" data-t="pgToSunat"></a><a class="btn" href="#solat" data-t="pgToTimes"></a><a class="btn" href="#kiblat" data-t="pgToQibla"></a></div>
+ </section>
+
+ <section class="page" id="p-jenazah" hidden>
+  <nav class="pgsw" aria-label="Solat"><a href="#panduan" data-t="sw5"></a><a href="#jenazah" aria-current="page" data-t="swJ"></a></nav>
+  <section class="card" aria-labelledby="jzh1">
+   <h2 id="jzh1" data-t="jzH"></h2>
+   <p data-t="jzIntro"></p>
+   <p class="sng" data-t="jzWho"></p>
+   <div class="pgpick jz" id="jzpick"></div>
+   <p class="sng" data-t="jzMap"></p>
+   <ol class="pgmap" id="jzmap"></ol>
+   <div class="readopts" data-readopts></div>
+  </section>
+  <h2 class="pgsec" data-t="jzBefore"></h2>
+  <div id="jzbefore"></div>
+  <h2 class="pgsec" data-t="pgSteps"></h2>
+  <div id="jzsteps"></div>
+  <h2 class="pgsec" data-t="jzRef"></h2>
+  <div id="jzafter"></div>
+  <p class="note" id="jznote"></p>
+  <div class="btns c"><a class="btn" href="#tahlil" data-t="toTahlil"></a></div>
  </section>
 
  <section class="page" id="p-sunat" hidden>
@@ -2810,10 +2837,10 @@ Object.assign(I18N.en, {
 });
 
 /* ---------- pages ---------- */
-const ROUTES = { takwim: 'p-cal', solat: 'p-solat', kiblat: 'p-kiblat', panduan: 'p-panduan', sunat: 'p-sunat', doa: 'p-doa', wirid: 'p-wirid', tahlil: 'p-tahlil', lagi: 'p-more' };
+const ROUTES = { takwim: 'p-cal', solat: 'p-solat', kiblat: 'p-kiblat', panduan: 'p-panduan', jenazah: 'p-jenazah', sunat: 'p-sunat', doa: 'p-doa', wirid: 'p-wirid', tahlil: 'p-tahlil', lagi: 'p-more' };
 function showPage(id, keepScroll) {
  document.querySelectorAll('.page').forEach(p => { p.hidden = p.id !== id; });
- const tab = id === 'p-solat' || id === 'p-kiblat' ? 'p-cal' : id;
+ const tab = id === 'p-solat' || id === 'p-kiblat' ? 'p-cal' : id === 'p-jenazah' ? 'p-panduan' : id;
  document.querySelectorAll('[data-tab]').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
  if (!keepScroll) window.scrollTo(0, 0);
  if (window.qibla) qibla.page(id === 'p-kiblat');
@@ -3126,7 +3153,80 @@ function panduanPage() {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) { pgSel = b.dataset.pg; panduanPage(); const n = document.querySelector(`[data-pg="${pgSel}"]`); if (n) n.focus({ preventScroll: true }); } });
 
-window.renderPages = function () { readOpts(); panduanPage(); doaPage(); wiridPage(); tahlilPage(); $('short-caveat').textContent = T().shortCaveat; };
+/* ---------- solat jenazah: funeral prayer, Shafi'i school ---------- */
+Object.assign(I18N.ms, { sw5: 'Solat 5 waktu', swJ: 'Solat Jenazah', jzH: 'Panduan solat jenazah', jzIntro: 'Solat untuk mendoakan orang Islam yang telah meninggal dunia. Hukumnya fardu kifayah: jika sudah ada yang menunaikannya, gugur kewajipan orang lain. Solat ini dibuat sambil berdiri, dengan empat takbir, tanpa rukuk dan sujud.', jzWho: 'Jenazah', jzMap: 'Empat takbir', jzT: 'Takbir {n}', jzBefore: 'Sebelum solat', jzRef: 'Rujukan ringkas', toTahlil: 'Tahlil dan doa arwah ›' });
+Object.assign(I18N.id, { sw5: 'Salat 5 waktu', swJ: 'Salat Jenazah', jzH: 'Panduan salat jenazah', jzIntro: 'Salat untuk mendoakan orang Islam yang telah meninggal dunia. Hukumnya fardu kifayah: jika sudah ada yang menunaikannya, gugur kewajiban yang lain. Salat ini dilakukan sambil berdiri, dengan empat takbir, tanpa rukuk dan sujud.', jzWho: 'Jenazah', jzMap: 'Empat takbir', jzT: 'Takbir {n}', jzBefore: 'Sebelum salat', jzRef: 'Rujukan singkat', toTahlil: 'Tahlil dan doa arwah ›' });
+Object.assign(I18N.en, { sw5: 'Five daily prayers', swJ: 'Funeral prayer', jzH: 'Guide to the funeral prayer (solat jenazah)', jzIntro: 'A prayer for a Muslim who has passed away. It is fard kifayah: once some people have performed it, the duty is lifted from the rest. It is prayed standing, with four takbirs and no bowing or sujud.', jzWho: 'The deceased', jzMap: 'The four takbirs', jzT: 'Takbir {n}', jzBefore: 'Before you pray', jzRef: 'Quick reference', toTahlil: 'Tahlil and prayers for the deceased ›' });
+const JZ_WHO = {
+ m: { t: { ms: 'Lelaki', id: 'Laki-laki', en: 'Man' }, ar: 'أُصَلِّي عَلَىٰ هَٰذَا الْمَيِّتِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَىٰ', tr: 'Usolli ‘ala hazal-mayyiti arba‘a takbiratin fardha kifayatin makmuman lillahi ta‘ala.', w: { ms: 'jenazah ini', id: 'jenazah ini', en: 'this deceased man' } },
+ f: { t: { ms: 'Perempuan', id: 'Perempuan', en: 'Woman' }, ar: 'أُصَلِّي عَلَىٰ هَٰذِهِ الْمَيِّتَةِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَىٰ', tr: 'Usolli ‘ala hazihil-mayyitati arba‘a takbiratin fardha kifayatin makmuman lillahi ta‘ala.', w: { ms: 'jenazah perempuan ini', id: 'jenazah perempuan ini', en: 'this deceased woman' } },
+ c: { t: { ms: 'Kanak-kanak', id: 'Anak-anak', en: 'Child' }, ar: 'أُصَلِّي عَلَىٰ هَٰذَا الْمَيِّتِ الطِّفْلِ أَرْبَعَ تَكْبِيرَاتٍ فَرْضَ كِفَايَةٍ مَأْمُومًا لِلَّهِ تَعَالَىٰ', tr: 'Usolli ‘ala hazal-mayyitit-tifli arba‘a takbiratin fardha kifayatin makmuman lillahi ta‘ala.', w: { ms: 'jenazah kanak-kanak ini', id: 'jenazah anak ini', en: 'this deceased child' } }
+};
+const JZ_MEAN = { ms: 'Sahaja aku solat ke atas {w} empat takbir, fardu kifayah, mengikut imam, kerana Allah Taala.', id: 'Aku berniat salat atas {w} empat takbir, fardu kifayah, sebagai makmum, karena Allah Ta’ala.', en: 'I pray over {w} with four takbirs, as fard kifayah, following the imam, for the sake of Allah.' };
+const JZ_D3 = {
+ m: { ar: 'اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهِ مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهُ دَارًا خَيْرًا مِنْ دَارِهِ، وَأَهْلًا خَيْرًا مِنْ أَهْلِهِ، وَزَوْجًا خَيْرًا مِنْ زَوْجِهِ، وَأَدْخِلْهُ الْجَنَّةَ، وَأَعِذْهُ مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ',
+  tr: 'Allahummaghfir lahu warhamhu wa ‘afihi wa‘fu ‘anhu, wa akrim nuzulahu, wa wassi‘ mudkhalahu, waghsilhu bil-ma-i wath-thalji wal-barad, wa naqqihi minal-khataya kama naqqaitath-thaubal-abyadha minad-danas, wa abdilhu daran khairan min darihi, wa ahlan khairan min ahlihi, wa zaujan khairan min zaujihi, wa adkhilhul-jannata, wa a‘izhu min ‘azabil-qabri wa min ‘azabin-nar.' },
+ f: { ar: 'اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا وَعَافِهَا وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا، وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهَا مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهَا دَارًا خَيْرًا مِنْ دَارِهَا، وَأَهْلًا خَيْرًا مِنْ أَهْلِهَا، وَزَوْجًا خَيْرًا مِنْ زَوْجِهَا، وَأَدْخِلْهَا الْجَنَّةَ، وَأَعِذْهَا مِنْ عَذَابِ الْقَبْرِ وَمِنْ عَذَابِ النَّارِ',
+  tr: 'Allahummaghfir laha warhamha wa ‘afiha wa‘fu ‘anha, wa akrim nuzulaha, wa wassi‘ mudkhalaha, waghsilha bil-ma-i wath-thalji wal-barad, wa naqqiha minal-khataya kama naqqaitath-thaubal-abyadha minad-danas, wa abdilha daran khairan min dariha, wa ahlan khairan min ahliha, wa zaujan khairan min zaujiha, wa adkhilhal-jannata, wa a‘izha min ‘azabil-qabri wa min ‘azabin-nar.' },
+ c: { ar: 'اللَّهُمَّ اجْعَلْهُ فَرَطًا لِأَبَوَيْهِ، وَسَلَفًا وَذُخْرًا، وَعِظَةً وَاعْتِبَارًا وَشَفِيعًا، وَثَقِّلْ بِهِ مَوَازِينَهُمَا، وَأَفْرِغِ الصَّبْرَ عَلَىٰ قُلُوبِهِمَا',
+  tr: 'Allahummaj‘alhu faratan li abawaihi, wa salafan wa zukhran, wa ‘izatan wa‘tibaran wa syafi‘an, wa thaqqil bihi mawazinahuma, wa afrighis-sobra ‘ala qulubihima.',
+  m: { ms: 'Ya Allah, jadikanlah dia pendahulu bagi kedua ibu bapanya, simpanan dan bekalan, peringatan, pengajaran dan pemberi syafaat. Beratkanlah timbangan amal ibu bapanya dengannya, dan curahkanlah kesabaran ke dalam hati mereka.', id: 'Ya Allah, jadikanlah dia pendahulu bagi kedua orang tuanya, simpanan dan bekal, peringatan, pelajaran, dan pemberi syafaat. Beratkanlah timbangan amal orang tuanya dengannya, dan curahkanlah kesabaran ke dalam hati mereka.', en: 'O Allah, make this child one who goes ahead for the parents, a treasure stored for them, a reminder, a lesson and an intercessor. Make their scales heavy through this child, and pour patience into their hearts.' } }
+};
+JZ_D3.m.m = JZ_D3.f.m = { ms: 'Ya Allah, ampunilah dia, rahmatilah dia, sejahterakanlah dia dan maafkanlah dia. Muliakanlah tempat tinggalnya dan luaskanlah tempat masuknya. Bersihkanlah dia dengan air, salji dan embun beku, dan sucikanlah dia daripada kesalahan seperti Engkau menyucikan kain putih daripada kotoran. Gantikanlah untuknya rumah yang lebih baik daripada rumahnya, keluarga yang lebih baik daripada keluarganya dan pasangan yang lebih baik daripada pasangannya. Masukkanlah dia ke dalam syurga, dan lindungilah dia daripada azab kubur dan azab neraka.', id: 'Ya Allah, ampunilah dia, rahmatilah dia, selamatkanlah dia, dan maafkanlah dia. Muliakanlah tempat tinggalnya dan luaskanlah tempat masuknya. Bersihkanlah dia dengan air, salju, dan embun, dan sucikanlah dia dari kesalahan seperti Engkau menyucikan kain putih dari kotoran. Gantikanlah untuknya rumah yang lebih baik dari rumahnya, keluarga yang lebih baik dari keluarganya, dan pasangan yang lebih baik dari pasangannya. Masukkanlah dia ke dalam surga, dan lindungilah dia dari azab kubur dan azab neraka.', en: 'O Allah, forgive the deceased, have mercy, grant well-being and pardon. Honour their resting place and widen their entrance. Wash them with water, snow and hail, and cleanse them of sins as You cleanse a white cloth of dirt. Give them a home better than their home, a family better than their family and a spouse better than their spouse. Admit them to Paradise, and protect them from the punishment of the grave and the punishment of the Fire.' };
+const JZ_D4 = { m: { ar: 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهُ، وَلَا تَفْتِنَّا بَعْدَهُ، وَاغْفِرْ لَنَا وَلَهُ', tr: 'Allahumma la tahrimna ajrahu, wa la taftinna ba‘dahu, waghfir lana wa lahu.' }, f: { ar: 'اللَّهُمَّ لَا تَحْرِمْنَا أَجْرَهَا، وَلَا تَفْتِنَّا بَعْدَهَا، وَاغْفِرْ لَنَا وَلَهَا', tr: 'Allahumma la tahrimna ajraha, wa la taftinna ba‘daha, waghfir lana wa laha.' } };
+JZ_D4.m.m = JZ_D4.f.m = { ms: 'Ya Allah, janganlah Engkau halang kami daripada mendapat pahalanya, janganlah Engkau uji kami selepas pemergiannya, dan ampunilah kami dan dia.', id: 'Ya Allah, janganlah Engkau halangi kami dari pahalanya, janganlah Engkau uji kami sepeninggalnya, dan ampunilah kami dan dia.', en: 'O Allah, do not deprive us of the reward, do not test us after this loss, and forgive us and the deceased.' };
+const JZ_S = [
+ { p: 'stand', r: 1, k: 'niat', t: { ms: 'Berdiri dan niat', id: 'Berdiri dan niat', en: 'Stand and make the intention' }, h: { ms: 'Berdiri menghadap kiblat dalam saf di belakang imam. Niat dibuat di dalam hati serentak dengan takbir pertama. Kalau tidak pasti lelaki atau perempuan, cukup berniat “solat ke atas jenazah yang disolatkan oleh imam”.', id: 'Berdiri menghadap kiblat dalam saf di belakang imam. Niat dilakukan di dalam hati bersamaan dengan takbir pertama. Kalau tidak tahu laki-laki atau perempuan, cukup berniat “salat atas jenazah yang disalatkan imam”.', en: 'Stand facing the qibla in the rows behind the imam. Make the intention in your heart with the first takbir. If you do not know whether it is a man or a woman, it is enough to intend “to pray over the person the imam is praying over”.' } },
+ { p: 'takbir', r: 1, k: 't1', t: { ms: 'Takbir 1: Al-Fatihah', id: 'Takbir 1: Al-Fatihah', en: 'Takbir 1: Al-Fatihah' }, h: { ms: 'Angkat tangan dan sebut “Allahu akbar”, kemudian letakkan tangan seperti solat biasa. Baca Al-Fatihah dengan perlahan. Doa iftitah tidak dibaca.', id: 'Angkat tangan dan ucapkan “Allahu akbar”, lalu letakkan tangan seperti salat biasa. Baca Al-Fatihah dengan pelan. Doa iftitah tidak dibaca.', en: 'Raise the hands and say “Allahu akbar”, then place them as in a normal prayer. Recite Al-Fatihah quietly. The opening dua is left out.' }, ref: 'Bukhari 1335' },
+ { p: 'takbir', r: 1, k: 't2', t: { ms: 'Takbir 2: Selawat', id: 'Takbir 2: Selawat', en: 'Takbir 2: Salawat' }, h: { ms: 'Takbir sekali lagi sambil mengangkat tangan, kemudian baca selawat ke atas Nabi. Selawat pendek pun memadai.', id: 'Takbir lagi sambil mengangkat tangan, lalu baca selawat atas Nabi. Selawat pendek pun sudah cukup.', en: 'Say the takbir again, raising the hands, then recite the salawat upon the Prophet. A short salawat is enough.' } },
+ { p: 'takbir', r: 1, k: 't3', t: { ms: 'Takbir 3: Doa untuk jenazah', id: 'Takbir 3: Doa untuk jenazah', en: 'Takbir 3: Dua for the deceased' }, h: { ms: 'Inilah tujuan utama solat jenazah. Kalau belum hafal doa penuh, baca doa pendek.', id: 'Inilah inti salat jenazah. Kalau belum hafal doa lengkap, baca doa pendek.', en: 'This is the heart of the funeral prayer. If you do not know the full dua yet, use the short one.' }, ref: 'Muslim 963' },
+ { p: 'takbir', r: 1, k: 't4', t: { ms: 'Takbir 4: Doa penutup', id: 'Takbir 4: Doa penutup', en: 'Takbir 4: Closing dua' }, h: { ms: 'Takbir keempat ialah rukun. Doa selepasnya sunat.', id: 'Takbir keempat adalah rukun. Doa sesudahnya sunah.', en: 'The fourth takbir is essential. The dua after it is recommended.' }, ref: 'Abu Daud 3201' },
+ { p: 'up', r: 1, k: 'sl', t: { ms: 'Salam', id: 'Salam', en: 'Salam' }, h: { ms: 'Masih berdiri, toleh ke kanan dan beri salam, kemudian ke kiri. Salam pertama rukun, salam kedua sunat.', id: 'Masih berdiri, menoleh ke kanan dan beri salam, lalu ke kiri. Salam pertama rukun, salam kedua sunah.', en: 'Still standing, turn to the right with the salam, then to the left. The first salam is essential, the second is recommended.' } }
+];
+const JZ_REF = {
+ ms: { b: ['Syarat dan persediaan', ['Orang yang solat: suci, menutup aurat dan menghadap kiblat, sama seperti solat biasa', 'Jenazah sudah dimandikan. Sebaiknya sudah dikafankan', 'Jenazah diletakkan di hadapan orang yang solat', 'Imam berdiri setentang kepala jenazah lelaki, atau setentang pinggang jenazah perempuan', 'Tiada azan dan iqamah']],
+  ru: ['7 rukun solat jenazah', ['Niat', 'Berdiri bagi yang mampu', 'Empat kali takbir', 'Membaca Al-Fatihah', 'Selawat ke atas Nabi selepas takbir kedua', 'Doa untuk jenazah selepas takbir ketiga', 'Salam yang pertama']],
+  la: ['Datang lambat?', ['Terus takbir dan ikut imam pada takbir yang sedang dibuat', 'Mula dengan Al-Fatihah, walaupun imam sudah sampai bacaan lain', 'Selepas imam memberi salam, cukupkan baki takbir dengan bacaannya, kemudian beri salam']],
+  gh: ['Solat jenazah ghaib', ['Dibuat apabila jenazah berada di tempat lain yang jauh', 'Cara dan bacaannya sama. Niatkan untuk jenazah ghaib', 'Dibolehkan dalam mazhab Syafi‘i. Mazhab lain ada pandangan berbeza']],
+  s: 'Bacaan pendek', l: 'Bacaan penuh', sal: 'Selawat', girl: 'Untuk kanak-kanak perempuan, tukar “hu” kepada “ha” (contoh: ij‘alha) dan sebut “hazihil-mayyitatit-tiflati” dalam niat.', im: 'Imam menyebut “imaman” sebagai ganti “makmuman”.',
+  map: ['Al-Fatihah', 'Selawat', 'Doa untuk jenazah', 'Doa penutup, kemudian salam'],
+  note: 'Panduan asas ini ikut mazhab Syafi‘i. Untuk urusan memandikan, mengafankan dan mengebumikan, rujuk masjid atau pejabat agama setempat. Belajarlah bacaan yang betul dengan guru.' },
+ id: { b: ['Syarat dan persiapan', ['Orang yang salat: suci, menutup aurat, dan menghadap kiblat, sama seperti salat biasa', 'Jenazah sudah dimandikan. Sebaiknya sudah dikafani', 'Jenazah diletakkan di depan orang yang salat', 'Imam berdiri sejajar kepala jenazah laki-laki, atau sejajar pinggang jenazah perempuan', 'Tidak ada azan dan ikamah']],
+  ru: ['7 rukun salat jenazah', ['Niat', 'Berdiri bagi yang mampu', 'Empat kali takbir', 'Membaca Al-Fatihah', 'Selawat atas Nabi setelah takbir kedua', 'Doa untuk jenazah setelah takbir ketiga', 'Salam yang pertama']],
+  la: ['Datang terlambat?', ['Langsung takbir dan ikuti imam pada takbir yang sedang dilakukan', 'Mulai dengan Al-Fatihah, walaupun imam sudah sampai bacaan lain', 'Setelah imam salam, lengkapi sisa takbir dengan bacaannya, lalu salam']],
+  gh: ['Salat gaib', ['Dilakukan kalau jenazah berada di tempat lain yang jauh', 'Cara dan bacaannya sama. Niatkan untuk jenazah yang gaib', 'Dibolehkan dalam mazhab Syafi‘i. Mazhab lain punya pandangan berbeda']],
+  s: 'Bacaan pendek', l: 'Bacaan lengkap', sal: 'Selawat', girl: 'Untuk anak perempuan, ganti “hu” dengan “ha” (contoh: ij‘alha) dan ucapkan “hazihil-mayyitatit-tiflati” dalam niat.', im: 'Imam mengucapkan “imaman” sebagai ganti “makmuman”.',
+  map: ['Al-Fatihah', 'Selawat', 'Doa untuk jenazah', 'Doa penutup, lalu salam'],
+  note: 'Panduan dasar ini mengikuti mazhab Syafi‘i. Untuk memandikan, mengafani, dan menguburkan jenazah, hubungi masjid atau pengurus jenazah setempat. Belajarlah bacaan yang benar dari guru.' },
+ en: { b: ['Conditions and preparation', ['Those praying: in a state of purity, aurat covered and facing the qibla, as in any prayer', 'The body has been washed, and preferably shrouded', 'The body is placed in front of those praying', 'The imam stands in line with the head of a man, or the waist of a woman', 'There is no azan or iqamah']],
+  ru: ['The 7 essentials', ['Intention', 'Standing, if able', 'Four takbirs', 'Reciting Al-Fatihah', 'Salawat upon the Prophet after the second takbir', 'Dua for the deceased after the third takbir', 'The first salam']],
+  la: ['Arrived late?', ['Say the takbir at once and join the imam where he is', 'Start with Al-Fatihah, even if the imam has moved on', 'After the imam gives the salam, complete the remaining takbirs with their recitations, then give your salam']],
+  gh: ['Praying for someone who is far away', ['This is the ghaib prayer, for when the body is in another, distant place', 'The method and recitations are the same. Intend it for the absent person', 'It is allowed in the Shafi‘i school. Other schools differ']],
+  s: 'Short version', l: 'Full version', sal: 'Salawat', girl: 'For a girl, change “hu” to “ha” (for example ij‘alha) and say “hazihil-mayyitatit-tiflati” in the intention.', im: 'The imam says “imaman” instead of “makmuman”.',
+  map: ['Al-Fatihah', 'Salawat', 'Dua for the deceased', 'Closing dua, then salam'],
+  note: 'This basic guide follows the Shafi‘i school. For washing, shrouding and burial, contact your local mosque or religious office. Learn the correct recitation from a teacher.' }
+};
+let jzSel = 'm';
+function jenazahPage() {
+ const t = T(), L = S.lang, R = JZ_REF[L], W = JZ_WHO[jzSel], tz = PG_S.find(s => s.p === 'takbir').z[0], fin = PG_S.filter(s => s.z && s.z.length === 3).pop().z[1], shortS = PG_S.find(s => s.only && s.z && s.z.length === 2).z[1], sal = PG_S[PG_S.length - 1].z[0];
+ const h = v => `<p class="then">${esc(v)}</p>`, fold = (v, x) => `<details class="yasin"><summary>${esc(v)}</summary>${x}</details>`;
+ $('jzpick').innerHTML = Object.entries(JZ_WHO).map(([k, v]) => `<button type="button" data-jz="${k}" aria-pressed="${k === jzSel}"><b>${esc(v.t[L])}</b></button>`).join('');
+ $('jzmap').innerHTML = R.map.map((v, i) => `<li><b>${esc(fill(t.jzT, { n: i + 1 }))}</b><span>${esc(v)}</span></li>`).join('');
+ const f = jzSel === 'f' ? 'f' : 'm', B = {
+  niat: pgRead({ ar: W.ar, tr: W.tr, m: { [L]: fill(JZ_MEAN[L], { w: W.w[L] }) } }) + `<p class="note">${esc(R.im)}</p>` + (jzSel === 'c' ? `<p class="note">${esc(R.girl)}</p>` : ''),
+  t1: pgRead(tz) + passage('fatihah'),
+  t2: h(R.s) + pgRead(shortS) + fold(`${R.sal}: ${R.l}`, pgRead(fin)),
+  t3: jzSel === 'c' ? pgRead(JZ_D3.c) : h(R.s) + pgRead(ARWAH[f]) + h(R.l) + pgRead(JZ_D3[f]),
+  t4: pgRead(JZ_D4[f]), sl: pgRead(sal) };
+ $('jzsteps').innerHTML = JZ_S.map((s, i) => `<section class="card step pgs"><div class="pgt"><svg viewBox="0 0 48 48" aria-hidden="true">${PG_POSE[s.p]}</svg><div><h3>${i + 1}. ${esc(s.t[L])}</h3><span class="badge">${esc(t.pgRukun)}</span></div></div><p class="pgh">${esc(s.h[L])}</p>${B[s.k]}${s.ref && !(jzSel === 'c' && s.k === 't3') ? `<p class="rf">${esc(s.ref)}</p>` : ''}</section>`).join('');
+ const box = (id, a, tag) => { const o = $(id); return `<details class="card pgd" id="${id}"${o && o.open ? ' open' : ''}><summary><h2>${esc(a[0])}</h2></summary><${tag} class="pgl">${a[1].map(v => `<li>${esc(v)}</li>`).join('')}</${tag}></details>`; };
+ $('jzbefore').innerHTML = box('jzd-b', R.b, 'ul');
+ $('jzafter').innerHTML = box('jzd-ru', R.ru, 'ol') + box('jzd-la', R.la, 'ol') + box('jzd-gh', R.gh, 'ul');
+ $('jznote').textContent = R.note;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-jz]'); if (b) { jzSel = b.dataset.jz; jenazahPage(); const n = document.querySelector(`[data-jz="${jzSel}"]`); if (n) n.focus({ preventScroll: true }); } });
+
+window.renderPages = function () { readOpts(); panduanPage(); jenazahPage(); doaPage(); wiridPage(); tahlilPage(); $('short-caveat').textContent = T().shortCaveat; };
 
 document.addEventListener('click', e => {
  const b = e.target.closest('button,a'); if (!b) return;
