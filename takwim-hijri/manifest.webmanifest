@@ -20,5 +20,11 @@
       "type": "image/png",
       "purpose": "any"
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://dewatagiri.github.io/field-notes/takwim-hijri/manifest.webmanifest"
+    }
   ]
 }
