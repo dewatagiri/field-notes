@@ -205,7 +205,7 @@ dialog h2{font-size:1.1rem;margin-bottom:10px}dialog p{margin:0 0 10px}
 .rf{margin-top:8px;font-size:.78rem;color:var(--muted)}
 .then{margin-top:10px;font-size:.82rem;color:var(--muted);font-weight:600}
 .intent{background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:600;margin:4px 0 8px}
-details.yasin{margin-top:6px} details.fold>summary::after{content:'▾';margin-left:auto;font-size:20px} details.fold[open]>summary::after{content:'▴'} #tahlilbox .step{scroll-margin-top:12px}
+.row2>*,label>select{min-width:0;max-width:100%} details.yasin{margin-top:6px} details.fold>summary::after{content:'▾';margin-left:auto;font-size:20px} details.fold[open]>summary::after{content:'▴'} #tahlilbox .step{scroll-margin-top:12px}
 details.yasin>summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}
 .cnt{margin-top:10px;width:100%;min-height:52px;border-radius:14px;border:1.5px dashed var(--acc);background:#fff;color:var(--acc2);font-size:1rem;cursor:pointer}
 .cnt b{font-size:1.4rem}
@@ -2773,7 +2773,7 @@ Object.assign(I18N.ms, {
  mode: 'Bacaan', modeShort: 'Ringkas', modeFull: 'Penuh (dengan Yasin)', arwahName: 'Nama arwah (pilihan)', forWho: 'Doa untuk',
  genders: { m: 'Arwah lelaki', f: 'Arwah perempuan', p: 'Ramai arwah' },
  intent: 'Bacaan ini dihadiahkan kepada {who}.', whoName: { m: 'arwah {n}', f: 'arwah {n}', p: 'arwah {n} dan seluruh kaum muslimin' }, whoNone: { m: 'arwah yang kita kasihi', f: 'arwah yang kita kasihi', p: 'roh kaum keluarga dan seluruh kaum muslimin' },
- openYasin: 'Buka Surah Yasin (83 ayat)', then: 'Kemudian baca',
+ needDate: 'Isi tarikh meninggal dunia dahulu', openYasin: 'Buka Surah Yasin (83 ayat)', then: 'Kemudian baca',
  burialH: 'Doa selepas pengebumian',
  memH: 'Tarikh tahlil dan haul', death: 'Tarikh meninggal dunia', afterMaghribQ: 'Meninggal selepas Maghrib',
  memNote: 'Tahlil hari ke-3, ke-7, ke-40 dan ke-100 ialah amalan budaya, bukan kewajipan agama. Di sini hari meninggal dikira hari pertama; cara mengira berbeza mengikut tempat. Haul ialah ulang tahun kematian ikut tarikh Hijri. Nama dan tarikh disimpan dalam telefon ini sahaja.',
@@ -2798,7 +2798,7 @@ Object.assign(I18N.id, {
  mode: 'Bacaan', modeShort: 'Ringkas', modeFull: 'Lengkap (dengan Yasin)', arwahName: 'Nama almarhum/almarhumah (opsional)', forWho: 'Doa untuk',
  genders: { m: 'Almarhum (laki-laki)', f: 'Almarhumah (perempuan)', p: 'Banyak arwah' },
  intent: 'Bacaan ini dihadiahkan untuk {who}.', whoName: { m: 'almarhum {n}', f: 'almarhumah {n}', p: 'arwah {n} dan seluruh kaum muslimin' }, whoNone: { m: 'almarhum yang kita sayangi', f: 'almarhumah yang kita sayangi', p: 'arwah keluarga dan seluruh kaum muslimin' },
- openYasin: 'Buka Surah Yasin (83 ayat)', then: 'Lalu baca',
+ needDate: 'Isi tanggal wafat dulu', openYasin: 'Buka Surah Yasin (83 ayat)', then: 'Lalu baca',
  burialH: 'Doa setelah pemakaman',
  memH: 'Tanggal tahlilan dan haul', death: 'Tanggal wafat', afterMaghribQ: 'Wafat setelah Magrib',
  memNote: 'Tahlilan hari ke-3, ke-7, ke-40, dan ke-100 adalah tradisi, bukan kewajiban agama. Di sini hari wafat dihitung hari pertama; cara menghitung berbeda di tiap daerah. Haul adalah peringatan tahunan menurut tanggal Hijriah. Nama dan tanggal hanya tersimpan di HP ini.',
@@ -2823,7 +2823,7 @@ Object.assign(I18N.en, {
  mode: 'Reading', modeShort: 'Short', modeFull: 'Full (with Yasin)', arwahName: 'Name of the deceased (optional)', forWho: 'Dua for',
  genders: { m: 'A man', f: 'A woman', p: 'Several people' },
  intent: 'This recitation is dedicated to {who}.', whoName: { m: 'the late {n}', f: 'the late {n}', p: 'the late {n} and all Muslims who have passed away' }, whoNone: { m: 'our loved one who has passed away', f: 'our loved one who has passed away', p: 'our family members and all Muslims who have passed away' },
- openYasin: 'Open Surah Yasin (83 verses)', then: 'Then say',
+ needDate: 'Fill in the date of death first', openYasin: 'Open Surah Yasin (83 verses)', then: 'Then say',
  burialH: 'Dua after the burial',
  memH: 'Tahlil and haul dates', death: 'Date of death', afterMaghribQ: 'Passed away after Maghrib',
  memNote: 'Tahlil on the 3rd, 7th, 40th and 100th day is a cultural practice, not a religious duty. Here the day of death counts as day one; the counting differs between places. The haul is the yearly anniversary by the Hijri date. Names and dates stay on this phone only.',
@@ -2978,8 +2978,9 @@ function savedList() {
  const t = T(), L = S.arwah || [];
  $('alist').innerHTML = L.length ? L.map((a, i) => `<li><div class="li"><span class="tx"><b>${esc(a.name || '—')}</b><small>${esc(t.genders[a.g] || '')} · ${esc(gMid(a.d))}</small></span><button type="button" class="btn sm" data-aload="${i}">${esc(t.load)}</button><button type="button" class="btn sm warn" data-adel="${i}">${esc(t.remove)}</button></div></li>`).join('') : `<li class="none">${esc(t.noneSaved)}</li>`;
 }
+function askDate() { $('ddate').focus(); toast(T().needDate); }
 function icsFile() {
- const info = deathInfo(); if (!info) return;
+ const info = deathInfo(); if (!info) { askDate(); return; }
  const t = T(), nm = ($('aname').value || '').trim(), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
  const ymd = d => iso(d).replace(/-/g, ''), lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Takwim Hijri//EN', 'CALSCALE:GREGORIAN'];
  const ev = (day, title, i) => lines.push('BEGIN:VEVENT', `UID:takwim-${ymd(day)}-${i}-${Math.random().toString(36).slice(2, 8)}`, `DTSTAMP:${stamp}`, `DTSTART;VALUE=DATE:${ymd(day)}`, `DTEND;VALUE=DATE:${ymd(day + 1)}`,
@@ -3248,7 +3249,7 @@ document.addEventListener('click', e => {
    const keep = todayDn() - 400; for (const k of Object.keys(S.done)) if (+k < keep) delete S.done[k]; save(); doaPage(); return; }
   case 'tap': tcount++; buzz(tcount === ttarget ? [40, 60, 40] : 10); tasbihShow(); return;
   case 'treset': tcount = 0; tasbihShow(); return;
-  case 'asave': { const info = deathInfo(); if (!info) { $('ddate').focus(); return; } S.arwah = S.arwah || [];
+  case 'asave': { const info = deathInfo(); if (!info) { askDate(); return; } S.arwah = S.arwah || [];
    const rec = { name: ($('aname').value || '').trim(), g: S.agender || 'm', d: info.d, mg: info.mg };
    const i = S.arwah.findIndex(a => a.name === rec.name && a.d === rec.d); if (i >= 0) S.arwah[i] = rec; else S.arwah.unshift(rec);
    S.arwah = S.arwah.slice(0, 30); save(); savedList(); toast(T().save + ' ✓'); return; }
