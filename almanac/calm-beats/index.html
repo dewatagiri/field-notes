@@ -98,6 +98,17 @@
   .card.c-focus{background:var(--pink-bg);border-color:var(--pink-bd)}
   .card.c-calm{background:var(--green-bg);border-color:var(--green-bd)}
   .card.c-meditate{background:var(--blue-bg);border-color:var(--blue-bd)}
+  .card.c-dial{background:var(--green-bg);border-color:var(--green-bd)}
+  .dcard{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin:8px 0 0}
+  .dcard i{flex:1;height:2px;background:var(--green-bd)} .dcard b{color:var(--ink);font-size:17px}
+  .dial{width:100%;max-width:300px;margin:4px auto 0;touch-action:none;cursor:grab;border-radius:24px;user-select:none;-webkit-user-select:none}
+  .dial svg{display:block;width:100%;height:auto} .dial:focus{outline:none} .dial:focus-visible{outline:3px solid var(--lav-d)}
+  .dctl{display:flex;justify-content:center;gap:10px;margin:4px 0 14px}
+  .dctl .btn{padding:0 16px;font-size:16px} #dDown,#dUp{width:52px;font-size:24px;padding:0}
+  .dctl .btn:disabled{background:var(--bg);opacity:.4}
+  .dname{width:max-content;max-width:100%;margin:0 auto 6px;padding:4px 16px;border-radius:999px;font-weight:700}
+  .z-Low{background:var(--b-theta)} .z-Mid{background:var(--b-alpha)} .z-High{background:var(--b-beta)}
+  .ddesc{text-align:center;margin:0 auto 6px;max-width:380px}
   .card.c-custom{background:var(--bg);border-color:var(--line)}
   .c-gamma{background:var(--teal-bg);border-color:var(--teal-bd)}
   .f-teal{background:var(--teal-bg);border-color:var(--teal-bd)}
@@ -144,7 +155,7 @@
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>/* KeepSafe settings: what this app saves and where it lives */
-window.KEEPSAFE_CONFIG={id:"calm-beats",name:"Calm Beats",url:"https://dewatagiri.github.io/field-notes/almanac/calm-beats/",keys:["cb_favs","cb_stats","cb_lang","cb_theme","cb_noise","cb_agreed"],file:"calm-beats",accent:"#3b6fb6",tipBottom:84,
+window.KEEPSAFE_CONFIG={id:"calm-beats",name:"Calm Beats",url:"https://dewatagiri.github.io/field-notes/almanac/calm-beats/",keys:["cb_favs","cb_stats","cb_lang","cb_theme","cb_noise","cb_agreed","cb_dial"],file:"calm-beats",accent:"#3b6fb6",tipBottom:84,
 what:{en:"your saved sessions, listening totals and settings",ms:"sesi tersimpan, jumlah masa dengar dan tetapan anda",id:"sesi tersimpan, total waktu mendengar, dan pengaturanmu",zh:"你保存的课程、聆听统计和设置"},
 worth:function(d){try{var f=JSON.parse(d.cb_favs||"[]"),t=JSON.parse(d.cb_stats||"{}");return (f&&f.length>0)||(t&&t.sessions>0)}catch(e){return false}}};</script>
 <script>
@@ -606,6 +617,13 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
       <div class="fact f-lav"><h3 data-i="why4T"></h3><p data-i="why4"></p></div>
     </section>
 
+    <!-- Tone dial -->
+    <section data-show="learn">
+      <h2 style="margin-top:22px" data-i="dlT"></h2>
+      <div class="fact f-green"><p data-i="dlA"></p></div>
+      <div class="callout" data-i="dlB"></div>
+    </section>
+
     <!-- 40 Hz -->
     <section data-show="learn">
       <h2 style="margin-top:22px" data-i="g40T"></h2>
@@ -701,6 +719,17 @@ window.KeepSafe = {open: open, label: label, _code: makeCode, _read: readCode};
       <p class="small" id="pDesc"></p>
       <p class="small" id="pPath" style="font-weight:700"></p>
       <div class="curve" id="pCurve"></div>
+      <div id="dialBox" hidden>
+        <div class="dial" id="dial" role="slider" tabindex="0" aria-valuemin="100" aria-valuemax="300" aria-valuenow="200"></div>
+        <div class="dctl">
+          <button class="btn ghost" type="button" id="dDown">−</button>
+          <button class="btn ghost" type="button" id="dReset" data-i="dlReset"></button>
+          <button class="btn ghost" type="button" id="dUp">+</button>
+        </div>
+        <p class="dname" id="dName"></p>
+        <p class="ddesc" id="dDesc"></p>
+        <p class="ps small" id="dEars"></p>
+      </div>
       <p class="ps" id="pStage">&nbsp;</p>
       <p class="pt" id="pTime">0:00</p>
       <p class="ps" id="pOf"></p>
@@ -988,6 +1017,15 @@ const UI = {
   remind:"Recordatorio: esta app es solo para relajación general, no es consejo médico ni profesional. Consulta a un médico o a un profesional ante problemas de salud o preocupaciones serias.",
   foot:"Herramientas gratis compartidas por Azman Taufik",moreAl:"Más herramientas gratis en el Almanaque",cGamma:"Investigación 40 Hz",g40T:"40 Hz y microglía",g40aT:"Lo que encontraron en ratones",g40a:"Investigadores del MIT expusieron a ratones a luz y sonido que pulsaban 40 veces por segundo, una hora al día. La microglía, las células de limpieza del cerebro, se volvió más activa y las placas de amiloide disminuyeron. El sonido solo cambió algunas zonas del cerebro. Luz y sonido juntos llegaron a más zonas.",g40bT:"Lo que se sabe en personas",g40b:"Estudios pequeños del MIT en personas con alzhéimer leve vieron que la luz y el sonido a 40 Hz cada día eran seguros. En noviembre de 2026, un ensayo con 663 personas que usaron gafas de luz y sonido no alcanzó su objetivo principal. Las personas con alzhéimer leve tuvieron mejores resultados en un análisis posterior, que aún debe confirmarse. No es un tratamiento aprobado.",g40cT:"Cómo suena 40 Hz en esta app",g40c:"40 Hz es demasiado rápido para los binaural beats, que desaparecen por encima de unos 30 Hz. Por eso esta sesión reproduce un solo tono que pulsa 40 veces por segundo en ambos oídos. Es solo sonido, sin luz parpadeante, y también funciona con altavoces.",g40d:"Es un sonido para escuchar, no un tratamiento para la pérdida de memoria, la demencia o el alzhéimer. Si tú o alguien a quien cuidas tiene problemas de memoria, consulta a un médico y no dejes ningún tratamiento."}
 };
+/* Tone dial text */
+const DIALTXT = {
+ en:{"cDial": "Tone dial", "dlAria": "Tone, 100 to 300 Hz", "dlLow": "Low tone", "dlLowD": "Deep and soft. If your earbuds play it faintly, turn the dial up, not the volume.", "dlMid": "Middle tone", "dlMidD": "A balance between comfort and a clear pulse. Start here.", "dlHigh": "Upper tone", "dlHighD": "Brighter. The pulse may be easier to notice here.", "dlEars": "Left {l} Hz · Right {r} Hz · Beat 10 Hz", "dlReset": "Back to 200 Hz", "dlDown": "Lower the tone by 5 Hz", "dlUp": "Raise the tone by 5 Hz", "dlT": "What does the tone dial change?", "dlA": "The dial moves the tone you hear, from 100 to 300 Hz. The beat stays at 10 Hz, in the alpha range. The beat cannot be 100 to 300 Hz itself, because binaural beats fade out above about 30 Hz.", "dlB": "Older research found the pulse clearest at about 400 to 440 Hz. In a small 2026 pilot with seven people, lower tones were more comfortable. So 200 Hz is our middle ground, not a special healing number. The low, middle and upper labels are ours too. Pick the tone that sounds right to you."},
+ ms:{"cDial": "Dail nada", "dlAria": "Nada, 100 hingga 300 Hz", "dlLow": "Nada rendah", "dlLowD": "Dalam dan lembut. Kalau fon telinga awak bunyikan perlahan sangat, naikkan dail, bukan volum.", "dlMid": "Nada tengah", "dlMidD": "Seimbang antara selesa dan denyutan yang jelas. Mula di sini.", "dlHigh": "Nada tinggi", "dlHighD": "Lebih nyaring. Denyutan mungkin lebih mudah disedari di sini.", "dlEars": "Kiri {l} Hz · Kanan {r} Hz · Denyutan 10 Hz", "dlReset": "Kembali ke 200 Hz", "dlDown": "Rendahkan nada 5 Hz", "dlUp": "Naikkan nada 5 Hz", "dlT": "Apa yang berubah bila dail dipusing?", "dlA": "Dail mengubah nada yang awak dengar, dari 100 hingga 300 Hz. Denyutan kekal 10 Hz, dalam julat alfa. Denyutan itu sendiri tak boleh jadi 100 hingga 300 Hz, sebab binaural beats hilang melebihi kira-kira 30 Hz.", "dlB": "Kajian lama mendapati denyutan paling jelas sekitar 400 hingga 440 Hz. Dalam kajian rintis kecil 2026 dengan tujuh orang, nada lebih rendah terasa lebih selesa. Jadi 200 Hz ialah titik tengah pilihan kami, bukan angka penyembuhan yang istimewa. Label rendah, tengah dan tinggi pun kami yang tetapkan. Pilih nada yang sedap di telinga awak."},
+ id:{"cDial": "Dial nada", "dlAria": "Nada, 100 sampai 300 Hz", "dlLow": "Nada rendah", "dlLowD": "Dalam dan lembut. Kalau earphone-mu terdengar terlalu pelan, naikkan dialnya, bukan volumenya.", "dlMid": "Nada tengah", "dlMidD": "Seimbang antara nyaman dan denyut yang jelas. Mulai dari sini.", "dlHigh": "Nada tinggi", "dlHighD": "Lebih cerah. Denyutnya mungkin lebih mudah terasa di sini.", "dlEars": "Kiri {l} Hz · Kanan {r} Hz · Denyut 10 Hz", "dlReset": "Kembali ke 200 Hz", "dlDown": "Turunkan nada 5 Hz", "dlUp": "Naikkan nada 5 Hz", "dlT": "Apa yang diubah oleh dial nada?", "dlA": "Dial mengubah nada yang kamu dengar, dari 100 sampai 300 Hz. Denyutnya tetap 10 Hz, di rentang alfa. Denyutnya sendiri tidak bisa 100 sampai 300 Hz, karena binaural beats hilang di atas sekitar 30 Hz.", "dlB": "Penelitian lama menemukan denyut paling jelas di sekitar 400 sampai 440 Hz. Dalam studi awal kecil tahun 2026 dengan tujuh orang, nada yang lebih rendah terasa lebih nyaman. Jadi 200 Hz adalah titik tengah pilihan kami, bukan angka penyembuhan khusus. Label rendah, tengah, dan tinggi juga buatan kami. Pilih nada yang enak di telingamu."},
+ zh:{"cDial": "音调旋钮", "dlAria": "音调，100 至 300 Hz", "dlLow": "低音调", "dlLowD": "低沉柔和。如果耳机里声音太小，请调高旋钮，不要调大音量。", "dlMid": "中音调", "dlMidD": "兼顾舒适与清晰的节拍。建议从这里开始。", "dlHigh": "高音调", "dlHighD": "更明亮。在这里可能更容易察觉节拍。", "dlEars": "左 {l} Hz · 右 {r} Hz · 节拍 10 Hz", "dlReset": "回到 200 Hz", "dlDown": "音调降低 5 Hz", "dlUp": "音调升高 5 Hz", "dlT": "旋钮改变的是什么？", "dlA": "旋钮改变你听到的音调，范围是 100 至 300 Hz。节拍保持在 10 Hz，属于 alpha 范围。节拍本身不能是 100 至 300 Hz，因为双耳节拍超过约 30 Hz 就会消失。", "dlB": "早期研究发现，节拍在约 400 至 440 Hz 时最清晰。2026 年一项只有七人的小型试验中，较低的音调听起来更舒适。所以 200 Hz 是我们选的折中点，不是有特殊疗效的数字。低、中、高的标签也是我们自己定的。选你听着舒服的音调就好。"},
+ es:{"cDial": "Dial de tono", "dlAria": "Tono, de 100 a 300 Hz", "dlLow": "Tono bajo", "dlLowD": "Profundo y suave. Si tus auriculares lo reproducen muy flojo, sube el dial, no el volumen.", "dlMid": "Tono medio", "dlMidD": "Equilibrio entre comodidad y un pulso claro. Empieza aquí.", "dlHigh": "Tono alto", "dlHighD": "Más brillante. Aquí puede ser más fácil notar el pulso.", "dlEars": "Izquierdo {l} Hz · Derecho {r} Hz · Pulso 10 Hz", "dlReset": "Volver a 200 Hz", "dlDown": "Bajar el tono 5 Hz", "dlUp": "Subir el tono 5 Hz", "dlT": "¿Qué cambia el dial de tono?", "dlA": "El dial mueve el tono que oyes, de 100 a 300 Hz. El pulso se queda en 10 Hz, en el rango alfa. El pulso en sí no puede ser de 100 a 300 Hz, porque los binaural beats desaparecen por encima de unos 30 Hz.", "dlB": "Estudios antiguos hallaron que el pulso es más claro a unos 400 o 440 Hz. En un pequeño estudio piloto de 2026 con siete personas, los tonos más bajos resultaron más cómodos. Por eso 200 Hz es nuestro punto medio, no un número curativo especial. Las etiquetas bajo, medio y alto también son nuestras. Elige el tono que te suene bien."}
+};
+Object.keys(DIALTXT).forEach(k => Object.assign(UI[k], DIALTXT[k]));
 UI.en.title=UI.ms.title=UI.id.title=UI.zh.title=UI.es.title="Calm Beats";
 
 /* Sources (shown in Info) */
@@ -998,6 +1036,8 @@ const SOURCES = [
  "Baseanu et al. (2024). The efficiency of binaural beats on anxiety and depression: a systematic review. Applied Sciences.",
  "Dove (1839) first described binaural beats; Oster (1973), Scientific American, revived interest and set the limits used today (carrier below about 1,000 Hz, difference up to about 30 Hz).",
  "Perception details (best around 400 Hz, rotating tone below 3 Hz): summarised in an editorial on dynamic binaural beats in the journal SLEEP.",
+ "Oster (1973), Scientific American: beats best perceived with a tone of about 440 Hz.",
+ "Schütze, Kirsch & Reber (2026). Reproducibility and Reliability of Binaural Beat Perception. FernUni Schweiz pilot, seven listeners, tones of 125 to 1412 Hz: comfort fell as the tone rose, and perception varied a lot between people.",
  "Martorell et al. (2019). Multi-sensory gamma stimulation ameliorates Alzheimer's-associated pathology and improves cognition. Cell. (40 Hz sound, and sound with light, in mice.)",
  "Chan et al. (2022). Gamma frequency sensory stimulation in mild probable Alzheimer's dementia patients: results of feasibility and pilot studies. PLOS ONE.",
  "Chan et al. (2025). Follow-up of five MIT pilot volunteers who used daily 40 Hz light and sound for about two years. Alzheimer's & Dementia.",
@@ -1006,6 +1046,7 @@ const SOURCES = [
 
 /* Sessions: segs are [beatStartHz, beatEndHz, minutes] */
 const PRESETS = [
+ {id:"dial",cat:"dial",dial:true,c:200,fade:10,segs:[[10,10,30]]},
  {id:"sleep30",cat:"sleep",c:200,fade:60,segs:[[10,6,8],[6,3,10],[3,2,12]]},
  {id:"sleep60",cat:"sleep",c:200,fade:90,segs:[[10,6,10],[6,3,15],[3,2,35]]},
  {id:"nap",cat:"sleep",c:300,fade:3,segs:[[10,6,5],[6,6,10],[6,14,5]]},
@@ -1020,17 +1061,17 @@ const PRESETS = [
  {id:"g40",cat:"gamma",c:400,fade:5,pulse:true,segs:[[40,40,60]]}
 ];
 const P = {
- en:{sleep30:["Fall asleep","Starts at alpha and eases down to delta. Fades out at the end."],sleep60:["Deep sleep","A slow descent to delta, then a long steady stretch. Fades out slowly."],nap:["Power nap","Drifts down to theta, holds, then rises gently so waking is easier."],study:["Study","Rises to a steady 15 Hz beta beat for one focused block."],work:["Deep work","The same steady beta beat for a long block, with a soft start and end."],reset:["Quick reset","Five minutes of gentle alpha for a short break."],relax:["Relax","Settles into alpha, holds, then eases out."],unwind:["Unwind","Alpha down to low alpha and light theta, then back up slowly."],theta:["Quick theta","Alpha to settle, a slow glide down to 6 Hz theta, then a gentle return."],journey:["Theta journey","Beta to alpha to theta and a long hold, then a slow way back out. For meditation."],g40s:["40 Hz · 20 minutes","A tone that pulses 40 times a second. Works on headphones or speakers. A short session to try it."],g40:["40 Hz · 1 hour","The same 40 Hz pulse for one hour, the daily length used in the MIT studies. For interest only, not a treatment."]},
- ms:{sleep30:["Mula tidur","Bermula di alfa dan turun perlahan ke delta. Pudar di hujung."],sleep60:["Tidur nyenyak","Turun perlahan ke delta, kemudian tempoh panjang yang stabil. Pudar perlahan."],nap:["Tidur sekejap","Turun ke theta, bertahan, kemudian naik perlahan supaya bangun lebih mudah."],study:["Belajar","Naik ke denyutan beta 15 Hz yang stabil untuk satu blok fokus."],work:["Kerja mendalam","Denyutan beta yang sama untuk blok panjang, dengan permulaan dan penutup yang lembut."],reset:["Segar semula","Lima minit alfa yang lembut untuk rehat singkat."],relax:["Santai","Masuk ke alfa, bertahan, kemudian keluar perlahan."],unwind:["Longgarkan diri","Alfa turun ke alfa rendah dan theta ringan, kemudian naik semula perlahan."],theta:["Theta pantas","Alfa untuk tenang, luncuran perlahan ke theta 6 Hz, kemudian kembali dengan lembut."],journey:["Pengembaraan theta","Beta ke alfa ke theta dengan tempoh panjang, kemudian jalan keluar yang perlahan. Untuk meditasi."],g40s:["40 Hz · 20 minit","Satu nada yang berdenyut 40 kali sesaat. Boleh guna fon kepala atau pembesar suara. Sesi pendek untuk cuba dulu."],g40:["40 Hz · 1 jam","Denyutan 40 Hz yang sama selama sejam, tempoh harian yang digunakan dalam kajian MIT. Untuk pengetahuan sahaja, bukan rawatan."]},
- id:{sleep30:["Menjelang tidur","Mulai di alfa dan turun perlahan ke delta. Memudar di akhir."],sleep60:["Tidur nyenyak","Turun pelan ke delta, lalu bagian panjang yang stabil. Memudar perlahan."],nap:["Tidur siang singkat","Turun ke theta, bertahan, lalu naik pelan agar bangun lebih mudah."],study:["Belajar","Naik ke denyut beta 15 Hz yang stabil untuk satu blok fokus."],work:["Kerja mendalam","Denyut beta yang sama untuk blok panjang, dengan awal dan akhir yang lembut."],reset:["Penyegaran cepat","Lima menit alfa yang lembut untuk istirahat singkat."],relax:["Santai","Masuk ke alfa, bertahan, lalu keluar perlahan."],unwind:["Melepas penat","Alfa turun ke alfa rendah dan theta ringan, lalu naik lagi pelan."],theta:["Theta cepat","Alfa untuk menenangkan diri, meluncur pelan ke theta 6 Hz, lalu kembali dengan lembut."],journey:["Perjalanan theta","Beta ke alfa ke theta dengan bagian panjang, lalu jalan keluar yang pelan. Untuk meditasi."],g40s:["40 Hz · 20 menit","Satu nada yang berdenyut 40 kali per detik. Bisa pakai headphone atau speaker. Sesi singkat untuk mencoba."],g40:["40 Hz · 1 jam","Denyut 40 Hz yang sama selama satu jam, durasi harian yang dipakai dalam studi MIT. Untuk pengetahuan saja, bukan pengobatan."]},
- zh:{sleep30:["入睡","从 alpha 开始，缓慢降到 delta。结尾淡出。"],sleep60:["深度睡眠","缓慢降到 delta，然后长时间保持稳定。缓慢淡出。"],nap:["小睡","降到 theta 并保持，然后轻轻回升，让醒来更轻松。"],study:["学习","升到稳定的 15 Hz beta 节拍，用于一个专注时段。"],work:["深度工作","同样稳定的 beta 节拍，持续较长时段，开头和结尾都很轻柔。"],reset:["快速重置","五分钟轻柔的 alpha，用于短暂休息。"],relax:["放松","进入 alpha 并保持，然后缓缓退出。"],unwind:["舒缓","从 alpha 降到低 alpha 和轻度 theta，再缓缓回升。"],theta:["快速 theta","先用 alpha 安定下来，缓慢滑向 6 Hz theta，然后轻柔返回。"],journey:["theta 之旅","从 beta 到 alpha 再到 theta 并长时间保持，然后缓慢回到清醒。适合冥想。"],g40s:["40 Hz · 20 分钟","每秒脉动 40 次的音调。耳机或扬声器都可以。适合先试一试的短课程。"],g40:["40 Hz · 1 小时","同样的 40 Hz 脉动，持续一小时，即 MIT 研究中每天使用的时长。仅供了解，不是治疗。"]},
- es:{sleep30:["Conciliar el sueño","Empieza en alfa y baja suavemente a delta. Se desvanece al final."],sleep60:["Sueño profundo","Un descenso lento a delta y luego un tramo largo y estable. Se desvanece despacio."],nap:["Siesta rápida","Baja a theta, se mantiene y sube con suavidad para despertar mejor."],study:["Estudio","Sube a un pulso beta estable de 15 Hz para un bloque de concentración."],work:["Trabajo profundo","El mismo pulso beta estable durante un bloque largo, con inicio y final suaves."],reset:["Reinicio rápido","Cinco minutos de alfa suave para una pausa corta."],relax:["Relajación","Entra en alfa, se mantiene y sale despacio."],unwind:["Desconectar","De alfa a alfa baja y theta ligero, y de vuelta despacio."],theta:["Theta rápido","Alfa para asentarte, un descenso lento a theta de 6 Hz y un regreso suave."],journey:["Viaje theta","De beta a alfa y a theta con una pausa larga, y un regreso lento. Para meditar."],g40s:["40 Hz · 20 minutos","Un tono que pulsa 40 veces por segundo. Funciona con auriculares o altavoces. Una sesión corta para probarlo."],g40:["40 Hz · 1 hora","El mismo pulso de 40 Hz durante una hora, la duración diaria usada en los estudios del MIT. Solo por interés, no es un tratamiento."]}
+ en:{dial:["Tone dial", "One steady 10 Hz beat. Turn the dial from 100 to 300 Hz to find a tone you like."],sleep30:["Fall asleep","Starts at alpha and eases down to delta. Fades out at the end."],sleep60:["Deep sleep","A slow descent to delta, then a long steady stretch. Fades out slowly."],nap:["Power nap","Drifts down to theta, holds, then rises gently so waking is easier."],study:["Study","Rises to a steady 15 Hz beta beat for one focused block."],work:["Deep work","The same steady beta beat for a long block, with a soft start and end."],reset:["Quick reset","Five minutes of gentle alpha for a short break."],relax:["Relax","Settles into alpha, holds, then eases out."],unwind:["Unwind","Alpha down to low alpha and light theta, then back up slowly."],theta:["Quick theta","Alpha to settle, a slow glide down to 6 Hz theta, then a gentle return."],journey:["Theta journey","Beta to alpha to theta and a long hold, then a slow way back out. For meditation."],g40s:["40 Hz · 20 minutes","A tone that pulses 40 times a second. Works on headphones or speakers. A short session to try it."],g40:["40 Hz · 1 hour","The same 40 Hz pulse for one hour, the daily length used in the MIT studies. For interest only, not a treatment."]},
+ ms:{dial:["Dail nada", "Satu denyutan 10 Hz yang tetap. Pusing dail dari 100 hingga 300 Hz sampai jumpa nada yang awak suka."],sleep30:["Mula tidur","Bermula di alfa dan turun perlahan ke delta. Pudar di hujung."],sleep60:["Tidur nyenyak","Turun perlahan ke delta, kemudian tempoh panjang yang stabil. Pudar perlahan."],nap:["Tidur sekejap","Turun ke theta, bertahan, kemudian naik perlahan supaya bangun lebih mudah."],study:["Belajar","Naik ke denyutan beta 15 Hz yang stabil untuk satu blok fokus."],work:["Kerja mendalam","Denyutan beta yang sama untuk blok panjang, dengan permulaan dan penutup yang lembut."],reset:["Segar semula","Lima minit alfa yang lembut untuk rehat singkat."],relax:["Santai","Masuk ke alfa, bertahan, kemudian keluar perlahan."],unwind:["Longgarkan diri","Alfa turun ke alfa rendah dan theta ringan, kemudian naik semula perlahan."],theta:["Theta pantas","Alfa untuk tenang, luncuran perlahan ke theta 6 Hz, kemudian kembali dengan lembut."],journey:["Pengembaraan theta","Beta ke alfa ke theta dengan tempoh panjang, kemudian jalan keluar yang perlahan. Untuk meditasi."],g40s:["40 Hz · 20 minit","Satu nada yang berdenyut 40 kali sesaat. Boleh guna fon kepala atau pembesar suara. Sesi pendek untuk cuba dulu."],g40:["40 Hz · 1 jam","Denyutan 40 Hz yang sama selama sejam, tempoh harian yang digunakan dalam kajian MIT. Untuk pengetahuan sahaja, bukan rawatan."]},
+ id:{dial:["Dial nada", "Satu denyut 10 Hz yang tetap. Putar dial dari 100 sampai 300 Hz sampai ketemu nada yang kamu suka."],sleep30:["Menjelang tidur","Mulai di alfa dan turun perlahan ke delta. Memudar di akhir."],sleep60:["Tidur nyenyak","Turun pelan ke delta, lalu bagian panjang yang stabil. Memudar perlahan."],nap:["Tidur siang singkat","Turun ke theta, bertahan, lalu naik pelan agar bangun lebih mudah."],study:["Belajar","Naik ke denyut beta 15 Hz yang stabil untuk satu blok fokus."],work:["Kerja mendalam","Denyut beta yang sama untuk blok panjang, dengan awal dan akhir yang lembut."],reset:["Penyegaran cepat","Lima menit alfa yang lembut untuk istirahat singkat."],relax:["Santai","Masuk ke alfa, bertahan, lalu keluar perlahan."],unwind:["Melepas penat","Alfa turun ke alfa rendah dan theta ringan, lalu naik lagi pelan."],theta:["Theta cepat","Alfa untuk menenangkan diri, meluncur pelan ke theta 6 Hz, lalu kembali dengan lembut."],journey:["Perjalanan theta","Beta ke alfa ke theta dengan bagian panjang, lalu jalan keluar yang pelan. Untuk meditasi."],g40s:["40 Hz · 20 menit","Satu nada yang berdenyut 40 kali per detik. Bisa pakai headphone atau speaker. Sesi singkat untuk mencoba."],g40:["40 Hz · 1 jam","Denyut 40 Hz yang sama selama satu jam, durasi harian yang dipakai dalam studi MIT. Untuk pengetahuan saja, bukan pengobatan."]},
+ zh:{dial:["音调旋钮", "固定的 10 Hz 节拍。在 100 至 300 Hz 之间转动旋钮，找到你喜欢的音调。"],sleep30:["入睡","从 alpha 开始，缓慢降到 delta。结尾淡出。"],sleep60:["深度睡眠","缓慢降到 delta，然后长时间保持稳定。缓慢淡出。"],nap:["小睡","降到 theta 并保持，然后轻轻回升，让醒来更轻松。"],study:["学习","升到稳定的 15 Hz beta 节拍，用于一个专注时段。"],work:["深度工作","同样稳定的 beta 节拍，持续较长时段，开头和结尾都很轻柔。"],reset:["快速重置","五分钟轻柔的 alpha，用于短暂休息。"],relax:["放松","进入 alpha 并保持，然后缓缓退出。"],unwind:["舒缓","从 alpha 降到低 alpha 和轻度 theta，再缓缓回升。"],theta:["快速 theta","先用 alpha 安定下来，缓慢滑向 6 Hz theta，然后轻柔返回。"],journey:["theta 之旅","从 beta 到 alpha 再到 theta 并长时间保持，然后缓慢回到清醒。适合冥想。"],g40s:["40 Hz · 20 分钟","每秒脉动 40 次的音调。耳机或扬声器都可以。适合先试一试的短课程。"],g40:["40 Hz · 1 小时","同样的 40 Hz 脉动，持续一小时，即 MIT 研究中每天使用的时长。仅供了解，不是治疗。"]},
+ es:{dial:["Dial de tono", "Un pulso fijo de 10 Hz. Gira el dial de 100 a 300 Hz hasta dar con un tono que te guste."],sleep30:["Conciliar el sueño","Empieza en alfa y baja suavemente a delta. Se desvanece al final."],sleep60:["Sueño profundo","Un descenso lento a delta y luego un tramo largo y estable. Se desvanece despacio."],nap:["Siesta rápida","Baja a theta, se mantiene y sube con suavidad para despertar mejor."],study:["Estudio","Sube a un pulso beta estable de 15 Hz para un bloque de concentración."],work:["Trabajo profundo","El mismo pulso beta estable durante un bloque largo, con inicio y final suaves."],reset:["Reinicio rápido","Cinco minutos de alfa suave para una pausa corta."],relax:["Relajación","Entra en alfa, se mantiene y sale despacio."],unwind:["Desconectar","De alfa a alfa baja y theta ligero, y de vuelta despacio."],theta:["Theta rápido","Alfa para asentarte, un descenso lento a theta de 6 Hz y un regreso suave."],journey:["Viaje theta","De beta a alfa y a theta con una pausa larga, y un regreso lento. Para meditar."],g40s:["40 Hz · 20 minutos","Un tono que pulsa 40 veces por segundo. Funciona con auriculares o altavoces. Una sesión corta para probarlo."],g40:["40 Hz · 1 hora","El mismo pulso de 40 Hz durante una hora, la duración diaria usada en los estudios del MIT. Solo por interés, no es un tratamiento."]}
 };
 const BANDS = [["delta",0.5,4],["theta",4,8],["alpha",8,13],["beta",13,30],["gamma",30,100]];
 const BANDNAME = {en:{delta:"Delta",theta:"Theta",alpha:"Alpha",beta:"Beta",gamma:"Gamma"},ms:{delta:"Delta",theta:"Theta",alpha:"Alfa",beta:"Beta",gamma:"Gama"},id:{delta:"Delta",theta:"Theta",alpha:"Alfa",beta:"Beta",gamma:"Gama"},zh:{delta:"Delta",theta:"Theta",alpha:"Alpha",beta:"Beta",gamma:"Gamma"},es:{delta:"Delta",theta:"Theta",alpha:"Alfa",beta:"Beta",gamma:"Gamma"}};
 const BANDCOL = {delta:"#ece6fb",theta:"#dbeafe",alpha:"#dcf3e4",beta:"#fde2e8"};
-const CATS = ["sleep","focus","calm","meditate","gamma"];
-const CATKEY = {sleep:"cSleep",focus:"cFocus",calm:"cCalm",meditate:"cMeditate",gamma:"cGamma"};
+const CATS = ["dial","sleep","focus","calm","meditate","gamma"];
+const CATKEY = {dial:"cDial",sleep:"cSleep",focus:"cFocus",calm:"cCalm",meditate:"cMeditate",gamma:"cGamma"};
 const LOCALES = {en:"en-GB",ms:"ms-MY",id:"id-ID",zh:"zh-CN",es:"es-ES"};
 
 /* ================= Donation settings =================
@@ -1058,6 +1099,8 @@ let favs = [], stats = {sessions:0, days:{}};
 try { const f = JSON.parse(store("cb_favs") || "[]"); if (Array.isArray(f)) favs = f.filter(validFav); } catch(e){}
 try { const s = JSON.parse(store("cb_stats") || "null"); if (s && typeof s === "object" && s.days) stats = {sessions:Number(s.sessions)||0, days:s.days}; } catch(e){}
 let deferredPrompt = null;
+const DMIN = 100, DMAX = 300, DMID = 200;
+let dialHz = (() => { const v = Number(store("cb_dial")); return Number.isFinite(v) && v >= DMIN && v <= DMAX ? Math.round(v) : DMID; })();
 
 function validSegs(s){ return Array.isArray(s) && s.length >= 1 && s.length <= 6 && s.every(x => Array.isArray(x) && x.length === 3 && x.every(Number.isFinite) && x[0] >= 0.5 && x[0] <= 30 && x[1] >= 0.5 && x[1] <= 30 && x[2] >= 1 && x[2] <= 60); }
 function validFav(f){
@@ -1076,7 +1119,7 @@ function pathLabel(def){
   def.segs.forEach(s => { [s[0], s[1]].forEach(b => { const n = names[bandOf(b)]; if (seq[seq.length - 1] !== n) seq.push(n); }); });
   return seq.join(" → ");
 }
-function presetDef(p){ const t = P[lang][p.id]; return {id:p.id, presetId:p.id, cat:p.cat, c:p.c, fade:p.fade, pulse:!!p.pulse, segs:p.segs, name:t[0], desc:t[1]}; }
+function presetDef(p){ const t = P[lang][p.id]; return {id:p.id, presetId:p.id, cat:p.cat, c:p.dial ? dialHz : p.c, fade:p.fade, pulse:!!p.pulse, dial:!!p.dial, segs:p.segs, name:t[0], desc:t[1]}; }
 function favDef(f){
   if (f.presetId){ const p = PRESETS.find(x => x.id === f.presetId); return p ? presetDef(p) : null; }
   return {id:f.id, cat:"custom", c:f.c, fade:f.fade, segs:f.segs, name:f.name || UI[lang].customName, desc:""};
@@ -1157,6 +1200,12 @@ function startEngine(def){
       am.gain.value = 0.5; depth.gain.value = 0.5;
       oR.connect(depth); depth.connect(am.gain);
       oL.connect(am); am.connect(env);
+    } else if (def.dial){
+      // Tone dial: fixed beat, no ramps, so the dial can move both tones while it plays.
+      const h = def.segs[0][0] / 2;
+      oL.frequency.value = dialHz - h; oR.frequency.value = dialHz + h;
+      oL.connect(merger, 0, 0); oR.connect(merger, 0, 1);
+      merger.connect(env);
     } else {
       let ts = t;
       def.segs.forEach(sg => {
@@ -1236,6 +1285,82 @@ async function toggleEngine(){
   setToggle();
 }
 
+/* ================= Tone dial ================= */
+const dialZone = hz => hz < 150 ? "Low" : hz <= 250 ? "Mid" : "High";
+const dialAng = hz => (hz - DMID) / 100 * 135;             // 200 Hz points straight up
+const dPt = (a, r) => { const q = a * Math.PI / 180; return [150 + r * Math.sin(q), 150 - r * Math.cos(q)]; };
+function dArc(h0, h1, r){
+  const a = dialAng(h0), b = dialAng(h1), p = dPt(a, r), q = dPt(b, r);
+  return `M${p[0].toFixed(1)} ${p[1].toFixed(1)}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+}
+function dialSVG(){
+  let s = '<svg viewBox="0 0 300 270" aria-hidden="true">';
+  [[100,149,"theta"],[151,249,"alpha"],[251,300,"beta"]].forEach(z => { s += `<path d="${dArc(z[0], z[1], 108)}" fill="none" style="stroke:var(--b-${z[2]})" stroke-width="24"/>`; });
+  for (let h = DMIN; h <= DMAX; h += 10){
+    const a = dialAng(h), big = h % 50 === 0, p = dPt(a, big ? 88 : 91), q = dPt(a, 95);
+    s += `<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" style="stroke:var(--muted)" stroke-width="${big ? 2 : 1}"/>`;
+    if (big){ const l = dPt(a, 134); s += `<text x="${l[0].toFixed(1)}" y="${l[1].toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="600" style="fill:var(--muted)">${h}</text>`; }
+  }
+  s += '<circle cx="150" cy="150" r="80" style="fill:var(--bg);stroke:var(--line)" stroke-width="2"/>';
+  s += '<circle id="dKnob" cx="150" cy="42" r="16" style="fill:var(--lav-d);stroke:var(--bg)" stroke-width="4"/>';
+  s += '<text id="dHz" x="150" y="145" text-anchor="middle" font-size="46" font-weight="800" style="fill:var(--ink)"></text><text x="150" y="172" text-anchor="middle" font-size="17" style="fill:var(--muted)">Hz</text>';
+  return s + "</svg>";
+}
+function renderDial(){
+  const on = !!(cur && cur.dial);
+  $("dialBox").hidden = !on; $("pCurve").hidden = on;
+  if (!on) return;
+  const u = UI[lang];
+  if (!$("dKnob")) $("dial").innerHTML = dialSVG();
+  $("dial").setAttribute("aria-label", u.dlAria);
+  $("dDown").setAttribute("aria-label", u.dlDown); $("dUp").setAttribute("aria-label", u.dlUp);
+  paintDial();
+}
+function paintDial(){
+  const u = UI[lang], z = dialZone(dialHz), h = 5, d = $("dial");
+  $("dKnob").setAttribute("transform", `rotate(${dialAng(dialHz)} 150 150)`);
+  $("dHz").textContent = dialHz;
+  $("dName").textContent = u["dl" + z]; $("dName").className = "dname z-" + z;
+  $("dDesc").textContent = u["dl" + z + "D"];
+  $("dEars").textContent = fmt(u.dlEars, {l: dialHz - h, r: dialHz + h});
+  d.setAttribute("aria-valuenow", dialHz); d.setAttribute("aria-valuetext", dialHz + " Hz, " + u["dl" + z]);
+  $("dDown").disabled = dialHz <= DMIN; $("dUp").disabled = dialHz >= DMAX;
+}
+function setDial(hz, save){
+  dialHz = clamp(Math.round(hz), DMIN, DMAX);
+  if (cur && cur.dial) cur.c = dialHz;
+  if (E && E.def.dial){
+    const h = E.def.segs[0][0] / 2, t = ctx.currentTime;
+    [[E.oL, -h], [E.oR, h]].forEach(o => { o[0].frequency.cancelScheduledValues(t); o[0].frequency.setTargetAtTime(dialHz + o[1], t, 0.04); });
+  }
+  paintDial();
+  if (save !== false) store("cb_dial", String(dialHz));
+}
+function dialFrom(e, first){
+  const r = $("dial").getBoundingClientRect(), k = 300 / r.width;
+  const x = (e.clientX - r.left) * k - 150, y = (e.clientY - r.top) * k - 150;
+  if (Math.hypot(x, y) < (first ? 70 : 25)) return false;   // too near the centre to read an angle
+  const a = Math.atan2(x, -y) * 180 / Math.PI;
+  if (first && Math.abs(a) > 150) return false;
+  let hz = DMID + a / 135 * 100;
+  if (!first && Math.abs(hz - dialHz) > 100) return true;     // do not jump across the gap at the bottom
+  if (Math.abs(hz - DMID) < 2) hz = DMID;
+  setDial(hz, false);
+  return true;
+}
+let dDrag = false;
+$("dial").addEventListener("pointerdown", e => { if (!dialFrom(e, true)) return; dDrag = true; try { $("dial").setPointerCapture(e.pointerId); } catch(x){} e.preventDefault(); $("dial").focus({preventScroll: true}); });
+$("dial").addEventListener("pointermove", e => { if (dDrag) dialFrom(e, false); });
+["pointerup","pointercancel"].forEach(n => $("dial").addEventListener(n, () => { if (dDrag){ dDrag = false; store("cb_dial", String(dialHz)); } }));
+$("dial").addEventListener("keydown", e => {
+  const m = {ArrowRight:1, ArrowUp:1, ArrowLeft:-1, ArrowDown:-1, PageUp:10, PageDown:-10}[e.key];
+  if (m) setDial(dialHz + m); else if (e.key === "Home") setDial(DMIN); else if (e.key === "End") setDial(DMAX); else return;
+  e.preventDefault();
+});
+$("dDown").addEventListener("click", () => setDial(dialHz - 5));
+$("dUp").addEventListener("click", () => setDial(dialHz + 5));
+$("dReset").addEventListener("click", () => setDial(DMID));
+
 /* ================= Player ================= */
 let cur = null, fromMode = "sessions";
 function renderPlayer(){
@@ -1245,6 +1370,7 @@ function renderPlayer(){
   $("pDesc").textContent = cur.desc || "";
   $("pPath").textContent = pathLabel(cur) + " · " + totalMin(cur) + " " + u.minU;
   $("pCurve").innerHTML = curveSVG(cur, true);
+  renderDial();
   $("pOf").textContent = fmt(u.ofMin, {n: totalMin(cur)});
   setToggle();
   if (E) tick();
@@ -1265,7 +1391,7 @@ function sessionCard(def, o){
     <div class="ctop"><h3>${esc(def.name)}</h3>${star}</div>
     <div class="meta"><span>${totalMin(def)} ${esc(u.minU)}</span><span>${esc(pathLabel(def))}</span></div>
     ${def.desc ? `<p class="small" style="margin-bottom:6px">${esc(def.desc)}</p>` : ""}
-    <div class="curve mini">${curveSVG(def, false)}</div>
+    ${def.dial ? `<p class="dcard"><span>100</span><i></i><b>${dialHz} Hz</b><i></i><span>300</span></p>` : `<div class="curve mini">${curveSVG(def, false)}</div>`}
     <div class="row">
       <button class="btn" data-go="${esc(def.id)}" data-src="${o.src}">${esc(u.startS)}</button>
       ${o.del ? `<button class="btn danger" data-del="${esc(def.id)}">${esc(u.del)}</button>` : ""}
