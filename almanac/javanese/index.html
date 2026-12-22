@@ -976,14 +976,12 @@ const WSH={"en": {"share": "Share", "shareTitle": "Pananggalan Jawa", "shareText
 Object.keys(WSH).forEach(l=>Object.assign(T[l],WSH[l]));
 const SHARE_URL='https://dewatagiri.github.io/field-notes/almanac/javanese/';
 const shareLink=()=>{try{return window.self===window.top&&/^https?:/.test(location.href)?location.href.split('#')[0]:SHARE_URL}catch(e){return SHARE_URL}};
-async function doShare(){const url=shareLink();try{if(navigator.share){await navigator.share({title:t('shareTitle'),text:t('shareText'),url});return}}catch(e){if(e&&e.name==='AbortError')return}
-  try{await navigator.clipboard.writeText(url);toast(t('shareCopied'));return}catch(e){}
-  openSheet(`<button class="close" data-close>×</button><h3>${esc(t('share'))}</h3><div class="foot">${esc(t('shareHint'))}</div><input readonly value="${esc(url)}" onclick="this.select()" style="margin-top:8px">`)}
+function doShare(){almShare({title:t('shareTitle'),text:t('shareText'),url:shareLink()},S.lang)}
 function toast(m){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.style.cssText='position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#4a2f20;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;z-index:99';document.body.appendChild(e)}e.textContent=m;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1800)}
 const WSC={"en": {"shCard": "Share with friends and family", "shCardTxt": "Know someone who would find this useful? Send them the link. It is free and opens on any phone.", "shBtn": "Share link", "shWa": "Send via WhatsApp"}, "id": {"shCard": "Bagikan ke teman dan keluarga", "shCardTxt": "Kenal orang yang akan terbantu? Kirimkan tautannya. Gratis dan bisa dibuka di ponsel mana pun.", "shBtn": "Bagikan tautan", "shWa": "Kirim lewat WhatsApp"}, "ms": {"shCard": "Kongsi dengan rakan dan keluarga", "shCardTxt": "Kenal sesiapa yang akan terbantu? Hantarkan pautan ini. Percuma dan boleh dibuka di mana-mana telefon.", "shBtn": "Kongsi pautan", "shWa": "Hantar melalui WhatsApp"}, "jv": {"shCard": "Bagekna menyang kanca lan kulawarga", "shCardTxt": "Ngerti wong sing bakal kabantu? Kirimna tautané. Gratis lan bisa dibukak ing HP apa wae.", "shBtn": "Bagekna tautan", "shWa": "Kirim liwat WhatsApp"}};
 Object.keys(WSC).forEach(l=>Object.assign(T[l],WSC[l]));
 const A2C={en:{a2cH:"Add Pananggalan Jawa to your home screen",a2cP:"This adds Pananggalan Jawa only. The other calendars in the almanac are added on their own, from inside each app."},ms:{a2cH:"Tambah Pananggalan Jawa ke skrin utama",a2cP:"Hanya Pananggalan Jawa yang ditambah. Kalendar lain dalam almanak ditambah berasingan, dari dalam aplikasi masing-masing."},jv:{a2cH:"Tambahna Pananggalan Jawa menyang layar utama",a2cP:"Mung Pananggalan Jawa sing ditambahna. Kalender liyane ing almanak ditambahna dhewe-dhewe, saka njero aplikasiné."},id:{a2cH:"Tambahkan Pananggalan Jawa ke layar utama",a2cP:"Hanya Pananggalan Jawa yang ditambahkan. Kalender lain di almanak ditambahkan sendiri-sendiri, dari dalam aplikasinya masing-masing."}};Object.keys(A2C).forEach(l=>Object.assign(T[l],A2C[l]));
-const shareCard=()=>`<div class="card"><h3>${esc(t('shCard'))}</h3><div style="margin:4px 0 10px">${esc(t('shCardTxt'))}</div><div class="row"><button class="btn" data-share>⤴ ${esc(t('shBtn'))}</button><a class="btn sec" style="text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(t('shareText')+' '+shareLink())}">${esc(t('shWa'))}</a></div></div>`;
+const shareCard=()=>`<div class="card"><h3>${esc(t('shCard'))}</h3><div style="margin:4px 0 10px">${esc(t('shCardTxt'))}</div><div class="row"><button class="btn" data-share>⤴ ${esc(t('shBtn'))}</button><a class="btn sec" style="text-align:center;text-decoration:none" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encodeURIComponent(t('shareText')+' '+shareLink())}">${esc(t('shWa'))}</a></div><div class="row" style="margin-top:8px"><button type="button" class="btn sec" data-a2hs="go">${esc(t('install'))}</button></div></div>`;
 const WQR='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACSUlEQVR42u2bS46bQBRFzzWO8Ax2UN4J3hmwlKwk7p3gHcAgEpaAmwFY3VEmrbRAivLeqCjO6KJ630Lmk/Z24tMWaKCBBhroP4cOWu3GcMFS094YpBPb/jnE2hHFtvvctt1U7kEGSPYkU9v2mNn2PcTaFZ0lAY+SbBZ1U3WvPEgqQ6wvo4Un2XIrKV9CrCPQ8++Pw+Xnt4UauivzaQmxjkMz2wDFcLagvVF4AqjsPsQ6IMZu66orxmzBTX1PfT7pVQ5HjN3dERUvrR9DMWGg6hjOwiHWUcn+ZV6T/dQ/JVFLKsmWNdmPNOcAtBjOAPUd8gkkuxsuWNT35P4Z9dbuscBr6KVaHz7UW5C8WcSCndFsWU8BWNQNQDavJdhwCbH2R5/5JFu6DlJmq+FRPpXZdjekMcQ6oPEzZctrtW69ug6kaPwcVJpNMu3tUZItQKtr4QncVG8q8ynE+ss0Rzoht1dAprXdk9lyW/kRDv7ANKfbthootk5zt63Cu+zddcj8cusy1B8cfF+Egz8AzSdAulGMWNCq6vMt7d/ehli7z7cW7DvkXqBuSOsnqN+nX3EK9p5vnZBuyYNOWPZbGmeJVtehjK7DEeF4s64Y16176kG279GBPnYI8MfIvb4TGdGhdx26dSDcQPK4noIUsYBDBsLzGQwMl3GWa358L/vpLCBF4+fYmfxqrdsrQgvwKFE2hVjHfgJBm7rnxdrqgjHE4kt3HZLHOfPa2V8H7VVXxF2HY+86+D3a2nZDpDl7o4o/LAINNNBA/3v0F8hJwWC4s5z8AAAAAElFTkSuQmCC';
 const WISE='https://wise.com/pay/me/mohamedm3529';
 
@@ -1237,7 +1235,7 @@ function viewSlam(){let h=`<div class="card"><label>${t('name')}</label><input i
   return h}
 const SL={res:null};
 
-function installCard(){if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)return'';return`<div class="card"><h3>${esc(t('a2cH'))}</h3><div style="margin:4px 0 10px">${esc(t('a2cP'))}</div><div class="row"><button type="button" class="btn" data-a2hs="go">${esc(t('install'))}</button></div><div id="a2hsHow" class="alert" hidden style="margin-top:10px"></div></div>`}
+function installCard(){return`<div class="card"><h3>${esc(t('a2cH'))}</h3><div style="margin:4px 0 10px">${esc(t('a2cP'))}</div><div class="row"><button type="button" class="btn" data-a2hs="go">${esc(t('install'))}</button></div></div>`}
 function viewSupport(){
   return `<button class="hbtn" data-back style="margin-bottom:10px">‹ ${t('back')}</button>${installCard()}
   <div class="card"><h2>${t('aboutTitle')}</h2>${t('cav').map(c=>`<div class="note"><b>${esc(c[0])}</b><br>${esc(c[1])}</div>`).join('')}</div>${shareCard()}
@@ -1273,11 +1271,11 @@ function render(){
   const tabs=['today','cal','weton','read','petungan','slametan'];
   $('#app').innerHTML=`<header><div><small>${t('sub')}</small><h1>${t('app')}</h1></div><div><button class="hbtn" data-share aria-label="${t('share')}" title="${t('share')}">⤴</button> <button class="hbtn" data-tab="support" aria-label="${t('about')}" title="${t('about')}">ⓘ</button> <button class="hbtn" data-settings>⚙ ${S.lang.toUpperCase()}</button></div></header><div class="batik"></div>${V()}${S.tab!=='support'?`<div class="foot" style="text-align:center"><span class="lnk" data-tab="support">${t('footLink')}</span></div>`:''}
   <nav><div class="in">${tabs.map(k=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${ICON[k]}${t(k)}</button>`).join('')}</div></nav>`}
-let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+
 function a2hsOff(){try{return localStorage.getItem('jawa.a2hs.off')==='1'}catch(e){return false}}
-function a2hsBar(){if(a2hsOff()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)return'';return`<div class="a2hs"><button type="button" class="go" data-a2hs="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>${esc(t('install'))}</button><button type="button" class="x" data-a2hs="x" aria-label="${({en:'Not now',ms:'Nanti',id:'Nanti saja',jv:'Mengko wae'})[S.lang]||'Not now'}">×</button></div><div id="a2hsHow" class="alert" hidden></div>`}
+function a2hsBar(){if(a2hsOff()||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true)return'';return`<div class="a2hs"><button type="button" class="go" data-a2hs="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>${esc(t('install'))}</button><button type="button" class="x" data-a2hs="x" aria-label="${({en:'Not now',ms:'Nanti',id:'Nanti saja',jv:'Mengko wae'})[S.lang]||'Not now'}">×</button></div>`}
 function a2hsHide(){try{localStorage.setItem('jawa.a2hs.off','1')}catch(e){}render()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a2hs]');if(!b)return;if(b.dataset.a2hs==='go'){if(deferred){deferred.prompt();deferred=null;return}const el=$('#a2hsHow');if(el){el.textContent=(window.self!==window.top?t('installFrame'):'')+t('installHow');el.hidden=false}}else a2hsHide()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a2hs]');if(!b)return;if(b.dataset.a2hs==='go')almInstall(S.lang);else a2hsHide()});
 window.addEventListener('appinstalled',a2hsHide);
 document.addEventListener('change',e=>{const dp=e.target.dataset&&e.target.dataset.dfp;if(dp){const box=e.target.closest('.df'),g=k=>+box.querySelector('[data-dfp="'+k+'"]').value,hid=box.querySelector('input[type=hidden]');let D=g('d'),M=g('m'),Y=g('y');
   if(D&&M&&Y){const mx=new Date(Y,M,0).getDate();if(D>mx){D=mx;box.querySelector('[data-dfp="d"]').value=String(mx)}hid.value=Y+'-'+String(M).padStart(2,'0')+'-'+String(D).padStart(2,'0');hid.dispatchEvent(new Event('change',{bubbles:true}))}else hid.value='';return}
@@ -1287,7 +1285,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-tab],[dat
   if(d.gl){glossary(d.gl);return}
   if('settings' in d){openSettings();return}
   if(d.set){const [k,v]=d.set.split(':');S[k]=v;if(k==='lang')document.documentElement.lang=({en:'en',ms:'ms',jv:'jv',id:'id'})[v];save();openSettings();render();return}
-  if('install' in d){if(deferred){deferred.prompt();deferred=null}else{const el=$('#ihow');el.className='alert';el.textContent=(window.self!==window.top?t('installFrame'):'')+t('installHow');el.scrollIntoView&&el.scrollIntoView({block:'nearest'})}return}
+  if('install' in d){almInstall(S.lang);return}
   if('back' in d){S.tab=S.prev||'today';render();window.scrollTo(0,0);return}
   if('qr' in d){openSheet(`<button class="close" data-close>×</button><div style="text-align:center;padding-top:8px"><img src="${el.src}" alt="${el.alt}" style="width:100%;max-width:420px;border-radius:16px;background:#fff"></div>`);return}
   if(d.tab){if(d.tab==='support'&&S.tab!=='support')S.prev=S.tab;S.tab=d.tab;render();window.scrollTo(0,0);return}
@@ -1403,6 +1401,61 @@ document.documentElement.lang=S.lang;render();
   add();
   new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
   new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
+<style>
+dialog.alm{border:0;border-radius:16px;padding:18px;max-width:420px;width:calc(100% - 32px);margin:auto;background:#fff;color:#1f2933;font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;text-align:left}
+dialog.alm::backdrop{background:rgba(20,25,35,.45)}
+dialog.alm h2{font-size:1.1rem;margin:0 0 10px;color:#1f2933;font-family:inherit}dialog.alm p{margin:0 0 12px;color:#1f2933}
+dialog.alm a,dialog.alm button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:1px solid #c9d1d8;border-radius:12px;background:#fff;color:#1f2933;font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+dialog.alm .p{background:#6b4226;border-color:#6b4226;color:#fff}
+dialog.alm .g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}dialog.alm textarea{width:100%;margin-top:10px}
+</style>
+<script>
+/* ---- share and add to home screen: same block in every almanac app ---- */
+(function(){
+const W={
+en:{add:'Add to your home screen',installed:'{n} is already installed on this phone.',adding:'Chrome is installing {n}. Give it a few seconds.',find:'<b>No icon on your home screen?</b> Swipe up to open the list of all apps, find “{n}”, press and hold it, then drag it to your home screen.',and:'<b>Android:</b> in Chrome, tap the menu (⋮), choose “Add to Home screen”, then “Install” or “Create shortcut”.',ios:'<b>iPhone or iPad:</b> open this page in Safari.<br>1. Tap <b>⋯</b> beside Safari’s address bar, then “Share”. If there is no ⋯, tap the square icon with an arrow pointing up.<br>2. Scroll down and tap “Add to Home Screen”. If you can’t see it, tap “View More” first.<br>3. Tap “Add” at the top right.<br>The Share button on this page only sends the link.',inapp:'Tap the button below to open this page in Chrome, then tap Add to home screen there.',chrome:'Open in Chrome',share:'Share',mail:'Email',copy:'Copy link',copied:'Copied',close:'Close'},
+ms:{add:'Tambah ke skrin utama',installed:'{n} sudah dipasang di telefon ini.',adding:'Chrome sedang memasang {n}. Tunggu beberapa saat.',find:'<b>Ikon tak nampak di skrin utama?</b> Leret ke atas untuk buka senarai semua aplikasi, cari “{n}”, tekan lama, kemudian seret ke skrin utama.',and:'<b>Android:</b> dalam Chrome, tekan menu (⋮), pilih “Tambah ke skrin utama”, kemudian “Pasang” atau “Buat pintasan”.',ios:'<b>iPhone atau iPad:</b> buka halaman ini dalam Safari.<br>1. Tekan <b>⋯</b> di sebelah bar alamat Safari, kemudian “Share”. Kalau tiada ⋯, tekan ikon kotak dengan anak panah ke atas.<br>2. Leret ke bawah, tekan “Add to Home Screen”. Kalau tak nampak, tekan “View More” dahulu.<br>3. Tekan “Add” di atas sebelah kanan.<br>Butang Kongsi dalam halaman ini hanya untuk menghantar pautan.',inapp:'Tekan butang di bawah untuk buka halaman ini dalam Chrome, kemudian tekan Tambah ke skrin utama di sana.',chrome:'Buka dalam Chrome',share:'Kongsi',mail:'E-mel',copy:'Salin pautan',copied:'Disalin',close:'Tutup'},
+id:{add:'Tambahkan ke layar utama',installed:'{n} sudah terpasang di HP ini.',adding:'Chrome sedang memasang {n}. Tunggu beberapa detik.',find:'<b>Ikon tidak terlihat di layar utama?</b> Geser ke atas untuk membuka daftar semua aplikasi, cari “{n}”, tekan lama, lalu seret ke layar utama.',and:'<b>Android:</b> di Chrome, ketuk menu (⋮), pilih “Tambahkan ke layar utama”, lalu “Instal” atau “Buat pintasan”.',ios:'<b>iPhone atau iPad:</b> buka halaman ini di Safari.<br>1. Ketuk <b>⋯</b> di samping bilah alamat Safari, lalu “Share”. Kalau tidak ada ⋯, ketuk ikon kotak dengan panah ke atas.<br>2. Geser ke bawah, ketuk “Add to Home Screen”. Kalau tidak terlihat, ketuk “View More” dulu.<br>3. Ketuk “Add” di kanan atas.<br>Tombol Bagikan di halaman ini hanya untuk mengirim tautan.',inapp:'Ketuk tombol di bawah untuk membuka halaman ini di Chrome, lalu ketuk Tambahkan ke layar utama di sana.',chrome:'Buka di Chrome',share:'Bagikan',mail:'Email',copy:'Salin tautan',copied:'Tersalin',close:'Tutup'},
+zh:{add:'添加到主屏幕',installed:'这部手机已经安装了“{n}”。',adding:'Chrome 正在安装“{n}”，请稍等几秒。',find:'<b>主屏幕上没有图标？</b>向上滑动打开全部应用列表，找到“{n}”，长按后拖到主屏幕。',and:'<b>安卓：</b>在 Chrome 中点菜单（⋮），选择“添加到主屏幕”，再选“安装”或“创建快捷方式”。',ios:'<b>iPhone 或 iPad：</b>请用 Safari 打开本页。<br>1. 点地址栏旁的 <b>⋯</b>，再点“共享”。如果没有 ⋯，点带向上箭头的方框图标。<br>2. 向下滑，点“添加到主屏幕”。如果看不到，先点“显示更多”。<br>3. 点右上角的“添加”。<br>本页的分享按钮只用来发送链接。',inapp:'点下面的按钮，用 Chrome 打开本页，然后在那里点“添加到主屏幕”。',chrome:'用 Chrome 打开',share:'分享',mail:'电子邮件',copy:'复制链接',copied:'已复制',close:'关闭'},
+es:{add:'Añadir a la pantalla de inicio',installed:'{n} ya está instalada en este teléfono.',adding:'Chrome está instalando {n}. Espera unos segundos.',find:'<b>¿No ves el icono en la pantalla de inicio?</b> Desliza hacia arriba para abrir la lista de aplicaciones, busca “{n}”, mantenla pulsada y arrástrala a la pantalla de inicio.',and:'<b>Android:</b> en Chrome, toca el menú (⋮), elige “Añadir a pantalla de inicio” y luego “Instalar” o “Crear acceso directo”.',ios:'<b>iPhone o iPad:</b> abre esta página en Safari.<br>1. Toca <b>⋯</b> junto a la barra de direcciones y luego “Compartir”. Si no hay ⋯, toca el icono cuadrado con una flecha hacia arriba.<br>2. Baja y toca “Añadir a pantalla de inicio”. Si no la ves, toca antes “Ver más”.<br>3. Toca “Añadir” arriba a la derecha.<br>El botón Compartir de esta página solo envía el enlace.',inapp:'Toca el botón de abajo para abrir esta página en Chrome y añádela a la pantalla de inicio desde allí.',chrome:'Abrir en Chrome',share:'Compartir',mail:'Correo',copy:'Copiar enlace',copied:'Copiado',close:'Cerrar'},
+ja:{add:'ホーム画面に追加',installed:'「{n}」はこのスマホにインストール済みです。',adding:'Chrome が「{n}」をインストールしています。数秒お待ちください。',find:'<b>ホーム画面にアイコンがない場合：</b>上にスワイプしてアプリ一覧を開き、「{n}」を長押しして、ホーム画面にドラッグしてください。',and:'<b>Android：</b>Chrome のメニュー（⋮）から「ホーム画面に追加」を選び、「インストール」または「ショートカットを作成」をタップします。',ios:'<b>iPhone・iPad：</b>Safari でこのページを開いてください。<br>1. アドレスバー横の <b>⋯</b> をタップし、「共有」を選びます。⋯ がない場合は、上向き矢印の付いた四角いアイコンをタップします。<br>2. 下にスクロールして「ホーム画面に追加」をタップします。見つからない場合は、先に「さらに表示」をタップします。<br>3. 右上の「追加」をタップします。<br>このページの共有ボタンは、リンクを送るためのものです。',inapp:'下のボタンで Chrome を開き、そこで「ホーム画面に追加」をタップしてください。',chrome:'Chrome で開く',share:'共有',mail:'メール',copy:'リンクをコピー',copied:'コピーしました',close:'閉じる'},
+jv:{add:'Tambah menyang layar utama',installed:'{n} wis kapasang ing HP iki.',adding:'Chrome lagi masang {n}. Entenana sawetara detik.',find:'<b>Ikoné ora katon ing layar utama?</b> Geser munggah kanggo mbukak dhaptar kabèh aplikasi, golèki “{n}”, pencet suwé, banjur gèsèr menyang layar utama.',and:'<b>Android:</b> ing Chrome, pencet menu (⋮), pilih “Tambahkan ke layar utama”, banjur “Instal” utawa “Buat pintasan”.',ios:'<b>iPhone utawa iPad:</b> bukak kaca iki ing Safari.<br>1. Pencet <b>⋯</b> ing sandhing bar alamat Safari, banjur “Share”. Yèn ora ana ⋯, pencet ikon kothak nganggo panah munggah.<br>2. Geser mudhun, pencet “Add to Home Screen”. Yèn ora katon, pencet “View More” dhisik.<br>3. Pencet “Add” ing pojok tengen ndhuwur.<br>Tombol Bagekna ing kaca iki mung kanggo ngirim tautan.',inapp:'Pencet tombol ing ngisor kanggo mbukak kaca iki ing Chrome, banjur tambahna menyang layar utama saka kana.',chrome:'Bukak ing Chrome',share:'Bagekna',mail:'Email',copy:'Salin tautan',copied:'Wis disalin',close:'Tutup'}};
+const N='Pananggalan',w=l=>{l=String(l||'en');return W[l]||W[l.split('-')[0]]||W.en};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let ev=null,dlg=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});
+window.addEventListener('appinstalled',()=>{ev=null});
+const alone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function sheet(title,body,t){
+ if(!dlg){dlg=document.createElement('dialog');dlg.className='alm';dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close()});document.body.appendChild(dlg)}
+ dlg.innerHTML='<h2>'+esc(title)+'</h2>'+body+'<button type="button" class="p" data-x>'+esc(t.close)+'</button>';
+ if(!dlg.open)dlg.showModal();
+}
+window.almInstall=async function(l){
+ const t=w(l),f=s=>'<p>'+s.replace(/\{n\}/g,N)+'</p>',ua=navigator.userAgent,and=/Android/i.test(ua),ios=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),find=and?f(t.find):'';
+ if(ev){const e=ev;ev=null;e.prompt();const c=await e.userChoice.catch(()=>null);if(c&&c.outcome==='accepted')sheet(t.add,f(t.adding)+find,t);return}
+ if(alone())return sheet(t.add,f(t.installed)+find,t);
+ if(and&&/; wv\)|FBAN|FBAV|Instagram|LinkedInApp|Line\//.test(ua)){
+  const u=location.origin+location.pathname;
+  return sheet(t.add,f(t.inapp)+'<p><a class="p" href="intent://'+esc(u.replace(/^https?:\/\//,''))+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(u)+';end">'+esc(t.chrome)+'</a></p>',t);
+ }
+ if(and){let has=false;try{has=!!(navigator.getInstalledRelatedApps&&(await navigator.getInstalledRelatedApps()).length)}catch(e){}return sheet(t.add,has?f(t.installed)+find:f(t.and)+find,t)}
+ sheet(t.add,ios?f(t.ios):f(t.ios)+f(t.and),t);
+};
+/* phone share menu first; WhatsApp and others if the phone has no share menu */
+window.almShare=async function(d,l){
+ const t=w(l);
+ if(navigator.share){try{await navigator.share(d);return}catch(e){if(e&&e.name==='AbortError')return}}
+ const full=[d.text,d.url].filter(Boolean).join('\n'),q=encodeURIComponent(full);
+ sheet(t.share,'<div class="g"><a class="p" target="_blank" rel="noopener" href="https://wa.me/?text='+q+'">WhatsApp</a>'
+  +(d.url?'<a target="_blank" rel="noopener" href="https://t.me/share/url?url='+encodeURIComponent(d.url)+'&text='+encodeURIComponent(d.text||'')+'">Telegram</a>':'')
+  +'<a href="mailto:?subject='+encodeURIComponent(d.title||N)+'&body='+q+'">'+esc(t.mail)+'</a><button type="button" data-c>'+esc(t.copy)+'</button></div>',t);
+ dlg.querySelector('[data-c]').onclick=async e=>{const b=e.currentTarget;let ok=true;
+  try{await navigator.clipboard.writeText(full)}catch(x){const a=document.createElement('textarea');a.value=full;dlg.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(y){ok=false}if(ok)a.remove()}
+  if(ok)b.textContent='✓ '+t.copied};
+};
 })();
 </script>
 </body>
