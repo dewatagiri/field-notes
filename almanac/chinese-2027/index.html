@@ -1896,6 +1896,88 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 
 </script>
+<!-- Save QR button -->
+<style>
+.sqr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px auto 4px;max-width:260px;text-align:center}
+.sqr button,.sqr-ov button{min-height:44px;padding:10px 18px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:#1f2937;font:600 15px/1.2 system-ui,sans-serif;cursor:pointer}
+.sqr button:hover{background:#f3f4f6}
+.sqr button:focus-visible,.sqr-ov button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.sqr small{font-size:13px;line-height:1.4;font-weight:400}
+.sqr-ov{position:fixed;inset:0;z-index:99999;background:#fff;color:#1f2937;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center;font:16px/1.45 system-ui,sans-serif}
+.sqr-ov img{width:min(86vw,380px);max-height:66vh;object-fit:contain;-webkit-touch-callout:default}
+.sqr-ov p{margin:0;max-width:340px}
+</style>
+<script>
+(function(){
+  'use strict';
+  var SEL='img[alt*="National QR"],img[alt="DuitNow QR"]', NAME='malaysia-national-qr.png';
+  var T={
+    en:['Save QR','Save the QR, then open your bank app and scan from gallery.','QR saved','Press and hold the QR to save it. If nothing happens, open this page in Chrome or Safari.','Close'],
+    ms:['Simpan QR','Simpan QR, kemudian buka aplikasi bank dan imbas dari galeri.','QR disimpan','Tekan lama pada QR untuk simpan. Kalau tak jadi, buka halaman ini di Chrome atau Safari.','Tutup'],
+    id:['Simpan QR','Simpan QR, lalu buka aplikasi bank dan pindai dari galeri.','QR tersimpan','Tekan lama QR untuk menyimpan. Kalau tidak bisa, buka halaman ini di Chrome atau Safari.','Tutup'],
+    jv:['Simpen QR','Simpen QR, banjur bukak aplikasi bank lan pindai saka galeri.','QR wis kasimpen','Pencet suwe QR kanggo nyimpen. Yen ora bisa, bukak kaca iki ing Chrome utawa Safari.','Tutup'],
+    zh:['保存二维码','保存二维码，再打开银行 App，从相册扫码。','已保存','长按二维码即可保存。如果没有反应，请用 Chrome 或 Safari 打开本页。','关闭'],
+    ja:['QRを保存','QRを保存し、銀行アプリで画像から読み取ってください。','保存しました','QRを長押しして保存してください。できない場合は、ChromeかSafariでこのページを開いてください。','閉じる']
+  };
+  function t(i){return (T[(document.documentElement.lang||'en').slice(0,2)]||T.en)[i]}
+  var ua=navigator.userAgent;
+  var ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  var inApp=/; wv\)|FBAN|FBAV|Instagram|LinkedInApp|Line\//.test(ua);
+  // QR on a white card, drawn in one go so the phone still counts it as part of the tap
+  function card(img){
+    var w=img.naturalWidth,h=img.naturalHeight,k=Math.max(1,Math.round(900/w)),p=60,c=document.createElement('canvas');
+    c.width=w*k+p*2;c.height=h*k+p*2;
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    x.imageSmoothingEnabled=false;x.drawImage(img,p,p,w*k,h*k);
+    return c.toDataURL('image/png');
+  }
+  function toFile(url){
+    var b=atob(url.split(',')[1]),a=new Uint8Array(b.length);
+    for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+    return new File([a],NAME,{type:'image/png'});
+  }
+  function overlay(url){
+    var back=document.activeElement,o=document.createElement('div');
+    o.className='sqr-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',t(0));
+    var im=new Image();im.src=url;im.alt='QR';
+    var p=document.createElement('p');p.textContent=t(3);
+    var b=document.createElement('button');b.type='button';b.textContent=t(4);
+    function close(){o.remove();if(back&&back.focus)back.focus()}
+    b.onclick=close;o.onkeydown=function(e){if(e.key==='Escape')close()};
+    o.append(im,p,b);document.body.appendChild(o);b.focus();
+  }
+  function save(img,btn){
+    if(!img.naturalWidth)return;
+    var url=card(img),f=toFile(url);
+    if(ios){
+      if(navigator.canShare&&navigator.canShare({files:[f]}))
+        navigator.share({files:[f]}).catch(function(e){if(e.name!=='AbortError')overlay(url)});
+      else overlay(url);
+      return;
+    }
+    if(inApp){overlay(url);return}
+    var u=URL.createObjectURL(f),a=document.createElement('a');
+    a.href=u;a.download=NAME;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u)},10000);
+    btn.textContent='✓ '+t(2);setTimeout(function(){btn.textContent=t(0)},2500);
+  }
+  function add(){
+    document.querySelectorAll(SEL).forEach(function(img){
+      if(img.dataset.sqr)return;img.dataset.sqr='1';
+      var d=document.createElement('div'),b=document.createElement('button'),s=document.createElement('small');
+      d.className='sqr';b.type='button';b.textContent=t(0);s.textContent=t(1);s.setAttribute('aria-live','polite');
+      b.addEventListener('click',function(e){e.stopPropagation();save(img,b)});
+      d.append(b,s);
+      var fig=img.closest('figure');if(fig)fig.appendChild(d);else img.after(d);
+      if(!img.hasAttribute('data-qr')){img.style.cursor='pointer';img.addEventListener('click',function(){save(img,b)})}
+    });
+  }
+  function relabel(){document.querySelectorAll('.sqr').forEach(function(d){d.children[0].textContent=t(0);d.children[1].textContent=t(1)})}
+  add();
+  new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(relabel).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
+</script>
 </body>
 </html>
 
