@@ -205,7 +205,7 @@ dialog h2{font-size:1.1rem;margin-bottom:10px}dialog p{margin:0 0 10px}
 .rf{margin-top:8px;font-size:.78rem;color:var(--muted)}
 .then{margin-top:10px;font-size:.82rem;color:var(--muted);font-weight:600}
 .intent{background:var(--soft);border-radius:10px;padding:8px 10px;font-weight:600;margin:4px 0 8px}
-details.yasin{margin-top:6px}
+details.yasin{margin-top:6px} details.fold>summary::after{content:'▾';margin-left:auto;font-size:20px} details.fold[open]>summary::after{content:'▴'} #tahlilbox .step{scroll-margin-top:12px}
 details.yasin>summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;display:flex;align-items:center}
 .cnt{margin-top:10px;width:100%;min-height:52px;border-radius:14px;border:1.5px dashed var(--acc);background:#fff;color:var(--acc2);font-size:1rem;cursor:pointer}
 .cnt b{font-size:1.4rem}
@@ -2857,6 +2857,8 @@ function zikir(key) {
  const z = ZIKIR[key];
  return `<div class="rd"><p class="ar" lang="ar" dir="rtl">${z.ar}</p>${S.rumi !== false ? `<p class="tr">${esc(z.tr)}</p>` : ''}${S.mean !== false ? `<p class="mn">${esc(z.m[S.lang])}</p>` : ''}</div>`;
 }
+/* Full tahlil shows Yasin open; if the reader folds it, redraws keep it folded. */
+let yasinOpen = true;
 function passage(key, inDetails) {
  const P = QURAN[key], t = T();
  const meanLabel = S.lang === 'ms' && P.ayahs.some(a => !a.ms) ? `<p class="ml">${esc(t.meanKemenag)}</p>` : '';
@@ -2865,7 +2867,7 @@ function passage(key, inDetails) {
   return `<div class="ay"><p class="ar" lang="ar" dir="rtl">${a.ar}${a.n ? ` <span class="an">﴿${AR_DIGITS(a.n)}﴾</span>` : ''}</p>${S.rumi !== false ? `<p class="tr">${esc(a.tr)}</p>` : ''}${S.mean !== false ? `<p class="mn">${esc(mean)}</p>` : ''}</div>`;
  }).join('');
  const body = `${S.mean !== false ? meanLabel : ''}${rows}`;
- return inDetails ? `<details class="yasin"><summary>${esc(t.openYasin)}</summary>${body}</details>` : `<div class="rd">${body}</div>`;
+ return inDetails ? `<details class="yasin fold" id="yasin36"${yasinOpen ? ' open' : ''}><summary>${esc(t.openYasin)}</summary>${body}</details>` : `<div class="rd">${body}</div>`;
 }
 function counter(key, n) {
  if (n <= 1) return '';
@@ -2934,6 +2936,7 @@ function duaText() {
 }
 
 /* ---------- Wirid and Tahlil ---------- */
+document.addEventListener('toggle', e => { if (e.target.id === 'yasin36' && e.target.isConnected) yasinOpen = e.target.open; }, true);
 function wiridPage() { $('wiridbox').innerHTML = WIRID.map((it, i) => step(it, i, 'w')).join(''); }
 function tahlilPage() {
  const t = T(), full = S.tmode === 'f';
@@ -3232,7 +3235,7 @@ document.addEventListener('click', e => {
  const b = e.target.closest('button,a'); if (!b) return;
  if (b.dataset.cnt) { const k = b.dataset.cnt, n = +b.dataset.n; counts[k] = (counts[k] || 0) >= n ? 0 : (counts[k] || 0) + 1; buzz(counts[k] >= n ? [40, 60, 40] : 12);
   b.outerHTML = counter(k, n); return; }
- if (b.dataset.tmode) { S.tmode = b.dataset.tmode; save(); tahlilPage(); return; }
+ if (b.dataset.tmode) { S.tmode = b.dataset.tmode; yasinOpen = true; save(); tahlilPage(); const y = S.tmode === 'f' && $('yasin36'); if (y) y.closest('.step').scrollIntoView({ block: 'start' }); return; }
  if (b.dataset.target) { ttarget = +b.dataset.target; tasbihShow(); return; }
  if (b.dataset.aload != null) { const a = (S.arwah || [])[+b.dataset.aload]; if (!a) return; S.aname = a.name; S.agender = a.g; $('aname').value = a.name; $('ddate').value = iso(a.d); $('dmaghrib').checked = !!a.mg; save(); tahlilPage(); return; }
  if (b.dataset.adel != null) { (S.arwah || []).splice(+b.dataset.adel, 1); save(); savedList(); return; }
