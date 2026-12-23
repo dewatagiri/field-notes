@@ -14,6 +14,20 @@
 @media print{.toolbar,.controls,.download,.btn{display:none!important}.wrap{max-width:100%;padding:0}.section{break-inside:avoid;margin:10px 0;padding:15px}.hero .wrap{padding:10px}.lab{display:block}body{background:white}.chartbox{break-inside:avoid}}
 
 .share-panel{margin:24px 0 4px;padding:20px 24px;background:#fff;border:1px solid var(--line);border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.share-panel h2{font-size:18px;margin:0 0 4px}.share-panel p{margin:0;color:var(--muted);font-size:13px}.share-actions{display:flex;flex-wrap:wrap;gap:9px}.share-actions .btn{margin:0;min-height:42px}.share-actions .btn[disabled]{opacity:.55;cursor:not-allowed}.share-status{width:100%;min-height:0;color:var(--green)}.share-status:empty{display:none}
+
+/* Readable charts: distinct colour, marker, line style and larger text. */
+.chartbox h3{font-size:18px;line-height:1.32}.chartbox .caption{font-size:15px;line-height:1.5;color:#37465a}
+.legend{font-size:14px;line-height:1.5;color:#26364a;font-weight:600;gap:10px 17px;margin-top:12px}
+.legend span{gap:8px;align-items:center}.legend .key{width:18px;height:15px;flex:none}
+.legend .key.hatch{background:repeating-linear-gradient(135deg,#B34700 0 5px,#fff 5px 6.5px,#B34700 6.5px 9px)}
+.legend .key.line-solid,.legend .key.line-dashed{position:relative;width:36px;height:18px;background:none;color:#004C97}
+.legend .key.line-solid::before,.legend .key.line-dashed::before{content:"";position:absolute;top:8px;left:0;right:0;border-top:4px solid currentColor}
+.legend .key.line-dashed{color:#B34700}.legend .key.line-dashed::before{border-top-style:dashed}
+.legend .key.circle::after,.legend .key.diamond::after{content:"";position:absolute;top:4px;left:14px;width:10px;height:10px;background:currentColor;border:1px solid white}
+.legend .key.circle::after{border-radius:100%}.legend .key.diamond::after{transform:rotate(45deg)}
+.legend .key.dark{color:#111827}.legend .key.threshold{color:#424b57}
+.chart-area{height:290px}.chart-area.fan{height:320px}
+@media(max-width:480px){.chart-area{height:270px}.chart-area.fan{height:295px}.legend{font-size:14px}.chartbox h3{font-size:17px}}
 </style>
 <link rel="canonical" href="https://dewatagiri.github.io/field-notes/b40-microtakaful/">
 <meta property="og:type" content="article">
@@ -122,12 +136,12 @@
     <div class="kpi"><span class="label">Deficit funding proxy</span><b id="mcQard">—</b><span class="hint">Mature annual risk balance pre-buffer below zero</span></div>
   </div>
   <div class="charts">
-    <div class="chartbox"><h3>Distribution of mature economic profit</h3><p class="caption" id="profitStats"></p><div class="chart-area"><canvas id="profitHist" role="img" aria-label="Simulated mature economic profit histogram"></canvas></div><div class="legend"><span><i class="key" style="background:#c46b65"></i>Loss</span><span><i class="key" style="background:#3d967c"></i>Profit</span><span><i class="key" style="background:#193149"></i>Deterministic case</span></div></div>
-    <div class="chartbox"><h3>Distribution of mature risk fund balance</h3><p class="caption" id="riskStats"></p><div class="chart-area"><canvas id="riskHist" role="img" aria-label="Simulated risk fund after target buffer histogram"></canvas></div><div class="legend"><span><i class="key" style="background:#c46b65"></i>Shortfall</span><span><i class="key" style="background:#3d967c"></i>At/above target</span><span><i class="key" style="background:#193149"></i>Deterministic case</span></div></div>
+    <div class="chartbox"><h3>Distribution of mature economic profit</h3><p class="caption" id="profitStats"></p><div class="chart-area"><canvas id="profitHist" role="img" aria-label="Simulated mature economic profit histogram"></canvas></div><div class="legend"><span><i class="key hatch" aria-hidden="true"></i>Loss</span><span><i class="key" style="background:#004C97" aria-hidden="true"></i>Profit</span><span><i class="key line-solid dark" aria-hidden="true"></i>Deterministic case</span><span><i class="key line-dashed threshold" aria-hidden="true"></i>Zero threshold</span></div></div>
+    <div class="chartbox"><h3>Distribution of mature risk fund balance</h3><p class="caption" id="riskStats"></p><div class="chart-area"><canvas id="riskHist" role="img" aria-label="Simulated risk fund after target buffer histogram"></canvas></div><div class="legend"><span><i class="key hatch" aria-hidden="true"></i>Shortfall</span><span><i class="key" style="background:#004C97" aria-hidden="true"></i>At/above target</span><span><i class="key line-solid dark" aria-hidden="true"></i>Deterministic case</span><span><i class="key line-dashed threshold" aria-hidden="true"></i>Zero threshold</span></div></div>
   </div>
   <div class="charts">
-    <div class="chartbox"><h3>Five-year operator cash paths</h3><p class="caption">Cumulative cash without opening capital; default new enrolments 20k / 60k / 100k / 120k / 140k, scaled by mature-volume setting.</p><div class="chart-area fan"><canvas id="cashFan" role="img" aria-label="Cash projection fan chart from year zero to year five"></canvas></div><div class="legend"><span><i class="key" style="background:#dce8ef"></i>5th–95th percentile</span><span><i class="key" style="background:#a8c7d6"></i>25th–75th</span><span><i class="key" style="background:#336b87"></i>Median</span><span><i class="key" style="background:#193149"></i>Base path (dashed)</span></div></div>
-    <div class="chartbox"><h3>Five-year peak launch funding gap</h3><p class="caption" id="fundingStats"></p><div class="chart-area fan"><canvas id="fundHist" role="img" aria-label="Simulated maximum funding gap over five years"></canvas></div><div class="legend"><span><i class="key" style="background:#3d967c"></i>Within selected funding threshold</span><span><i class="key" style="background:#c46b65"></i>Exceeds threshold</span></div><table class="metrics"><tbody id="fundStats"></tbody></table></div>
+    <div class="chartbox"><h3>Five-year operator cash paths</h3><p class="caption">Cumulative cash without opening capital; default new enrolments 20k / 60k / 100k / 120k / 140k, scaled by mature-volume setting.</p><div class="chart-area fan"><canvas id="cashFan" role="img" aria-label="Cash projection fan chart from year zero to year five"></canvas></div><div class="legend"><span><i class="key" style="background:#e2edf8;border:1px solid #7897b7"></i>5th–95th percentile</span><span><i class="key" style="background:#a0c4e9;border:1px solid #537eab"></i>25th–75th</span><span><i class="key line-solid circle" aria-hidden="true"></i>Median (solid circles)</span><span><i class="key line-dashed diamond" aria-hidden="true"></i>Base path (dashed diamonds)</span></div></div>
+    <div class="chartbox"><h3>Five-year peak launch funding gap</h3><p class="caption" id="fundingStats"></p><div class="chart-area fan"><canvas id="fundHist" role="img" aria-label="Simulated maximum funding gap over five years"></canvas></div><div class="legend"><span><i class="key" style="background:#004C97" aria-hidden="true"></i>Within selected funding threshold</span><span><i class="key hatch" aria-hidden="true"></i>Exceeds threshold</span><span><i class="key line-solid dark" aria-hidden="true"></i>Deterministic case</span><span><i class="key line-dashed threshold" aria-hidden="true"></i>Funding threshold</span></div><table class="metrics"><tbody id="fundStats"></tbody></table></div>
   </div>
   <div class="scope"><strong>Do not interpret simulated frequencies as actuarial probabilities.</strong> The experiment uses hypothetical distributions and correlations, not calibrated portfolio data. It models aggregate annual uncertainty rather than individual event-level claims or catastrophe tails. Results depend on the selected inputs, assumed distributions and seed; the 5–95 percentile range is not a real-world confidence interval.</div>
   <details><summary><strong>Simulation mechanics and reproducibility</strong></summary>
@@ -150,7 +164,7 @@
   <div class="caption">Rows: annual covered member-years. Columns: monthly retail contribution. Upper number: economic profit; lower number: risk balance after target buffer. The nearest grid point to the current inputs is outlined; all other controls remain fixed. Demand response and willingness to pay are not modelled.</div>
   <div class="charts">
     <div class="chartbox"><h3>One-variable downside tests</h3><p class="caption">Economic profit, holding other selected inputs fixed.</p><div class="scrolltable" style="margin:8px 0"><table style="min-width:350px"><thead><tr><th>Stress applied</th><th>Risk after buffer</th><th>Economic profit</th></tr></thead><tbody id="stressRows"></tbody></table></div></div>
-    <div class="chartbox"><h3>Claims stress: risk headroom</h3><p class="caption">Change in total claims cost, while holding contributions and retakaful premium fixed. No extra recovery assumed.</p><div class="chart-area"><canvas id="claimsLine" role="img" aria-label="Risk fund balance and economic profit versus increasing claims"></canvas></div><div class="legend"><span><i class="key" style="background:#16785f"></i>Risk balance after target buffer</span><span><i class="key" style="background:#336b87"></i>Economic profit</span></div><p class="caption" id="claimThreshold"></p></div>
+    <div class="chartbox"><h3>Claims stress: risk headroom</h3><p class="caption">Change in total claims cost, while holding contributions and retakaful premium fixed. No extra recovery assumed.</p><div class="chart-area"><canvas id="claimsLine" role="img" aria-label="Risk fund balance and economic profit versus increasing claims"></canvas></div><div class="legend"><span><i class="key line-solid circle" aria-hidden="true"></i>Risk balance after target buffer</span><span><i class="key line-dashed diamond" aria-hidden="true"></i>Economic profit</span></div><p class="caption" id="claimThreshold"></p></div>
   </div>
 </section>
 <section class="section" id="rollout">
@@ -158,7 +172,7 @@
   <p class="lead">The steady-state model charges acquisition cost for replacing lapses. In a rollout the operator pays full acquisition cost for every new enrollee, while average cover duration for new entrants is only half a year.</p>
   <div class="scrolltable"><table><thead><tr><th>Year</th><th>New enrolments</th><th>Covered years</th><th>Collections</th><th>Operating P&amp;L</th><th>Economic P&amp;L</th><th>Cumulative cash</th></tr></thead><tbody id="rollRows"></tbody></table></div>
   <div class="charts">
-    <div class="chartbox"><h3>Annual operating and economic profit</h3><div class="chart-area"><canvas id="rollProfit" role="img" aria-label="Five year operating and economic profit"></canvas></div><div class="legend"><span><i class="key" style="background:#336b87"></i>Operating profit</span><span><i class="key" style="background:#16785f"></i>Economic profit</span></div></div>
+    <div class="chartbox"><h3>Annual operating and economic profit</h3><div class="chart-area"><canvas id="rollProfit" role="img" aria-label="Five year operating and economic profit"></canvas></div><div class="legend"><span><i class="key line-solid circle" aria-hidden="true"></i>Operating profit</span><span><i class="key line-dashed diamond" aria-hidden="true"></i>Economic profit</span></div></div>
     <div class="chartbox"><h3>Where launch cash bottoms out</h3><div class="chart-area"><canvas id="rollCash" role="img" aria-label="Five year cumulative operator cash"></canvas></div><p class="caption" id="gapText"></p></div>
   </div>
   <div class="scope">Rollout assumes 3% annual growth in claim cost and operating expenses, no price escalation, RM800,000 one-time launch expense, no asset purchases, no working capital movements, no investment income and no actual statutory capital requirement. Cumulative risk fund cash is not shareholder cash or distributable surplus. The funding gap is an operator cash-flow proxy, not a solvency requirement.</div>
@@ -243,39 +257,48 @@ function renderSteady(a){
  $("thresholds").innerHTML=trs([["Collected sponsorship",compact(d.sponsor)],["Expected claims per member-year",rm(d.claim/a.volume)],["Gross claim ratio",pc(d.claim/d.gross)],["Steady operating break-even volume",Number.isFinite(d.opBE)?fmtN(d.opBE):"Not viable"],["Steady economic break-even volume¹",Number.isFinite(d.econBE)?fmtN(d.econBE):"Not viable"],["Full-collection risk price floor²","RM"+d.riskPrice.toFixed(2)],["Full-collection economic price floor²","RM"+d.econPrice.toFixed(2)]]);
 }
 // Small accessible canvas charts, no external dependencies.
-const C={navy:"#193149",green:"#16785f",blue:"#336b87",red:"#c46b65",grid:"#e3e9ed",muted:"#607184",band:"#dce8ef",band2:"#a8c7d6"};
+const C={navy:"#163451",blue:"#004C97",orange:"#B34700",red:"#B34700",grid:"#d6dfe7",muted:"#37465a",band:"#e2edf8",band2:"#a0c4e9"};
 function canvas(id){
- const el=$(id),w=Math.max(240,el.clientWidth),h=Math.max(140,el.clientHeight),dpr=Math.min(2,window.devicePixelRatio||1);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const ctx=el.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font="11px system-ui";return {ctx,w,h};
+ const el=$(id),w=Math.max(240,el.clientWidth),h=Math.max(140,el.clientHeight),dpr=Math.min(2,window.devicePixelRatio||1);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const ctx=el.getContext("2d");ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);ctx.font="600 14px Arial, sans-serif";return {ctx,w,h};
 }
 function short(n){const x=Math.abs(n);return (n<0?"−":"")+(x>=1e6?(x/1e6).toFixed(x%1e6?1:0)+"m":x>=1e3?(x/1e3).toFixed(0)+"k":x.toFixed(0))}
 function bounds(v,zero=true){let mn=Math.min(...v),mx=Math.max(...v);if(zero){mn=Math.min(mn,0);mx=Math.max(mx,0)}if(mn===mx){mn-=1;mx+=1}const pad=(mx-mn)*.08;return[mn-pad,mx+pad]}
 function axes(id,yrange,xlabels,xlabel=""){
- const {ctx,w,h}=canvas(id),l=51,r=w-12,t=12,b=h-31,[mn,mx]=yrange;const yp=v=>b-(v-mn)/(mx-mn)*(b-t),xp=i=>l+(r-l)*i/Math.max(1,xlabels.length-1);
+ const {ctx,w,h}=canvas(id),l=w<340?56:68,r=w-18,t=17,b=h-38,[mn,mx]=yrange;const yp=v=>b-(v-mn)/(mx-mn)*(b-t),xp=i=>l+(r-l)*i/Math.max(1,xlabels.length-1);
  ctx.lineWidth=1;for(let j=0;j<=4;j++){const val=mn+(mx-mn)*j/4,y=yp(val);ctx.strokeStyle=C.grid;ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(r,y);ctx.stroke();ctx.textAlign="right";ctx.fillStyle=C.muted;ctx.fillText(short(val),l-5,y+4)}
- if(mn<=0&&mx>=0){ctx.beginPath();ctx.strokeStyle="#a9b7c2";ctx.moveTo(l,yp(0));ctx.lineTo(r,yp(0));ctx.stroke()}
- ctx.textAlign="center";ctx.fillStyle=C.muted;xlabels.forEach((s,i)=>ctx.fillText(s,xp(i),b+17));return {ctx,l,r,t,b,xp,yp};
+ if(mn<=0&&mx>=0){ctx.beginPath();ctx.strokeStyle="#78899b";ctx.lineWidth=1.5;ctx.moveTo(l,yp(0));ctx.lineTo(r,yp(0));ctx.stroke()}
+ ctx.textAlign="center";ctx.fillStyle=C.muted;xlabels.forEach((s,i)=>{if(w<350&&xlabels.length>6&&i%2&&i!==xlabels.length-1)return;ctx.fillText(s,xp(i),b+22)});return {ctx,l,r,t,b,xp,yp};
+}
+function drawMarker(ctx,x,y,color,shape){
+ ctx.fillStyle=color;ctx.strokeStyle="white";ctx.lineWidth=1.3;ctx.beginPath();
+ if(shape==="diamond"){ctx.moveTo(x,y-6);ctx.lineTo(x+6,y);ctx.lineTo(x,y+6);ctx.lineTo(x-6,y);ctx.closePath()}
+ else{ctx.arc(x,y,5,0,Math.PI*2)}
+ ctx.fill();ctx.stroke()
 }
 function lineChart(id,series,labels){
- const all=series.flatMap(s=>s.values),p=axes(id,bounds(all),labels);for(const s of series){const {ctx,xp,yp}=p;ctx.strokeStyle=s.color;ctx.lineWidth=2.5;ctx.beginPath();s.values.forEach((v,i)=>i?ctx.lineTo(xp(i),yp(v)):ctx.moveTo(xp(i),yp(v)));ctx.stroke();ctx.fillStyle=s.color;s.values.forEach((v,i)=>{ctx.beginPath();ctx.arc(xp(i),yp(v),3,0,Math.PI*2);ctx.fill()})}}
+ const all=series.flatMap(s=>s.values),p=axes(id,bounds(all),labels);
+ for(const s of series){const {ctx,xp,yp}=p;ctx.strokeStyle=s.color;ctx.lineWidth=3.5;ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(s.dashed?[10,6]:[]);ctx.beginPath();s.values.forEach((v,i)=>i?ctx.lineTo(xp(i),yp(v)):ctx.moveTo(xp(i),yp(v)));ctx.stroke();ctx.setLineDash([]);s.values.forEach((v,i)=>drawMarker(ctx,xp(i),yp(v),s.color,s.dashed?"diamond":"circle"))}
+}
 function hist(id,values,reference,cut=0,positiveGood=true){
- const {ctx,w,h}=canvas(id);const l=37,r=w-12,t=12,b=h-30;let mn=Math.min(...values,reference,cut),mx=Math.max(...values,reference,cut);if(mx===mn){mn-=1;mx+=1}const pad=(mx-mn)*.02;mn-=pad;mx+=pad;
+ const {ctx,w,h}=canvas(id);const l=w<340?48:56,r=w-15,t=17,b=h-38;let mn=Math.min(...values,reference,cut),mx=Math.max(...values,reference,cut);if(mx===mn){mn-=1;mx+=1}const pad=(mx-mn)*.02;mn-=pad;mx+=pad;
  const k=25,step=(mx-mn)/k,bins=Array(k).fill(0);for(const v of values){bins[clamp(Math.floor((v-mn)/step),0,k-1)]++}
  const max=Math.max(...bins,1),x=v=>l+(v-mn)/(mx-mn)*(r-l),y=n=>b-(b-t)*n/max;
  for(let j=0;j<4;j++){const v=max*j/3;ctx.strokeStyle=C.grid;ctx.beginPath();ctx.moveTo(l,y(v));ctx.lineTo(r,y(v));ctx.stroke();ctx.fillStyle=C.muted;ctx.textAlign="right";ctx.fillText(Math.round(v),l-4,y(v)+3)}
- for(let i=0;i<k;i++){const low=mn+i*step,hi=low+step;const left=x(low),right=x(hi),top=y(bins[i]);ctx.fillStyle=(positiveGood?low+step*.5>=cut:low+step*.5<=cut)?"#3d967c":C.red;ctx.fillRect(left+.6,top,Math.max(1,right-left-1.2),b-top)}
- ctx.lineWidth=1.5;ctx.strokeStyle="#7e8a93";ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x(cut),t);ctx.lineTo(x(cut),b);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle=C.navy;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x(reference),t);ctx.lineTo(x(reference),b);ctx.stroke();
- ctx.fillStyle=C.muted;ctx.textAlign="center";for(let j=0;j<=4;j++){let v=mn+(mx-mn)*j/4;ctx.fillText(short(v),x(v),b+17)}
+ for(let i=0;i<k;i++){const low=mn+i*step,hi=low+step;const left=x(low),right=x(hi),top=y(bins[i]),bw=Math.max(1,right-left-1.2),good=positiveGood?low+step*.5>=cut:low+step*.5<=cut;ctx.fillStyle=good?C.blue:C.orange;ctx.fillRect(left+.6,top,bw,b-top);
+ if(!good&&b-top>2){ctx.save();ctx.beginPath();ctx.rect(left+.6,top,bw,b-top);ctx.clip();ctx.strokeStyle="rgba(255,255,255,.80)";ctx.lineWidth=1.4;for(let d=top-bw;d<b+1;d+=8){ctx.beginPath();ctx.moveTo(left,d+bw);ctx.lineTo(left+bw,d);ctx.stroke()}ctx.restore()}}
+ ctx.lineWidth=2.5;ctx.strokeStyle="#424b57";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x(cut),t);ctx.lineTo(x(cut),b);ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle="#111827";ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x(reference),t);ctx.lineTo(x(reference),b);ctx.stroke();
+ ctx.fillStyle=C.muted;const ticks=w<400?2:4;for(let j=0;j<=ticks;j++){let v=mn+(mx-mn)*j/ticks;ctx.textAlign=j===0?"left":j===ticks?"right":"center";ctx.fillText(short(v),x(v),b+22)}
 }
 function quant(sorted,p){let x=(sorted.length-1)*p,i=Math.floor(x),d=x-i;return sorted[i]+(sorted[Math.min(i+1,sorted.length-1)]-sorted[i])*d}
 function fan(id,series,ref){
  const q=series.map(a=>{const s=a.slice().sort((x,y)=>x-y);return [.05,.25,.5,.75,.95].map(p=>quant(s,p))}),p=axes(id,bounds(q.flat().concat(ref)),["Y0","Y1","Y2","Y3","Y4","Y5"]);const {ctx,xp,yp}=p;
  function band(low,high,color){ctx.fillStyle=color;ctx.beginPath();q.forEach((v,i)=>i?ctx.lineTo(xp(i),yp(v[high])):ctx.moveTo(xp(i),yp(v[high])));for(let i=q.length-1;i>=0;i--)ctx.lineTo(xp(i),yp(q[i][low]));ctx.closePath();ctx.fill()}
- function path(vals,color,dashed=false){ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.setLineDash(dashed?[6,4]:[]);ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(xp(i),yp(v)):ctx.moveTo(xp(i),yp(v)));ctx.stroke();ctx.setLineDash([])}
- band(0,4,C.band);band(1,3,C.band2);path(q.map(v=>v[2]),C.blue);path(ref,C.navy,true);return q
+ function path(vals,color,dashed=false){ctx.strokeStyle=color;ctx.lineWidth=3.5;ctx.lineJoin="round";ctx.lineCap="round";ctx.setLineDash(dashed?[10,6]:[]);ctx.beginPath();vals.forEach((v,i)=>i?ctx.lineTo(xp(i),yp(v)):ctx.moveTo(xp(i),yp(v)));ctx.stroke();ctx.setLineDash([]);vals.forEach((v,i)=>drawMarker(ctx,xp(i),yp(v),color,dashed?"diamond":"circle"))}
+ band(0,4,C.band);band(1,3,C.band2);path(q.map(v=>v[2]),C.blue);path(ref,C.orange,true);return q
 }
 function renderRoll(a){const f=forecast(a),rows=f.rows;
  $("rollRows").innerHTML=rows.map(r=>'<tr><td>Year '+r.year+'</td><td>'+fmtN(r.new)+'</td><td>'+fmtN(r.n)+'</td>'+[r.gross,r.op,r.econ,r.cash].map(v=>'<td class="'+(v<0?"negative":"")+'">'+compact(v)+'</td>').join("")+'</tr>').join("");
- lineChart("rollProfit",[{values:rows.map(r=>r.op),color:C.blue},{values:rows.map(r=>r.econ),color:C.green}],["Y1","Y2","Y3","Y4","Y5"]);lineChart("rollCash",[{values:[0,...rows.map(r=>r.cash)],color:C.navy}],["Y0","Y1","Y2","Y3","Y4","Y5"]);$("gapText").textContent="Peak cumulative cash shortfall: "+compact(f.peak)+". Closing cumulative cash: "+compact(f.cash)+". This excludes opening capital and regulatory funding needs.";return f
+ lineChart("rollProfit",[{values:rows.map(r=>r.op),color:C.blue},{values:rows.map(r=>r.econ),color:C.orange,dashed:true}],["Y1","Y2","Y3","Y4","Y5"]);lineChart("rollCash",[{values:[0,...rows.map(r=>r.cash)],color:C.navy}],["Y0","Y1","Y2","Y3","Y4","Y5"]);$("gapText").textContent="Peak cumulative cash shortfall: "+compact(f.peak)+". Closing cumulative cash: "+compact(f.cash)+". This excludes opening capital and regulatory funding needs.";return f
 }
 function renderSensitivity(a){
  const prices=[8,10,12,13.5,15,18,20,25],vols=[25000,50000,75000,100000,150000,200000,250000,300000];
@@ -283,7 +306,7 @@ function renderSensitivity(a){
  $("heatTable").innerHTML="<thead><tr><th>Member-years</th>"+prices.map(v=>"<th>RM"+v+"</th>").join("")+"</tr></thead><tbody>"+vols.map(n=>"<tr><td>"+fmtN(n)+"</td>"+prices.map(p=>{const r=steady({...a,volume:n,price:p});return '<td class="'+(r.after<0?"risk":r.econ<0?"op":"safe")+(nearest(prices,a.price)===p&&nearest(vols,a.volume)===n?" selected":"")+'">'+compact(r.econ)+'<small>Risk '+compact(r.after)+'</small></td>'}).join("")+"</tr>").join("")+"</tbody>";
  const tests=[["Selected inputs",a],["Claims +15%",{...a,claims:a.claims*1.15}],["Claims +30%",{...a,claims:a.claims*1.3}],["Claims +50%",{...a,claims:a.claims*1.5}],["50% of volume",{...a,volume:a.volume*.5}],["Renewal −20 pts",{...a,renewal:Math.max(.05,a.renewal-.2)}],["CAC doubles",{...a,cac:a.cac*2}],["Sponsor pays zero",{...a,sponsorPay:0}],["Combined downside",{...a,claims:a.claims*1.3,volume:a.volume*.75,renewal:Math.max(.05,a.renewal-.2),cac:a.cac*1.5,service:a.service*1.2,sponsorPay:a.sponsorPay*.5}]];
  $("stressRows").innerHTML=tests.map(([name,x])=>{const d=steady(x);return '<tr><td>'+name+'</td>'+[d.after,d.econ].map(v=>'<td class="'+(v<0?"negative":"")+'">'+compact(v)+'</td>').join("")+'</tr>'}).join("");
- const factors=[1,1.1,1.2,1.3,1.4,1.5,1.6],ds=factors.map(m=>steady({...a,claims:a.claims*m}));lineChart("claimsLine",[{values:ds.map(d=>d.after),color:C.green},{values:ds.map(d=>d.econ),color:C.blue}],["0%","+10","+20","+30","+40","+50","+60"]);
+ const factors=[1,1.1,1.2,1.3,1.4,1.5,1.6],ds=factors.map(m=>steady({...a,claims:a.claims*m}));lineChart("claimsLine",[{values:ds.map(d=>d.after),color:C.blue},{values:ds.map(d=>d.econ),color:C.orange,dashed:true}],["0%","+10%","+20%","+30%","+40%","+50%","+60%"]);
  let d=steady(a),limit=(d.riskIn-d.ret)/(d.claim*(1+a.target))-1,preLimit=(d.riskIn-d.ret)/d.claim-1;$("claimThreshold").textContent=limit>=0?"Target headroom exhausted at +"+pc(limit)+" claim cost. Pre-buffer balance exhausted at "+(preLimit>=0?"+":"")+pc(preLimit)+".":"The current risk fund already falls below target by "+compact(-d.after)+".";
 }
 function rng(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=x;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296}}
