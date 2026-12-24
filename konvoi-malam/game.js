@@ -1,7 +1,7 @@
 (function () {
   const DATA = window.GAME_DATA;
-  const SAVE_KEY = "kabus_malam_save_v1";
-  const CODEX_KEY = "kabus_malam_codex_v1";
+  const SAVE_KEY = "konvoi_malam_save_v1";
+  const CODEX_KEY = "konvoi_malam_codex_v1";
 
   let lang = "ms";
   let selectedRoute = "borneo";
@@ -617,10 +617,10 @@
     const routeLabel = state.routeId === "borneo" ? "🏔️ Borneo Mist (Sabah–Sarawak)" : "🛣️ Karak Lama 1977";
     const statusEmoji = victory ? "✅" : "⚠️";
     const shareText = [
-      `KABUS MALAM · ${routeLabel}`,
+      `KONVOI MALAM · ${routeLabel}`,
       `${statusEmoji} ${victory ? finalStop : "Stranded"} | ${loc(diff.label)} | ${finalScore} pts`,
       `⛽ ${state.fuel}% · 🔧 ${state.hull}% · 🧭 ${state.sanity}% · 🕵️ ${state.anomaliesAvoided} Anomali`,
-      `https://dewatagiri.github.io/field-notes/kabus-malam/`
+      `https://dewatagiri.github.io/field-notes/konvoi-malam/`
     ].join("\n");
 
     $("sharePreview").textContent = shareText;

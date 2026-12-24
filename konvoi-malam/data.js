@@ -59,7 +59,7 @@ window.GAME_DATA = {
       giveViaWise: "Sumbang melalui Wise ↗",
       supportFootnote: "Pilihan sepenuhnya. Aplikasi kekal percuma. Aplikasi bank anda akan memaparkan nama penerima semasa mengimbas.",
       codexTitle: "Buku Catatan Laluan",
-      howTitle: "Cara Bermain Kabus Malam",
+      howTitle: "Cara Bermain Konvoi Malam",
       gotIt: "Faham, Jom Mula",
       howItems: [
         "🗺️ Pilih tema laluan (Sabah–Sarawak Borneo Mist atau Lebuhraya Karak Lama 1977) dan tahap kesukaran (Beginner, Intermediate, Advanced).",
@@ -137,7 +137,7 @@ window.GAME_DATA = {
       giveViaWise: "Give via Wise ↗",
       supportFootnote: "Completely optional. The game stays free either way. Your banking app will show the payee name when you scan.",
       codexTitle: "Expedition Field Codex",
-      howTitle: "How to Play Kabus Malam",
+      howTitle: "How to Play Konvoi Malam",
       gotIt: "Got It, Let's Roll",
       howItems: [
         "🗺️ Pick a route theme (Sabah–Sarawak Borneo Mist or 1977 Old Karak Highway) and a difficulty tier (Beginner, Intermediate, Advanced).",
