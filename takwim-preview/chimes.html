@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Takwim — Cabin Chime Preview</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0c1614; color: #eef5f2; padding: 24px 16px; }
+    .wrap { max-width: 440px; margin: 0 auto; display: grid; gap: 14px; }
+    h1 { margin: 0; font-size: 1.35rem; }
+    p { margin: 0; color: #9ab3ac; font-size: 0.9rem; }
+    .card { background: #142420; border: 1px solid #223b35; border-radius: 16px; padding: 16px; display: grid; gap: 10px; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: #19453b; color: #54d3b3; width: fit-content; }
+    audio { width: 100%; height: 40px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>✈️ Takwim Prayer Chime Preview</h1>
+    <p>Tap Play on each chime to compare and pick your favorite.</p>
+
+    <div class="card">
+      <span class="tag">★ RECOMMENDED · MOST SOOTHING</span>
+      <b>1. Soft Airbus (A350 / A380 style)</b>
+      <p>Warm, mellow downward bell (B4 → G4) with rounded fade.</p>
+      <audio controls preload="auto" src="./sounds/chime_airbus.wav"></audio>
+    </div>
+
+    <div class="card">
+      <b>2. Classic Boeing (777 / 787 style)</b>
+      <p>Crisp, classic two-tone "Ding-Dong" (E5 → C5).</p>
+      <audio controls preload="auto" src="./sounds/chime_boeing.wav"></audio>
+    </div>
+
+    <div class="card">
+      <b>3. Serene Triad (First-Class Lounge style)</b>
+      <p>Gentle ascending 3-note chime (G4 → B4 → D5).</p>
+      <audio controls preload="auto" src="./sounds/chime_firstclass.wav"></audio>
+    </div>
+
+    <div class="card">
+      <b>4. Hijaz Adhan Opening Tone</b>
+      <p>Soft resonant 4-note Hijaz-mode opening chime.</p>
+      <audio controls preload="auto" src="./sounds/adhan_tone.wav"></audio>
+    </div>
+  </div>
+</body>
+</html>
