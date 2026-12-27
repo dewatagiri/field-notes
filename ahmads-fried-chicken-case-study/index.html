@@ -166,6 +166,9 @@ choose(location.hash==='#bm'?'bm':'en');document.querySelectorAll('.toggle butto
 
 // Set this to the article's public URL if serving it from a private preview.
 const PUBLIC_ARTICLE_URL = "";
+function isMobileShareDevice(){
+ return /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+}
 function publicArticleURL(){
  const url = PUBLIC_ARTICLE_URL || window.location.href;
  try {
@@ -188,14 +191,15 @@ document.querySelectorAll('[data-social]').forEach(wrap=>{
   local.hidden=Boolean(u);chips.hidden=!u;menu.hidden=false;btn.setAttribute('aria-expanded','true');
   if(!u)return;
   const text=encodeURIComponent(title+' '+u), enc=encodeURIComponent(u);
-  wrap.querySelector('[data-share="wa"]').href='https://wa.me/?text='+text;
+  // Desktop uses an existing WhatsApp Web session; mobile uses the standard app handoff.
+  wrap.querySelector('[data-share="wa"]').href=(isMobileShareDevice()?'https://wa.me/?text=':'https://web.whatsapp.com/send?text=')+text;
   wrap.querySelector('[data-share="li"]').href='https://www.linkedin.com/sharing/share-offsite/?url='+enc;
   wrap.querySelector('[data-share="mail"]').href='mailto:?subject='+encodeURIComponent(title)+'&body='+text;
  }
  btn.addEventListener('click',async()=>{
   if(!menu.hidden){menu.hidden=true;btn.setAttribute('aria-expanded','false');return}
   const u=publicArticleURL();
-  if(u&&navigator.share&&/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+  if(u&&navigator.share&&isMobileShareDevice()){
    try{await navigator.share({title:document.title,url:u});return}
    catch(e){if(e.name==='AbortError')return}
   }
