@@ -193,6 +193,8 @@ const LINKEDIN_POST_URL = "https://lnkd.in/p/gJA_9y9w";
 (function(){
   const url=document.querySelector('meta[property="og:url"]').content, title=document.querySelector('meta[property="og:title"]').content;
   const ua=navigator.userAgent, mobile=/Android|iPhone|iPad|iPod|Windows Phone/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  // In-app browsers (LinkedIn, Facebook, Instagram) often ignore the phone's share sheet, so they get our own menu.
+  const inApp=/LinkedInApp|FBAN|FBAV|Instagram|; wv\)/i.test(ua)||(/iPhone|iPad|iPod/i.test(ua)&&!/Safari\//i.test(ua));
   document.querySelectorAll('.acts').forEach(box=>{
     const u=url+(box.closest('.bm')?'#bm':''), b=box.querySelector('[data-share]'), m=box.querySelector('.menu'), txt=encodeURIComponent(title+' '+u);
     const li=m.querySelector('[data-s=li]'), wa=m.querySelector('[data-s=wa]'), cp=m.querySelector('[data-s=cp]');
@@ -201,11 +203,14 @@ const LINKEDIN_POST_URL = "https://lnkd.in/p/gJA_9y9w";
     [li,wa].forEach(a=>{a.target='_blank';a.rel='noopener';});
     const show=o=>{m.hidden=!o;b.setAttribute('aria-expanded',o);};
     b.addEventListener('click',e=>{e.stopPropagation();
-      if(mobile&&navigator.share){navigator.share({title:title,url:u}).catch(()=>{});return;}
+      if(mobile&&!inApp&&navigator.share&&m.hidden){
+        try{navigator.share({title:title,url:u}).catch(err=>{if(!err||err.name!=='AbortError')show(true);});}catch(err){show(true);}
+        return;}
       show(m.hidden);});
     const label=cp.textContent;
     cp.addEventListener('click',()=>{const done=()=>{cp.textContent=cp.dataset.done;setTimeout(()=>{cp.textContent=label;show(false);},1400);};
-      if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,()=>prompt('',u));else prompt('',u);});
+      const old=()=>{const t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,u.length);let ok=false;try{ok=document.execCommand('copy');}catch(err){}t.remove();if(ok)done();else prompt('',u);};
+      if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,old);else old();});
     document.addEventListener('click',e=>{if(!box.contains(e.target))show(false);});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')show(false);});
   });
