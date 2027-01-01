@@ -2595,7 +2595,7 @@ ${link('https://quran.com/page/'+((prior+log.counts[mode])%604+1),L('Baca & deng
 ${actions.map((x,i)=>`<label><input type="checkbox" data-check="${i}" ${log.checks[i]?'checked':''}> ${x}</label>`).join('')}
 <h3>${L('Selepas Maghrib','Setelah Magrib','After Maghrib')} · ${day===len?'Syawal':L('Malam ','Malam ','Night ')+(day+1)}</h3>
 ${day>=20&&day<len?`<p>Lailatulqadar · ${link('https://sunnah.com/tirmidhi:3513','Doa')}</p>`:''}
-${['solat','sunat','doa','wirid'].map(x=>`<button data-go="${x}">${x.toUpperCase()} ↗</button>`).join(' ')}`:
+${['solat','sunat','doa','wirid'].map(x=>`<button data-rpage="${x}">${x.toUpperCase()} ↗</button>`).join(' ')}`:
 `<h2>${L('Renungan','Renungan','Reflection')} · ${day}</h2>
 ${link('https://quran.com/'+verse.replace(':','/') ,'Quran '+verse)}
 <h3>${esc(L(...ref))}</h3>
@@ -2609,7 +2609,7 @@ box.scrollTop=keep;tick()
 box.onclick=e=>{
 let a=e.target.dataset
 if('close'in a)return box.close()
-if(a.go){box.close();location.hash=a.go;return}
+if(a.rpage){box.close();location.hash=a.rpage;return}
 if(a.step)day+=+a.step
 else if(a.date)day=+a.date
 else if(a.tabr!=null)tab=+a.tabr
